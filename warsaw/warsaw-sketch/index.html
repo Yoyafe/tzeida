@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ורשה לרושמים — מדריך כיס</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23efe6d2%22/%3E%3Cpolygon%20points%3D%2250.0%2C4.0%2053.7%2C31.4%2064.5%2C14.9%2060.6%2C34.2%2082.5%2C17.5%2065.8%2C39.4%2085.1%2C35.5%2068.6%2C46.3%2096.0%2C50.0%2068.6%2C53.7%2085.1%2C64.5%2065.8%2C60.6%2082.5%2C82.5%2060.6%2C65.8%2064.5%2C85.1%2053.7%2C68.6%2050.0%2C96.0%2046.3%2C68.6%2035.5%2C85.1%2039.4%2C65.8%2017.5%2C82.5%2034.2%2C60.6%2014.9%2C64.5%2031.4%2C53.7%204.0%2C50.0%2031.4%2C46.3%2014.9%2C35.5%2034.2%2C39.4%2017.5%2C17.5%2039.4%2C34.2%2035.5%2C14.9%2046.3%2C31.4%22%20fill%3D%22%238c3b24%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%227%22%20fill%3D%22%23efe6d2%22/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Rubik,sans-serif;background:#efe6d2;color:#2b2a24;line-height:1.6}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #c98a2b;outline-offset:2px}
+main,header{max-width:62rem;margin:auto;padding:0 1rem}
+header{padding-top:1rem;text-align:center}.back{display:block;text-align:right;color:#8c3b24;text-decoration:none}
+h1{font-size:clamp(1.8rem,6vw,2.6rem);font-weight:900;margin:.3rem 0 0;line-height:1.2}header p{margin:0 0 .8rem;color:#6d6552}
+.tabs{position:sticky;top:0;z-index:5;background:#efe6d2;display:flex;justify-content:center;border-bottom:2px solid #8c3b24}
+.tabs button{flex:1;max-width:11rem;background:none;border:0;padding:.75rem .2rem;font-weight:500;min-height:48px}
+.tabs button[aria-selected=true]{background:#8c3b24;color:#fff;border-radius:10px 10px 0 0}
+main{padding-top:1rem;padding-bottom:3rem}section[hidden]{display:none}
+h2{font-size:1.3rem;margin:.2rem 0;line-height:1.3}h3{font-size:1rem;margin:0 0 .2rem}p{margin:.3rem 0}
+.box{background:#faf6ea;border-radius:12px;padding:1rem;margin-bottom:.8rem}
+.sub{color:#8c3b24;font-weight:500}.muted{color:#6d6552;font-size:.9rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.9rem}
+.chips button{background:#faf6ea;border:1px solid #8c3b24;border-radius:999px;padding:.4rem .9rem;min-height:44px}
+.chips button[aria-pressed=true]{background:#8c3b24;color:#fff}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin-bottom:.8rem}
+.facts div{background:#faf6ea;border-radius:12px;padding:.6rem .8rem}.facts b{display:block;font-size:1.1rem}.facts span{font-size:.82rem;color:#6d6552}
+.grid{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr));margin-bottom:.8rem}
+.grid .box{margin:0;border-top:3px solid #8c3b24}
+details{background:#faf6ea;border-radius:12px;margin-bottom:.6rem}summary{padding:.8rem 1rem;font-weight:700;min-height:48px}details>div{padding:0 1rem .8rem}
+.warn{background:#f6e3b4;border-radius:12px;padding:.7rem 1rem;margin-bottom:.8rem;font-size:.93rem}
+textarea{width:100%;min-height:5rem;padding:.6rem;border:1px solid #c9bd9d;border-radius:10px;background:#fff}
+.btn{background:#8c3b24;color:#fff;border:0;border-radius:10px;padding:.6rem 1.1rem;min-height:44px;font-weight:500}
+.btn.ghost{background:none;color:#8c3b24;border:1px solid #8c3b24}
+.map svg{width:100%;height:auto;display:block}.map{background:#faf6ea;border-radius:12px;margin-bottom:.4rem}
+.map text{font-family:Rubik,sans-serif}
+.svg-river{fill:none;stroke:#4a7a86;stroke-width:18;stroke-opacity:.25}.svg-river-center{fill:none;stroke:#4a7a86;stroke-dasharray:4 4}
+.svg-walk-path{fill:none;stroke:#2b2a24;stroke-width:2.5}.svg-metro-path{fill:none;stroke:#8c3b24;stroke-width:3;stroke-dasharray:6 4}
+.svg-sunset-alt{fill:none;stroke:#c98a2b;stroke-width:2;stroke-dasharray:4 3}.svg-park-zone{fill:#dfe6cc}
+.svg-label-muted{font-size:11px;fill:#6d6552}.svg-label-node{font-size:13px;font-weight:700;fill:#2b2a24}.svg-label-time{font-size:10.5px;fill:#8c3b24}
+.map-node{cursor:pointer}.map-node-circle{fill:#8c3b24;stroke:#faf6ea;stroke-width:4}
+table{width:100%;border-collapse:collapse;font-size:.93rem}td{padding:.45rem .2rem;border-bottom:1px solid #ddd2b6}
+label.gear{display:flex;gap:.6rem;align-items:center;min-height:44px}label.gear input{width:20px;height:20px;accent-color:#8c3b24}
+.route{list-style:none;padding:0;margin:0 0 .8rem}.route button{width:100%;text-align:right;background:none;border:0;border-right:3px dashed #8c3b24;padding:.55rem 1rem;position:relative;min-height:48px}
+.route button:before{content:"";position:absolute;right:-9px;top:1.1rem;width:15px;height:15px;border-radius:50%;background:#8c3b24}.route b{display:block}.route{padding-right:.6rem}
+.wide{display:none}figure{margin:0 0 1rem}.v{position:relative;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:16/9}.v iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.reel{max-width:17rem;margin-inline:auto}.reel .v{aspect-ratio:9/16}figcaption{text-align:center;color:#6d6552;margin:.3rem 0 .5rem;font-size:.9rem}.film .chips{justify-content:center}#note{margin-bottom:.5rem}
+@media(min-width:800px){.watch{display:flex;gap:1.2rem;align-items:flex-start}.reel{flex:0 0 15rem;margin:0}.film{flex:1}.wide{display:block}.route{display:none}.grid{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<a class="back" href="../">→ כל הסיורים</a>
+<h1>ורשה לרושמים</h1>
+<p>מדריך כיס לאורבן סקטצ׳ינג · מרץ 2027</p>
+</header>
+<nav class="tabs" role="tablist" id="tabs"></nav>
+<main>
+<section id="t0">
+<div class="watch">
+<figure class="reel"><div class="v"><iframe id="reel" title="רילס: ארבע תחנות" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><figcaption>הטעימה: רילס של דקה וחצי</figcaption></figure>
+<figure class="film"><div class="v"><iframe id="film" title="הסרט המלא" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><figcaption>הסרט המלא, כ־7 דקות</figcaption><div class="chips" id="chapters"></div></figure>
+</div>
+</section>
+<section id="t1" hidden>
+<div class="facts">
+<div><b><bdi dir="ltr">17:42–17:54</bdi></b><span>שקיעה. להתמקם כשעה לפני</span></div>
+<div><b><bdi dir="ltr">7.4° / −0.6°</bdi></b><span>ממוצע במרץ, כולל רוח</span></div>
+<div><b>4 מקטעים</b><span>עיר עתיקה, מוראנוב, מרכז, שקיעה</span></div>
+<div><b><bdi dir="ltr">M1</bdi></b><span>מטרו בין מוראנוב למרכז</span></div>
+</div>
+<ul class="route" id="route"></ul>
+<div class="wide"><div class="map"><svg class="map-svg" viewBox="0 0 640 380" role="img" aria-label="מפה סכמטית של מסלול האורבן סקטצ׳ינג בורשה">
+                <path class="svg-river" d="M 525,15 C 510,95 545,180 565,265 C 578,315 585,345 595,370" />
+                <path class="svg-river-center" d="M 525,15 C 510,95 545,180 565,265 C 578,315 585,345 595,370" />
+                <text class="svg-label-muted" x="558" y="45" text-anchor="middle">נהר הוויסלה</text>
+                <text class="svg-label-muted" x="585" y="125" text-anchor="middle">רובע פראגה</text>
+                <rect class="svg-park-zone" x="260" y="92" width="76" height="44" rx="4" />
+                <rect class="svg-park-zone" x="405" y="295" width="96" height="58" rx="6" />
+                <path class="svg-walk-path" d="M 410,62 L 298,112 L 205,105" />
+                <path class="svg-metro-path" d="M 205,105 L 235,148 L 245,235" />
+                <path class="svg-walk-path" d="M 245,235 L 155,252" />
+                <path class="svg-sunset-alt" d="M 410,62 Q 485,82 505,145" />
+                <path class="svg-sunset-alt" d="M 245,235 Q 345,280 445,322" />
+                <text class="svg-label-time" x="172" y="185" text-anchor="middle">מטרו M1</text>
+                <text class="svg-label-muted" x="265" y="148" text-anchor="end">Ratusz Arsenał</text>
+                <text class="svg-label-muted" x="265" y="218" text-anchor="end">Świętokrzyska / Centrum</text>
+                <g class="map-node" id="svg-node-1" onclick="station(1)">
+                  <circle class="map-node-circle" cx="410" cy="62" r="16" />
+                  <text class="svg-label-node" x="410" y="34" text-anchor="middle">העיר העתיקה והברביקן</text>
+                  <text class="svg-label-time" x="410" y="92" text-anchor="middle">לפני 09:30</text>
+                </g>
+                <g class="map-node" id="svg-node-2" onclick="station(2)">
+                  <circle class="map-node-circle" cx="205" cy="105" r="16" />
+                  <text class="svg-label-node" x="155" y="76" text-anchor="middle">גן קרשינסקי ו־POLIN</text>
+                  <text class="svg-label-time" x="155" y="91" text-anchor="middle">~10:45–13:15</text>
+                </g>
+                <g class="map-node" id="svg-node-3" onclick="station(3)">
+                  <circle class="map-node-circle" cx="245" cy="235" r="16" />
+                  <text class="svg-label-node" x="330" y="242" text-anchor="end">כיכר המצעדים (PKiN + MSN)</text>
+                  <text class="svg-label-time" x="330" y="257" text-anchor="end">אחה״צ · + החומה המזרחית</text>
+                </g>
+                <g class="map-node" id="svg-node-4" onclick="station(3)">
+                  <circle class="map-node-circle" cx="155" cy="252" r="14" />
+                  <text class="svg-label-node" x="112" y="282" text-anchor="middle">Varso Place</text>
+                  <text class="svg-label-time" x="112" y="296" text-anchor="middle">חדר עירוני / קומה 53</text>
+                </g>
+                <g class="map-node" id="svg-node-5a" onclick="station(4)">
+                  <circle class="map-node-circle" cx="505" cy="145" r="15" />
+                  <text class="svg-label-node" x="455" y="176" text-anchor="middle">טיילת הוויסלה</text>
+                  <text class="svg-label-time" x="455" y="190" text-anchor="middle">שקיעה (גמיש)</text>
+                </g>
+                <g class="map-node" id="svg-node-5b" onclick="station(4)">
+                  <circle class="map-node-circle" cx="445" cy="322" r="15" />
+                  <text class="svg-label-node" x="445" y="366" text-anchor="middle">פארק לאז׳יינקי</text>
+                  <text class="svg-label-time" x="372" y="325" text-anchor="start">שקיעה במים</text>
+                </g>
+              </svg></div>
+<p class="muted">נגיעה בנקודה במפה פותחת את התחנה. קו רציף: הליכה · אדום מקווקו: מטרו · זהוב: חלופות שקיעה.</p></div>
+<div id="overview"></div>
+</section>
+<section id="t2" hidden>
+<div class="chips" id="stations"></div>
+<div id="station"></div>
+</section>
+<section id="t3" hidden>
+<div class="chips" id="days"></div>
+<div id="day"></div>
+</section>
+<section id="t4" hidden>
+<div class="box"><h2>תחבורה ציבורית (<bdi dir="ltr">ZTM</bdi>, אזור 1)</h2>
+<table><tr><td>75 דקות</td><td><bdi dir="ltr">4.40 PLN</bdi></td><td>כ־3.5 ₪</td></tr><tr><td>24 שעות</td><td><bdi dir="ltr">15 PLN</bdi></td><td>כ־12 ₪</td></tr><tr><td>72 שעות</td><td><bdi dir="ltr">36 PLN</bdi></td><td>כ־29 ₪</td></tr></table>
+<p class="muted">לאמת מחיר בעלייה הראשונה.</p></div>
+<div class="box"><h2>ציוד לרישום בקור</h2><div id="gear"></div></div>
+<div class="chips"><button class="btn ghost" id="export">ייצוא ההערות לקובץ</button><button class="btn ghost" id="reset">איפוס הסימונים</button></div>
+<p class="muted">ההערות והסימונים נשמרים בדפדפן של המכשיר הזה בלבד.</p>
+<p class="muted"><b>מקורות המידע:</b> תכנון טיול ורשה מרץ 2027 (ע״פ נתוני <bdi dir="ltr">polin.pl, zamek-krolewski.pl, pkin.pl, mzprl.pl, wtp.waw.pl, Hebcal</bdi>), מדריכי שטח לאדריכלות ורשה (<bdi dir="ltr">MDM, PKiN, MSN, POLIN, Varso Place, Stare Miasto</bdi>) והתאמות עונתיות לסוף מרץ.</p>
+</section>
+</main>
+<script>
+    const GUIDE_CARDS = [
+      {
+        id: 'overview',
+        num: '01',
+        tabTitle: 'ציר היום והאור',
+        title: 'מבוא וציר היום: תכנון לפי שעות אור ועומס',
+        subtitle: 'חיבור גיאוגרפי של שש שכבות האדריכלות של ורשה ביום אחד גמיש',
+        timeWindow: 'יום מלא · גמיש',
+        transit: 'הליכה + מקטע קצר במטרו M1',
+        isStation: false,
+        viewpoints: [
+          {
+            name: 'בוקר מוקדם (לפני 09:30–10:00) — העיר העתיקה',
+            desc: 'פתיחה בשעות השקטות לפני הגעת קבוצות התיירים לכיכר השוק (Rynek) ולמגדל כנסיית אנה הקדושה.'
+          },
+          {
+            name: 'סוף בוקר וצהריים — גן קרשינסקי ומוזיאון POLIN',
+            desc: 'הליכה של כ־600 מ׳ מהעיר העתיקה לגן השקט, ומשם לרחבת אנדרטת הגטו ומבואת הזכוכית של POLIN.'
+          },
+          {
+            name: 'אחר הצהריים — מטרו M1 למרכז המודרני',
+            desc: 'נסיעה קצרה מ־Ratusz Arsenał ל־Świętokrzyska/Centrum לרישום הניגוד בין PKiN, מוזיאון MSN, החומה המזרחית ו־Varso Place.'
+          },
+          {
+            name: 'שעת השקיעה (כשעה לפני 17:42–17:54)',
+            desc: 'התמקמות בטיילת הוויסלה (אם אין רוח או גשם) או בפארק לאז׳יינקי להשתקפויות ניאו-קלאסיות באגם.'
+          }
+        ],
+        shelters: [
+          'בכל חלק במסלול יש מחסה חם ונגיש תוך 5–10 דקות הליכה (לובי POLIN, אגורה וחדרי העיר של MSN, קומה 30 של PKiN, החדר העירוני ב־Varso).',
+          'אם יום אחד גשום במיוחד, מומלץ לרכז את הרישום בצהריים במבואות MSN ו־Varso ובקפה בקומה 30 של PKiN.'
+        ],
+        archNote: 'האדריכלות של ורשה פועלת כ״פלימפסט מרחבי״ לאחר הרס של 85%–90% מהעיר במלחמת העולם השנייה: שחזור היסטורי (העיר העתיקה), בטון-גרוס (מוראנוב), ריאליזם סוציאליסטי (PKiN/MDM), מודרניזם (החומה המזרחית), זיכרון עכשווי (POLIN/MSN) וגובה גלובלי (Varso).',
+        warning: 'שימו לב לימי סגירה במרץ: POLIN סגור בשלישי; הארמון המלכותי סגור בשני; הגן העליון של הארמון סגור עד 1.4.'
+      },
+      {
+        id: 'old-town',
+        num: '02',
+        tabTitle: 'העיר העתיקה והברביקן',
+        title: 'תחנה 01: העיר העתיקה, כיכר הטירה והברביקן',
+        subtitle: 'פרספקטיבות מגובה, לבנים אדומות ושחזור ״אבן אחר אבן״',
+        timeWindow: '08:30–10:30 (לפני 09:30–10:00)',
+        transit: 'הליכה מעגלית ~2.7 ק״מ · מטרו קרוב: Ratusz Arsenał',
+        isStation: true,
+        viewpoints: [
+          {
+            name: 'מגדל הפעמונים של כנסיית אנה הקדושה והגן השקט מאחוריה',
+            desc: 'טיפוס לתצפית פנורמית מעל כיכר הטירה, עמוד זיגמונד, גגות העיר העתיקה ונהר הוויסלה — הממחישה את המעבר החד אל שדרת Krakowskie Przedmieście. לרישום רגוע למטה: מאחורי הכנסייה מסתתר גן קטן עם ספסל ומבט אל ארמון המלך.'
+          },
+          {
+            name: 'שבר עמוד זיגמונד מ־1944 (Plac Zamkowy)',
+            desc: 'לצד הארמון המלכותי מונח שבר העמוד המקורי שנפגע מאש גרמנית בספטמבר 1944 — מוקד רישום עוצמתי של זיכרון חומרי לצד העמוד המשוקם.'
+          },
+          {
+            name: 'כיכר השוק (Rynek Starego Miasta) ופסל בת הים (Syrenka)',
+            desc: 'בתי הסוחרים הצבעוניים המשוחזרים (לפי ציורי קאנאלטו) מספקים קומפוזיציות עשירות בפרטי חזית. כדאי לצייר לפני 09:30–10:00 לפני הגעת הקבוצות.'
+          },
+          {
+            name: 'הברביקן (Barbakan, ul. Nowomiejska)',
+            desc: 'ביצורי הלבנים האדומות מהמאה ה־16 יוצרים ניגוד צבעוני חריף מול בתי הפסטל; בשחזור שאחרי המלחמה שולבו במכוון לבנים אדומות מקוריות.'
+          }
+        ],
+        shelters: [
+          'פנים קתדרלת יוחנן הקדוש (St. John׳s Archcathedral) — חלל גותי שקט ומקורה למנוחה קצרה.',
+          'בתי קפה במרחק שני רחובות דרומה או מזרחה לכיוון הטיילת (גם שקטים יותר וגם זולים בכ־30%–50% ממחירי הכיכר).'
+        ],
+        archNote: 'העיר העתיקה של ורשה הוכרזה אתר מורשת עולמית של אונסק״ו ב־1980 דווקא בזכות שיקומה השיטתי לאחר המלחמה בהובלת פרופ׳ יאן זאכוואטוביץ׳ — אקט של הישרדות תרבותית.',
+        warning: 'הגן העליון של הארמון המלכותי סגור בעונה זו עד 1.4. בנוסף, שבר הרוח בסמטאות המוצלות מחריף את הקור — מומלצות כפפות דקות לרישום.'
+      },
+      {
+        id: 'polin-muranow',
+        num: '03',
+        tabTitle: 'קרשינסקי ו־POLIN',
+        title: 'תחנה 02: גן קרשינסקי, מוראנוב ומוזיאון POLIN',
+        subtitle: 'אור, חומר, בטון מותז ושכבות הזיכרון על חורבות הגטו',
+        timeWindow: '10:45–13:15',
+        transit: 'הליכה כ־600 מ׳ לגן + המשך ~1.5 ק״מ במוראנוב',
+        isStation: true,
+        viewpoints: [
+          {
+            name: 'גן קרשינסקי (Krasiński Garden)',
+            desc: 'גן רשמי ושקט בהרבה מפארק לאז׳יינקי, במרחק 600 מ׳ מהעיר העתיקה. ניתן לשבת תחת עצים עתיקים ולרשום את חזית הבארוק של ארמון קרשינסקי על תבליטיה הדרמטיים.'
+          },
+          {
+            name: 'רחבת מוזיאון POLIN מול אנדרטת גיבורי הגטו (ul. Zamenhofa)',
+            desc: 'דיאלוג מדוד בין קוביית הזכוכית הירקרקה והנחושת המחוררת (״חזית זיגזג״ עם אותיות עבריות ולטיניות של המילה Polin) לבין המסה הפיסולית של האנדרטה מ־1948 ועץ הזיכרון מ־1988.'
+          },
+          {
+            name: 'שכבות מוראנוב (לסיבוב משלים באזור)',
+            desc: 'מבני ״בטון-גרוס״ (gruzobeton) שנבנו על תלי ההריסות, סימוני חומת הגטו (Złota 62 / Sienna 55 / Waliców 11) ומיצב Keret House הצר ברוחב כ־1.5 מ׳.'
+          }
+        ],
+        shelters: [
+          'אולם הכניסה של מוזיאון POLIN (פתוח לציבור ללא כרטיס!): ניתן להתחמם ולצייר את הקירות הגליים מבטון מותז בגוון חול (~20 מ׳ גובה, ״השבר״), את גשר הזיכרון ואת קיר הזכוכית התלוי בגובה 16 מ׳ הפונה לעץ התרזה שבפארק.',
+          'שווה לשים לב במפתן לגומחת הכניסה בצורת האות ״ת״ ולמזוזה העשויה חצי לבנה מהריסות רחוב Nalewki 10/12.'
+        ],
+        archNote: 'האדריכלים הפינים Lahdelma & Mahlamäki ריסנו את גובה המוזיאון ל־21 מטר והסיטו את הכניסה ממרכז הציר כדי לא להאפיל על אנדרטת הגטו. חלל ה־Shotcrete הפנימי הוא יחיד מסוגו באירופה בקנה מידה זה.',
+        warning: 'מוזיאון POLIN סגור בימי שלישי. ביום חמישי הכניסה לתערוכה חינם אך צפויה להיות עמוסה מאוד.'
+      },
+      {
+        id: 'center-metro',
+        num: '04',
+        tabTitle: 'M1, כיכר המצעדים ו־Varso',
+        title: 'תחנה 03: מטרו M1 לכיכר המצעדים, PKiN, MSN ו־Varso Place',
+        subtitle: 'ניגודים דרמטיים בין ריאליזם סוציאליסטי, מינימליזם וגורדי שחקים',
+        timeWindow: '13:30–16:45',
+        transit: 'מטרו M1 מתחנת Ratusz Arsenał ל־Świętokrzyska / Centrum',
+        isStation: true,
+        viewpoints: [
+          {
+            name: 'כיכר המצעדים (Plac Defilad) — PKiN מול מוזיאון MSN',
+            desc: 'אחד הפריימים החזקים בעיר: המגדל הסטליניסטי המדורג והמעוטר (237 מ׳, 1955) מתנשא ישירות מאחורי התיבה האופקית והמרחפת מבטון לבן של המוזיאון לאמנות מודרנית (MSN, תומאס פייפר).'
+          },
+          {
+            name: 'החומה המזרחית (Ściana Wschodnia) והרוטונדה',
+            desc: 'המתחם המודרניסטי של שנות ה־60 ברחוב Marszałkowska משלב קווי בטון, אלומיניום וזכוכית חדים לצד מדרחוב Pasaż Wiecha והרוטונדה המחודש. דרומה משם: כיכר החוקה ורובע MDM עם עמודי ענק, קרניזים, פסיפסים ותבליטי פועלים.'
+          },
+          {
+            name: 'מתחם Varso Place ומגדל וארסו (ul. Chmielna)',
+            desc: 'הבניין הגבוה באיחוד האירופי (310 מ׳ בתכנון Foster + Partners). מבט מרחוב Chmielna על המסה המדורגת, או תצפית 360° ממרפסת הקומה ה־53 (230 מ׳).'
+          }
+        ],
+        shelters: [
+          'מוזיאון MSN — קומת הקרקע (״האגורה״) פתוחה ללא כרטיס עם גרם מדרגות כפול-סימטרי ופיסולי מוצף אור טבעי; בגלריות ישנם ״חדרי עיר״ (City Rooms) מחופי עץ עם ספסלים וחלונות גדולים המשקיפים ישירות אל PKiN.',
+          '״החדר העירוני״ ב־Varso Place — רחבה מקורה בזכוכית בקומת הקרקע עם עצים, יצירות אמנות וספסלים.',
+          'בית הקפה בקומה ה־30 של ארמון התרבות (PKiN) — פתוח כל יום 10:00–20:00 (עלייה לתצפית: 30 PLN, מוזל 25 PLN).',
+          'עוד בסביבה: בית הקפה במוזיאון PRL (ליד כיכר החוקה) ובתי הקפה לאורך Nowy Świat (יש לוודא במקום אם מותר לצייר בהם).'
+        ],
+        archNote: 'ציר זה מציג תמצית של 70 שנות פוליטיקה בבטון וזכוכית: מ־PKiN והריאליזם הסוציאליסטי של שנות ה־50, דרך מודרניזם תקופת ״ההפשרה״ ב־1960–1970, ועד קו הרקיע התאגידי של המאה ה־21.',
+        warning: 'שימו לב לשעות החשיכה במרץ: כדי לתפוס אור סוף יום בחוץ יש לצאת מהמרכז עד ~16:40.'
+      },
+      {
+        id: 'sunset-options',
+        num: '05',
+        tabTitle: 'חלופות שקיעה',
+        title: 'תחנה 04: חלופות לשעת השקיעה (להתמקם ~שעה לפני)',
+        subtitle: 'בחירה יומית בין קו המים הפתוח של הוויסלה לשלוות האגם בלאז׳יינקי',
+        timeWindow: '16:45–17:54 (שקיעה במרץ)',
+        transit: 'חשמלית על Nowy Świat / Aleje Ujazdowskie ללאז׳יינקי, או ירידה לטיילת',
+        isStation: true,
+        isSunsetSplit: true,
+        viewpoints: [
+          {
+            name: 'חלופה א׳ — טיילת הוויסלה (Bulwary Wiślane)',
+            desc: 'מדרגות הישיבה לאורך הגדה מתחת למצוק העיר העתיקה מציעות ישיבה נוחה לרישום קו המים וקו הרקיע האותנטי של רובע פראגה שממול. מתאים לימים בהירים ושקטים מרוח.'
+          },
+          {
+            name: 'חלופה ב׳ — פארק לאז׳יינקי (Łazienki Park)',
+            desc: '״הארמון על האי״ (Palace on the Isle) המשתקף במים השקטים של האגם יוצר קומפוזיציית אקוורל קלאסית, לצד גשרים, פסלים וטווסים. הגעה מהירה מהמרכז בחשמלית לאורך הציר המלכותי.'
+          },
+          {
+            name: 'חלופת בונוס (ליום ב׳ או תוספת) — פראגה ותל מרד ורשה',
+            desc: 'רחוב Ząbkowska ומתחם Koneser בפראגה (בתי דירות מלפני המלחמה ואמנות רחוב) או תל מרד ורשה (בטון-גרוס חשוף ומחופה טחב).'
+          }
+        ],
+        shelters: [
+          'בימים גשומים או קרים במיוחד, השאירו את טיילת הוויסלה מחוץ למסלול ועברו במקום זאת לתצפית השקיעה המקורה מקומה 30 של PKiN או לישיבה בחדר העירוני של Varso Place.',
+          'פארק לאז׳יינקי הוא פארק מגודר ושעות הסגירה שלו בעונות המעבר קצרות מהקיץ — בדקו שעת סגירה לפני הכניסה.'
+        ],
+        archNote: 'חלון השקיעה לאורך השבוע מתארך מ־17:42 ל־17:54. הקדמה של כ־60 דקות מאפשרת לתפוס את מעבר התאורה הקריר על המים והאבן לפני הדמדומים.',
+        warning: 'הערה עונתית: קונצרטי שופן החופשיים בפארק לאז׳יינקי מתקיימים רק במאי–ספטמבר, ובגן הגג של ספריית האוניברסיטה הפריחה המלאה מגיעה מאוחר יותר באביב.'
+      },
+      {
+        id: 'march-logistics',
+        num: '06',
+        tabTitle: 'שימושי לסוף מרץ',
+        title: 'מידע שימושי לסוף מרץ',
+        subtitle: 'לוח ימי פתיחה וסגירה, גרף שקיעות, כרטיסי ZTM וציוד חובה לרישום בקור',
+        timeWindow: 'מרץ 2027',
+        transit: 'כרטיס 72 שעות ZTM אזור 1: 36 PLN (~29 ₪)',
+        isStation: false,
+        isMarchCard: true,
+        viewpoints: [],
+        shelters: [],
+        archNote: 'שימו לב למגבלות הלו״ז המיוחדות לשבוע הטיול: שבת ללא נסיעות; יום ראשון אחד הוא ״ראשון מסחרי״.',
+        warning: 'כרטיס סוף שבוע אינו מתאים לכלל הטיול — עדיף כרטיס 72 שעות (36 PLN) או כרטיסי 24 שעות (15 PLN) / 75 דקות (4.40 PLN).'
+      }
+    ];
+
+    const MARCH_DAYS = [
+      {
+        day: 'ג׳',
+        dateNum: '16',
+        sunset: '17:42',
+        minutesOffset: 0,
+        status: 'יום הגעה · POLIN סגור (יום ג׳)',
+        statusType: 'warn',
+        plan: 'הגעה, התמקמות, סופרמרקט, הליכה קלה בעיר העתיקה וסקיצה ראשונה באור דמדומים (להתמקם ~16:45).',
+        sketchTip: 'כיכר השוק או שבר עמוד זיגמונד לרישום מהיר בעיפרון/עט ראשון.'
+      },
+      {
+        day: 'ד׳',
+        dateNum: '17',
+        sunset: '17:43',
+        minutesOffset: 1,
+        status: 'הארמון המלכותי חינם (מסלול מוגבל) · POLIN פתוח בתשלום',
+        statusType: 'open',
+        plan: 'יום אידיאלי למסלול העיר העתיקה בבוקר (לפני 09:30), המשך ל־POLIN וגן קרשינסקי או מקומות מקורים.',
+        sketchTip: 'מגדל כנסיית אנה + הברביקן בבוקר; לובי POLIN בצהריים; קפה קומה 30 PKiN לשקיעה במקרה של רוח.'
+      },
+      {
+        day: 'ה׳',
+        dateNum: '18',
+        sunset: '17:45',
+        minutesOffset: 3,
+        status: 'POLIN חינם (צפוי להיות עמוס) · ערב: Beetlejuice ב־Syrena 19:00',
+        statusType: 'gold',
+        plan: 'אם מתכננים כניסה לתערוכת הקבע של POLIN — להקדים בבוקר; לחלופין, לבצע את המסלול האדריכלי במרכז (MSN, PKiN, Varso).',
+        sketchTip: 'יום מצוין לדיאלוג PKiN–MSN ו״חדרי העיר״ ב־MSN לפני הצגה ב־19:00.'
+      },
+      {
+        day: 'ו׳',
+        dateNum: '19',
+        sunset: '17:47',
+        minutesOffset: 5,
+        status: 'כניסת שבת 17:28 · נוז׳יק פתוח 10:00–16:00 (הפסקה 13:30–14:00)',
+        statusType: 'warn',
+        plan: 'בוקר בבית הכנסת נוז׳יק (Twarda 6), הכנות לשבת וקבלת שבת בחב״ד ב־18:30 (הרשמה מראש).',
+        sketchTip: 'רישום קצר של בית הכנסת נוז׳יק או שרידי חומת הגטו הסמוכים (Sienna 55 / Złota 62) עד הצהריים.'
+      },
+      {
+        day: 'ש׳',
+        dateNum: '20',
+        sunset: '17:49',
+        minutesOffset: 7,
+        status: 'שבת (ללא נסיעות) · יציאת שבת 18:39',
+        statusType: 'closed',
+        plan: 'שבת ללא תחבורה ציבורית: נוז׳יק וחב״ד בהליכה רגלית בלבד.',
+        sketchTip: 'מנוחה ושימור חום; שמירה על ציוד הרישום לימי החול.'
+      },
+      {
+        day: 'א׳',
+        dateNum: '21',
+        sunset: '17:50',
+        minutesOffset: 8,
+        status: '״ראשון מסחרי״ (חנויות פתוחות) · נוז׳יק פתוח',
+        statusType: 'open',
+        plan: 'נוז׳יק, מרכז Złote Tarasy וקניות, וגמישות למסלול השקיעה בפארק לאז׳יינקי או במוזיאון MSN/Varso. ערב: Beetlejuice (14:00/18:00) או ג׳ז פולני ב־Fabryka Norblina (19:00).',
+        sketchTip: 'אחה״צ ב־Varso Place (סמוך ל־Złote Tarasy) והמשך דרומה לשקיעה בלאז׳יינקי.'
+      },
+      {
+        day: 'ב׳',
+        dateNum: '22',
+        sunset: '17:52',
+        minutesOffset: 10,
+        status: 'הארמון המלכותי סגור (יום ב׳)',
+        statusType: 'warn',
+        plan: 'יום שקט: מוזיאון PRL (ליד כיכר החוקה, כרטיסים מוגבלים לשעה + בית קפה) והליכה רגועה לאורך הוויסלה או רובע MDM. מגילה בחב״ד אחרי הצום.',
+        sketchTip: 'אכסדראות MDM בכיכר החוקה, קפה מוזיאון PRL ושדרות הוויסלה כשעה לפני 17:52.'
+      },
+      {
+        day: 'ג׳',
+        dateNum: '23',
+        sunset: '17:54',
+        minutesOffset: 12,
+        status: 'יום אחרון · POLIN סגור (יום ג׳)',
+        statusType: 'closed',
+        plan: 'בוקר קצר לפי שעת היציאה ואריזה.',
+        sketchTip: 'השלמת הערות יומן ומבט אחרון ממרכז העיר לפני הנסיעה לשדה.'
+      }
+    ];
+
+    const GEAR_ITEMS = [
+      { id: 'coat', label: 'מעיל חם עמיד למים' },
+      { id: 'layers', label: 'שכבות ביגוד (למעברים בין קור חוץ לחימום)' },
+      { id: 'gloves', label: 'כפפות (דקות / חצויות לרישום נוח)' },
+      { id: 'hat', label: 'כובע חם לרוח ליד הוויסלה והסמטאות' },
+      { id: 'shoes', label: 'נעליים אטומות למים' },
+      { id: 'ztm', label: 'כרטיס ZTM אזור 1 (מאומת בעלייה הראשונה)' }
+    ];
+const $=s=>document.querySelector(s);
+const KEY='warsaw-sketch';
+let st={tab:0,card:1,day:1,cold:false,done:{},gear:{},notes:{}};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const FILM='https://www.youtube.com/embed/fjwHVWggCTA?rel=0&playsinline=1&hl=he',REEL='https://www.youtube.com/embed/9gkUo0WlaY4?rel=0&playsinline=1&hl=he';
+const play=t=>{$('#reel').src=REEL;$('#film').src=FILM+'&start='+t+'&autoplay=1'};
+const stop=()=>{$('#film').src=FILM;$('#reel').src=REEL};
+stop();
+[[0,'פתיחה'],[64,'קור וציוד'],[112,'העיר העתיקה'],[167,'מוראנוב ו־POLIN'],[207,'מרכז העיר'],[241,'תחנות חימום'],[332,'שקיעה']].forEach(([t,l])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.onclick=()=>play(t);$('#chapters').append(b)});
+const STATIONS=[1,2,3,4],NAMES=['העיר העתיקה','מוראנוב ו־POLIN','המרכז המודרני','שקיעה'];
+const list=a=>a.map(s=>`<p>• ${s}</p>`).join('');
+const views=c=>`<div class="grid">${c.viewpoints.map(v=>`<div class="box"><h3>${v.name}</h3><p>${v.desc}</p></div>`).join('')}</div>`;
+const extra=c=>`<div class="warn">${c.warning}</div><details ${st.cold?'open':''}><summary>מחסה חם (קור וגשם)</summary><div>${list(c.shelters)}</div></details><details><summary>רקע אדריכלי</summary><div>${c.archNote}</div></details>`;
+function tab(i){if(st.tab===0&&i!==0)stop();st.tab=i;save();[...$('#tabs').children].forEach((b,j)=>b.setAttribute('aria-selected',i===j));for(let j=0;j<5;j++)$('#t'+j).hidden=i!==j}
+function chips(id,labels,active,pick){const el=$(id);el.innerHTML='';labels.forEach((l,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=l;b.setAttribute('aria-pressed',i===active);b.onclick=()=>pick(i);el.append(b)})}
+function overview(){const c=GUIDE_CARDS[0];$('#overview').innerHTML=`<h2>ציר היום</h2>`+views(c)+extra(c)}
+function renderStation(){const c=GUIDE_CARDS[st.card];
+  chips('#stations',STATIONS.map((k,i)=>NAMES[i]+(st.done[GUIDE_CARDS[k].id]?' ✓':'')),st.card-1,i=>{st.card=i+1;save();renderStation()});
+  $('#station').innerHTML=`<h2>${c.title.replace(/^תחנה \d+: /,'')}</h2><p class="sub">${c.timeWindow} · ${c.transit}</p><p class="muted">${c.subtitle}</p>
+  <div class="chips"><button type="button" id="seek">▶ הקטע בסרט</button><button type="button" id="cold" aria-pressed="${st.cold}">קר או גשום: הצגת המחסה</button></div>`+views(c)+extra(c)+
+  `<div class="box"><h3>הערות שטח</h3><textarea id="note" placeholder="זווית מועדפת, צבעים, בית קפה סמוך…">${esc(st.notes[c.id]||'')}</textarea><button type="button" class="btn" id="done">${st.done[c.id]?'✓ נרשם בשטח':'סמן כנרשם'}</button></div>`;
+  $('#seek').onclick=()=>{tab(0);play([112,167,207,332][st.card-1]);window.scrollTo(0,0)};
+  $('#cold').onclick=()=>{st.cold=!st.cold;save();renderStation();overview()};
+  $('#note').oninput=e=>{st.notes[c.id]=e.target.value;save()};
+  $('#done').onclick=()=>{st.done[c.id]=!st.done[c.id];save();renderStation()}}
+function station(k){st.card=k;renderStation();tab(2);window.scrollTo(0,0)}
+function renderDay(){const d=MARCH_DAYS[st.day],m=GUIDE_CARDS[5];
+  chips('#days',MARCH_DAYS.map(x=>x.day),st.day,i=>{st.day=i;save();renderDay()});
+  $('#day').innerHTML=`<div class="box"><h2>${d.day} · שקיעה <bdi dir="ltr">${d.sunset}</bdi></h2><p class="sub">${d.status}</p><p>${d.plan}</p><p><b>מוקד רישום:</b> ${d.sketchTip}</p></div><div class="warn">${m.archNote}</div>`}
+function renderGear(){$('#gear').innerHTML=GEAR_ITEMS.map(g=>`<label class="gear"><input type="checkbox" data-id="${g.id}" ${st.gear[g.id]?'checked':''}>${g.label}</label>`).join('')}
+$('#gear').onchange=e=>{st.gear[e.target.dataset.id]=e.target.checked;save()};
+$('#export').onclick=()=>{const t=['ורשה לרושמים',''];STATIONS.forEach((k,i)=>{const id=GUIDE_CARDS[k].id;t.push((st.done[id]?'[V] ':'[ ] ')+NAMES[i]);if(st.notes[id])t.push('   '+st.notes[id])});
+  t.push('');GEAR_ITEMS.forEach(g=>t.push((st.gear[g.id]?'[V] ':'[ ] ')+g.label));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t.join('\n')],{type:'text/plain'}));a.download='warsaw-sketch-notes.txt';a.click()};
+$('#reset').onclick=()=>{if(!confirm('לאפס את הסימונים וההערות?'))return;st.done={};st.gear={};st.notes={};save();renderStation();renderGear()};
+['צפייה','היום','תחנות','לוח מרץ','שימושי'].forEach((l,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=l;b.onclick=()=>tab(i);$('#tabs').append(b)});
+STATIONS.forEach((k,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.innerHTML=`<b>${NAMES[i]}</b><span class="muted">${GUIDE_CARDS[k].timeWindow}</span>`;b.onclick=()=>station(k);li.append(b);$('#route').append(li)});
+overview();renderStation();renderDay();renderGear();tab(st.tab);
+</script>
+</body>
+</html>

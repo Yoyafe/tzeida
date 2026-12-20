@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>ורשה: שלושה מסלולים, בחירה אחת</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23efe6d2%22/%3E%3Cpolygon%20points%3D%2250.0%2C4.0%2053.7%2C31.4%2064.5%2C14.9%2060.6%2C34.2%2082.5%2C17.5%2065.8%2C39.4%2085.1%2C35.5%2068.6%2C46.3%2096.0%2C50.0%2068.6%2C53.7%2085.1%2C64.5%2065.8%2C60.6%2082.5%2C82.5%2060.6%2C65.8%2064.5%2C85.1%2053.7%2C68.6%2050.0%2C96.0%2046.3%2C68.6%2035.5%2C85.1%2039.4%2C65.8%2017.5%2C82.5%2034.2%2C60.6%2014.9%2C64.5%2031.4%2C53.7%204.0%2C50.0%2031.4%2C46.3%2014.9%2C35.5%2034.2%2C39.4%2017.5%2C17.5%2039.4%2C34.2%2035.5%2C14.9%2046.3%2C31.4%22%20fill%3D%22%238c3b24%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%227%22%20fill%3D%22%23efe6d2%22/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#22252b;--bg:#f6f3ee;--card:#fff;--brick:#a4432f;--mute:#6b6f78}
+*{box-sizing:border-box}
+body{margin:0;font-family:Rubik,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+main{max-width:1000px;margin:auto;padding:16px}
+h1{margin:8px 0 2px;font-size:1.8rem}h2{margin:36px 0 12px;color:var(--brick)}
+.sub{margin:0 0 14px;color:var(--mute)}
+.video{aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+.video iframe{width:100%;height:100%;border:0;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button,.btn{font:inherit;border:1px solid var(--brick);background:var(--card);color:var(--brick);border-radius:99px;padding:6px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+button.on,.btn.primary{background:var(--brick);color:#fff}
+figure{margin:0;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 2px 10px #0001}
+figure img{width:100%;aspect-ratio:3/2;object-fit:contain;background:#e9e5de;display:block;cursor:zoom-in}
+figcaption{padding:8px 12px}figcaption b{display:block}
+.credit{font-size:.75rem;color:var(--mute)}.credit a{color:inherit}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.route{display:flex;flex-direction:column}.route img{cursor:default;object-fit:cover}
+.route figcaption{flex:1;display:flex;flex-direction:column;gap:6px}
+.only{font-size:.85rem;background:#f3e6e0;border-radius:8px;padding:6px 10px}
+.acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}
+dialog img{max-width:96vw;max-height:92vh;display:block}
+dialog::backdrop{background:#000d}
+footer{margin:36px 0 12px;font-size:.8rem;color:var(--mute);text-align:center}
+</style>
+</head>
+<body>
+<main>
+<h1>ורשה: שלושה מסלולים, בחירה אחת</h1>
+<p class="sub">צפי, השווי ובחרי. השקופיות הולכות בעקבות הסרטון.</p>
+<div class="video"><div id="player"></div></div>
+<div class="chips" id="parts"></div>
+<figure id="slide"></figure>
+<div class="nav"><button id="prev">→ הקודמת</button><button id="follow" class="on">עוקבות אחר הסרטון</button><button id="next">הבאה ←</button></div>
+
+<h2>איזה מסלול?</h2>
+<div class="grid" id="routes"></div>
+
+<h2>כל התמונות</h2>
+<div class="chips" id="tabs"></div>
+<div class="grid" id="gallery"></div>
+<footer>התמונות מוויקישיתוף (Wikimedia Commons). הצלם והרישיון מצוינים ליד כל תמונה.</footer>
+</main>
+<dialog id="zoom"><img alt=""></dialog>
+<script>
+const D={"S": {"old": "כיכר הטירה והעיר העתיקה", "barb": "הברביקן", "mur": "מוראנוב", "polx": "מוזיאון POLIN: חוץ", "poli": "מוזיאון POLIN: פנים", "mdm": "כיכר החוקה (MDM)", "sci": "החומה המזרחית", "pkms": "ארמון התרבות מול המוזיאון לאמנות מודרנית", "varso": "מגדל Varso", "marsz": "מרשלקובסקה 74", "pkin": "ארמון התרבות והמדע", "rot": "הרוטונדה של PKO", "cen": "תחנת הרכבת המרכזית", "msnx": "המוזיאון לאמנות מודרנית: חוץ", "msni": "המוזיאון לאמנות מודרנית: פנים", "vplace": "Varso Place והתצפית", "ghetto": "אנדרטת גיבורי הגטו", "praga": "בתי הדירות של פראגה", "art": "ציורי קיר בפראגה", "kon": "מתחם Koneser", "def": "כיכר המצעדים (Plac Defilad)"}, "photos": [{"k": "old", "f": "01_Palimpsest_Route/01_Plac_Zamkowy_Old_Town_1.jpg", "n": "Plac_Zamkowy_w_Warszawie_2020d.jpg", "c": "כיכר הטירה", "a": "Adrian Grycuk", "l": "CC BY-SA 3.0 pl", "r": 0}, {"k": "old", "f": "01_Palimpsest_Route/01_Plac_Zamkowy_Old_Town_2.jpg", "n": "Old_Town_Market_Square,_2026..,_Warsaw,_Poland.jpg", "c": "כיכר השוק של העיר העתיקה", "a": "Igor123121", "l": "CC BY 4.0", "r": 0}, {"k": "barb", "f": "01_Palimpsest_Route/02_Warsaw_Barbican_1.jpg", "n": "Barbakan_Warszawski_-_panoramio.jpg", "c": "ביצורי הלבנים האדומות", "a": "Mister No", "l": "CC BY 3.0", "r": 0}, {"k": "barb", "f": "01_Palimpsest_Route/02_Warsaw_Barbican_2.jpg", "n": "Barbakan_Warszawski_-_panoramio_-_Mister_No_(2).jpg", "c": "שער הברביקן מקרוב", "a": "Mister No", "l": "CC BY 3.0", "r": 0}, {"k": "mur", "f": "01_Palimpsest_Route/03_Muranow_Poludniowy_1.jpg", "n": "Warszawa_zesp%C3%B3%C5%82_budowlany_osiedla_Muran%C3%B3w_Po%C5%82udniowy_01.jpg", "c": "שורת הבניינים של השיכון", "a": "Zala", "l": "CC BY-SA 4.0", "r": 0}, {"k": "mur", "f": "01_Palimpsest_Route/03_Muranow_Poludniowy_2.jpg", "n": "2025_Warszawa_Nowolipie_3,_1.jpg", "c": "בניין מגורים בשכונה", "a": "Cybularny", "l": "CC BY 4.0", "r": 0}, {"k": "polx", "f": "01_Palimpsest_Route/04_POLIN_Museum_Exterior_1.jpg", "n": "Museum_of_the_History_of_Polish_Jews_in_Warsaw_building_0010.jpg", "c": "חזית הזכוכית ופתח הכניסה", "a": "Wojciech Kryński", "l": "CC BY-SA 3.0 pl", "r": 0}, {"k": "polx", "f": "01_Palimpsest_Route/04_POLIN_Museum_Exterior_2.jpg", "n": "Museum_of_the_History_of_Polish_Jews_in_Warsaw_building_0011.jpg", "c": "מבט נוסף על המעטפת", "a": "Wojciech Kryński", "l": "CC BY-SA 3.0 pl", "r": 0}, {"k": "poli", "f": "01_Palimpsest_Route/05_POLIN_Museum_Interior.jpg", "n": "Museum_of_the_History_of_Polish_Jews_in_Warsaw_building_0012.jpg", "c": "הקיר הגלי באולם הכניסה", "a": "Wojciech Kryński", "l": "CC BY-SA 3.0 pl", "r": 0}, {"k": "mdm", "f": "01_Palimpsest_Route/06_MDM_Plac_Konstytucji_1.jpg", "n": "Plac_Konstytucji_Warsaw_2022_aerial.jpg", "c": "מבט אווירי על כיכר החוקה ורובע MDM", "a": "Emptywords", "l": "CC BY-SA 4.0", "r": 0}, {"k": "mdm", "f": "01_Palimpsest_Route/06_MDM_Plac_Konstytucji_2.jpg", "n": "Warszawa_-_Plac_Konstytucji_(2).jpg", "c": "עמוד התאורה המונומנטלי", "a": "Fred Romero", "l": "CC BY 2.0", "r": 0}, {"k": "sci", "f": "01_Palimpsest_Route/07_Sciana_Wschodnia_1.jpg", "n": "Warszawa_Sciana_Wschodnia_(dron).jpg", "c": "החומה המזרחית מן האוויר", "a": "Kapitel", "l": "CC BY-SA 4.0", "r": 0}, {"k": "sci", "f": "01_Palimpsest_Route/07_Sciana_Wschodnia_2.jpg", "n": "2025_Warszawa_widok_z_Varso_na_%C5%9Acian%C4%99_Wschodni%C4%85,_1.jpg", "c": "החומה המזרחית ממגדל Varso", "a": "Cybularny", "l": "CC0", "r": 0}, {"k": "pkms", "f": "01_Palimpsest_Route/08_PKiN_and_MSN_Contrast_1.jpg", "n": "Warszawa_(Muzeum_Sztuki_Nowoczesnej)_-_widok_z_Pa%C5%82acu_Kultury_i_Nauki.jpg", "c": "המוזיאון הלבן במבט מארמון התרבות", "a": "Patryk Duszkiewicz", "l": "CC BY-SA 4.0", "r": 0}, {"k": "pkms", "f": "01_Palimpsest_Route/08_PKiN_and_MSN_Contrast_2.jpg", "n": "Palace_of_Culture_and_Science,_Warsaw_(by_Pudelek).jpg", "c": "ארמון התרבות והמדע מעל העיר", "a": "Pudelek", "l": "CC BY-SA 4.0", "r": 0}, {"k": "varso", "f": "01_Palimpsest_Route/09_Varso_Tower_1.jpg", "n": "Varso,_July_2024.jpg", "c": "310 מטרים: הבניין הגבוה באיחוד האירופי", "a": "Daeheung", "l": "CC0", "r": 0}, {"k": "varso", "f": "01_Palimpsest_Route/09_Varso_Tower_2.jpg", "n": "Varso_05.2022.jpg", "c": "המגדל בקו הרקיע", "a": "Anty000", "l": "CC BY-SA 4.0", "r": 0}, {"k": "mdm", "f": "02_Modern_and_Contemporary_Route/01_MDM_Plac_Konstytucji_1.jpg", "n": "Plac_Konstytucji_Warsaw_2022_aerial.jpg", "c": "מבט אווירי על כיכר החוקה ורובע MDM", "a": "Emptywords", "l": "CC BY-SA 4.0", "r": 1}, {"k": "mdm", "f": "02_Modern_and_Contemporary_Route/01_MDM_Plac_Konstytucji_2.jpg", "n": "Warszawa_-_Plac_Konstytucji_(2).jpg", "c": "עמוד התאורה המונומנטלי", "a": "Fred Romero", "l": "CC BY 2.0", "r": 1}, {"k": "marsz", "f": "02_Modern_and_Contemporary_Route/02_Marszalkowska_74.jpg", "n": "Marsza%C5%82kowska_74_(przed_1939).jpg", "c": "צילום היסטורי מלפני 1939 (לא הבניין שאחרי המלחמה)", "a": "צלם לא ידוע", "l": "נחלת הכלל", "r": 1}, {"k": "pkin", "f": "02_Modern_and_Contemporary_Route/03_PKiN_Warsaw_1.jpg", "n": "Palace_of_Culture_and_Science,_Warsaw_(by_Pudelek).jpg", "c": "ארמון התרבות והמדע מעל העיר", "a": "Pudelek", "l": "CC BY-SA 4.0", "r": 1}, {"k": "pkin", "f": "02_Modern_and_Contemporary_Route/03_PKiN_Warsaw_2.jpg", "n": "Pa%C5%82ac_Kultury_i_Nauki_2011.jpg", "c": "מגדל הארמון", "a": "Marcin Białek", "l": "CC BY-SA 3.0", "r": 1}, {"k": "sci", "f": "02_Modern_and_Contemporary_Route/04_Sciana_Wschodnia_Towers_1.jpg", "n": "Warszawa,_%C5%9Aciana_Wschodnia_PICT8085.JPG", "c": "מגדל מגורים מקרוב", "a": "Aw58", "l": "CC BY-SA 4.0", "r": 1}, {"k": "sci", "f": "02_Modern_and_Contemporary_Route/04_Sciana_Wschodnia_Towers_2.jpg", "n": "Warszawa_Sciana_Wschodnia_(dron).jpg", "c": "החומה המזרחית מן האוויר", "a": "Kapitel", "l": "CC BY-SA 4.0", "r": 1}, {"k": "rot", "f": "02_Modern_and_Contemporary_Route/05_PKO_Rotunda_1.jpg", "n": "Rotunda_PKO_Warszawa.jpg", "c": "גג הרוטונדה מלמעלה", "a": "Adik7swiony (pl.wikipedia)", "l": "CC BY-SA 3.0", "r": 1}, {"k": "rot", "f": "02_Modern_and_Contemporary_Route/05_PKO_Rotunda_2.jpg", "n": "Warszawa_-_rotunda_PKO_-_23.09.2026_09-45-41.jpg", "c": "הרוטונדה המחודשת", "a": "Radosław Drożdżewski (Zwiadowca21)", "l": "CC BY-SA 4.0", "r": 1}, {"k": "cen", "f": "02_Modern_and_Contemporary_Route/06_Warszawa_Centralna_1.jpg", "n": "Dworzec_Centralny_w_Warszawie_2018.jpg", "c": "מבנה התחנה מבחוץ", "a": "Adrian Grycuk", "l": "CC BY-SA 3.0 pl", "r": 1}, {"k": "cen", "f": "02_Modern_and_Contemporary_Route/06_Warszawa_Centralna_2.jpg", "n": "Hala_g%C5%82%C3%B3wna_Dworzec_Centralny_w_Warszawie.JPG", "c": "האולם הראשי", "a": "Adrian Grycuk", "l": "CC BY-SA 3.0 pl", "r": 1}, {"k": "msnx", "f": "02_Modern_and_Contemporary_Route/07_MSN_Warsaw_Exterior.jpg", "n": "Muzeum_Sztuki_Nowoczesnej_w_Warszawie_2026.jpg", "c": "חזית הבטון הלבן", "a": "Piotr Bart", "l": "CC BY-SA 4.0", "r": 1}, {"k": "msni", "f": "02_Modern_and_Contemporary_Route/08_MSN_Warsaw_Interior_1.jpg", "n": "Muzeum_Sztuki_Nowoczesnej,_wn%C4%99trza,_hol_ze_schodami_017,_KsP_listopad_2024.jpg", "c": "אולם המדרגות", "a": "Krzysztof Popławski", "l": "CC BY 4.0", "r": 1}, {"k": "msni", "f": "02_Modern_and_Contemporary_Route/08_MSN_Warsaw_Interior_2.jpg", "n": "Muzeum_Sztuki_Nowoczesnej,_wn%C4%99trza,_okno_w_holu_015,_KsP_listopad_2024.jpg", "c": "חלון הפנורמה אל העיר", "a": "Krzysztof Popławski", "l": "CC BY 4.0", "r": 1}, {"k": "vplace", "f": "02_Modern_and_Contemporary_Route/09_Varso_Place_Interior_and_View_1.jpg", "n": "Varso_-_widok_na_zielony_taras_widokowy.jpg", "c": "מרפסת התצפית הירוקה", "a": "Dominik Danelski", "l": "CC BY-SA 4.0", "r": 1}, {"k": "vplace", "f": "02_Modern_and_Contemporary_Route/09_Varso_Place_Interior_and_View_2.jpg", "n": "2025_Warszawa_widok_z_Varso_na_Warta_Tower,_1.jpg", "c": "נוף מהמגדל", "a": "Cybularny", "l": "CC0", "r": 1}, {"k": "mur", "f": "03_Muranow_and_Praga_Route/01_Muranow_Rubble_Concrete_1.jpg", "n": "Warszawa_zesp%C3%B3%C5%82_budowlany_osiedla_Muran%C3%B3w_Po%C5%82udniowy_01.jpg", "c": "שורת הבניינים של השיכון", "a": "Zala", "l": "CC BY-SA 4.0", "r": 2}, {"k": "mur", "f": "03_Muranow_and_Praga_Route/01_Muranow_Rubble_Concrete_2.jpg", "n": "2025_Warszawa_Nowolipie_3,_1.jpg", "c": "בניין מגורים בשכונה", "a": "Cybularny", "l": "CC BY 4.0", "r": 2}, {"k": "ghetto", "f": "03_Muranow_and_Praga_Route/02_Ghetto_Heroes_Monument_1.jpg", "n": "2021_Warszawa_Pomnik_Bohater%C3%B3w_Getta,_2.jpg", "c": "האנדרטה בשלמותה", "a": "Cybularny", "l": "CC0", "r": 2}, {"k": "ghetto", "f": "03_Muranow_and_Praga_Route/02_Ghetto_Heroes_Monument_2.jpg", "n": "Pomnik_Bohater%C3%B3w_Getta_Warszawa_05.JPG", "c": "פרט התבליט", "a": "Adrian Grycuk", "l": "CC BY-SA 3.0 pl", "r": 2}, {"k": "poli", "f": "03_Muranow_and_Praga_Route/03_POLIN_Museum_Interior_Hall.jpg", "n": "Museum_of_the_History_of_Polish_Jews_in_Warsaw_building_0012.jpg", "c": "הקיר הגלי באולם הכניסה", "a": "Wojciech Kryński", "l": "CC BY-SA 3.0 pl", "r": 2}, {"k": "praga", "f": "03_Muranow_and_Praga_Route/04_Praga_Prewar_Tenements_1.jpg", "n": "Kamienica_przy_ul._Z%C4%85bkowskiej_2_w_Warszawie_2021.jpg", "c": "רחוב זומבקובסקה 2", "a": "Adrian Grycuk", "l": "CC BY-SA 3.0 pl", "r": 2}, {"k": "praga", "f": "03_Muranow_and_Praga_Route/04_Praga_Prewar_Tenements_2.jpg", "n": "Kamienica_przy_ulicy_Brzeskiej_5_w_Warszawie_2024.jpg", "c": "רחוב בז׳סקה 5", "a": "Adrian Grycuk", "l": "CC BY 3.0 pl", "r": 2}, {"k": "art", "f": "03_Muranow_and_Praga_Route/05_Praga_Street_Art_1.jpg", "n": "Warszawa_mural_Rownosc.jpg", "c": "ציור קיר על בניין לבנים", "a": "Andrzej Otrębski", "l": "CC BY-SA 4.0", "r": 2}, {"k": "art", "f": "03_Muranow_and_Praga_Route/05_Praga_Street_Art_2.jpg", "n": "Warszawa_mural_Bliska.jpg", "c": "ציור קיר על קיר לבנים", "a": "Andrzej Otrębski", "l": "CC BY-SA 4.0", "r": 2}, {"k": "kon", "f": "03_Muranow_and_Praga_Route/06_Centrum_Praskie_Koneser_1.jpg", "n": "Centrum_Praskie_Koneser_od_strony_ul._Z%C4%85bkowskiej_2021.jpg", "c": "מפעל הוודקה המשוחזר", "a": "Adrian Grycuk", "l": "CC BY-SA 3.0 pl", "r": 2}, {"k": "kon", "f": "03_Muranow_and_Praga_Route/06_Centrum_Praskie_Koneser_2.jpg", "n": "Centrum_Praskie_Koneser_w_Warszawie_2019d.jpg", "c": "החצר הפנימית", "a": "Adrian Grycuk", "l": "CC BY-SA 3.0 pl", "r": 2}], "cues": [[0, "פתיחה", 0], [117, "1945: שחזור העיר העתיקה", 1], [132, "1949: ריאליזם סוציאליסטי", 9], [144, "מודרניזם מאוחר", 11], [149, "זיכרון עכשווי", 6], [153, "קו הרקיע", 15], [166, "מסלול 1: המלא", 0], [183, "הברביקן", 2], [186, "אזור הגטו", 4], [196, "MDM", 10], [203, "Varso", 16], [210, "לבנים מקוריות", 3], [217, "POLIN", 7], [222, "אולם POLIN", 8], [237, "מסלול 2: מודרני", 17], [261, "החומה המזרחית", 23], [269, "המרכז החדש", 31], [281, "ארמון התרבות", 20], [291, "המוזיאון החדש", 28], [307, "מסלול 3: מוראנוב מול פראגה", 33], [336, "אל פראגה", 38], [343, "בטון ההריסות", 34], [366, "פראגה ששרדה", 39], [379, "איך בוחרים", 13], [393, "סיכום: המלא", 2], [399, "סיכום: המודרני", 26], [411, "סיכום: הניגודים", 35], [423, "מחשבה לסיום", 14]], "routes": [{"name": "הפלימפססט המלא", "time": "כ־3 שעות", "desc": "מכונת זמן: מהעיר העתיקה, דרך אזור הגטו, ועד מגדל Varso.", "who": "למי שרוצה לראות הכול.", "only": ["old", "barb"], "start": 166, "cover": 0}, {"name": "מודרניזם ועכשוויות", "time": "כ־3 שעות", "desc": "מרובע MDM, דרך החומה המזרחית, אל קו הרקיע של היום.", "who": "לאוהבי אורבניזם ואדריכלות המאה ה־20.", "only": ["marsz", "rot", "cen"], "start": 237, "cover": 28}, {"name": "מוראנוב מול פראגה", "time": "כ־3 שעות", "desc": "משני עברי הוויסלה: מה שנבנה מן ההריסות מול מה ששרד.", "who": "למי שמחפשת חוויה מהורהרת.", "only": ["ghetto", "praga", "art", "kon"], "start": 307, "cover": 38}], "parts": [[0, "פתיחה"], [105, "שש השכבות"], [166, "מסלול 1"], [237, "מסלול 2"], [307, "מסלול 3"], [379, "איך בוחרים"]]};
+const $=s=>document.querySelector(s);
+const commons=p=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+p.n+'?width=1280';
+function img(p){const i=new Image();i.alt=D.S[p.k]+': '+p.c;i.loading='lazy';
+  i.onerror=()=>{i.onerror=null;i.src=commons(p)};i.src=p.f;
+  i.onclick=()=>{$('#zoom img').src=i.src;$('#zoom').showModal()};return i}
+$('#zoom').onclick=()=>$('#zoom').close();
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function credit(p){const d=el('div','credit');const a=el('a',null,'צילום: '+p.a+' · '+p.l);
+  a.href='https://commons.wikimedia.org/wiki/File:'+p.n;a.target='_blank';a.rel='noopener';d.append(a);return d}
+function card(p,title){const f=el('figure'),c=el('figcaption');c.append(el('b',null,title||D.S[p.k]),el('span',null,p.c),credit(p));f.append(img(p),c);return f}
+
+let cue=0,follow=true,player=null,ready=false,pending=null;
+function show(n){cue=(n+D.cues.length)%D.cues.length;const [t,label,i]=D.cues[cue];
+  const f=card(D.photos[i],label+' · '+D.S[D.photos[i].k]);$('#slide').replaceChildren(...f.childNodes)}
+function setFollow(v){follow=v;const b=$('#follow');b.className=v?'on':'';b.textContent=v?'עוקבות אחר הסרטון':'חזרה למעקב אחר הסרטון'}
+function cueAt(t){let n=0;D.cues.forEach((c,i)=>{if(c[0]<=t)n=i});return n}
+function seek(t){setFollow(true);show(cueAt(t));
+  if(ready){player.seekTo(t,true);player.playVideo()}else pending=t;
+  $('.video').scrollIntoView({behavior:'smooth',block:'start'})}
+$('#prev').onclick=()=>{setFollow(false);show(cue-1)};
+$('#next').onclick=()=>{setFollow(false);show(cue+1)};
+$('#follow').onclick=()=>{setFollow(true);if(ready)show(cueAt(player.getCurrentTime()))};
+D.parts.forEach(([t,l])=>{const b=el('button',null,l);b.onclick=()=>seek(t);$('#parts').append(b)});
+show(0);
+
+D.routes.forEach((r,i)=>{const p=D.photos[r.cover];const f=card(p,'מסלול '+(i+1)+': '+r.name);f.className='route';
+  const c=f.querySelector('figcaption');c.children[1].textContent=r.desc;
+  const list=D.photos.filter(x=>x.r===i),sites=new Set(list.map(x=>x.k)).size;
+  c.insertBefore(el('div',null,r.time+' · '+sites+' אתרים · '+list.length+' תמונות'),c.children[2]);
+  c.insertBefore(el('div',null,r.who),c.children[3]);
+  c.insertBefore(el('div','only','רק במסלול הזה: '+r.only.map(k=>D.S[k]).join(', ')),c.children[4]);
+  const acts=el('div','acts'),a=el('button',null,'לקטע בסרטון'),g=el('button',null,'לתמונות'),w=el('a','btn primary','זה הסיור שלי');
+  a.onclick=()=>seek(r.start);g.onclick=()=>{tab(i);$('#tabs').scrollIntoView({behavior:'smooth'})};
+  w.href='https://wa.me/?text='+encodeURIComponent('בחרתי! הסיור שלי בוורשה: מסלול '+(i+1)+', '+r.name);w.target='_blank';w.rel='noopener';
+  acts.append(w,a,g);c.append(acts);$('#routes').append(f)});
+
+function tab(i){[...$('#tabs').children].forEach((b,j)=>b.className=i===j?'on':'');
+  $('#gallery').replaceChildren(...D.photos.filter(p=>p.r===i).map(p=>card(p)))}
+D.routes.forEach((r,i)=>{const b=el('button',null,r.name);b.onclick=()=>tab(i);$('#tabs').append(b)});
+tab(0);
+
+window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('player',{videoId:'2vHssZCJvQw',playerVars:{hl:'he',rel:0,playsinline:1},
+  events:{onReady:()=>{ready=true;if(pending!=null){player.seekTo(pending,true);player.playVideo()}
+    setInterval(()=>{if(follow&&player.getPlayerState()===1){const n=cueAt(player.getCurrentTime());if(n!==cue)show(n)}},500)}}})};
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>

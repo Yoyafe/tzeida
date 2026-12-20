@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ורשה ב־4 שעות: סיור חשיפה</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23efe6d2%22/%3E%3Cpolygon%20points%3D%2250.0%2C4.0%2053.7%2C31.4%2064.5%2C14.9%2060.6%2C34.2%2082.5%2C17.5%2065.8%2C39.4%2085.1%2C35.5%2068.6%2C46.3%2096.0%2C50.0%2068.6%2C53.7%2085.1%2C64.5%2065.8%2C60.6%2082.5%2C82.5%2060.6%2C65.8%2064.5%2C85.1%2053.7%2C68.6%2050.0%2C96.0%2046.3%2C68.6%2035.5%2C85.1%2039.4%2C65.8%2017.5%2C82.5%2034.2%2C60.6%2014.9%2C64.5%2031.4%2C53.7%204.0%2C50.0%2031.4%2C46.3%2014.9%2C35.5%2034.2%2C39.4%2017.5%2C17.5%2039.4%2C34.2%2035.5%2C14.9%2046.3%2C31.4%22%20fill%3D%22%238c3b24%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%227%22%20fill%3D%22%23efe6d2%22/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:4.2rem}body{margin:0;min-height:100vh;font-family:Rubik,sans-serif;background:#efe6d2;color:#2b2a24;line-height:1.75}
+header,main{max-width:46rem;margin:auto;padding:0 1rem}header{padding-top:1rem;text-align:center}.back{display:block;text-align:right;color:#8c3b24;text-decoration:none;min-height:44px;line-height:44px}
+h1{font-size:clamp(1.6rem,6vw,2.4rem);font-weight:900;line-height:1.25;margin:.4rem 0}header p{margin:0 0 .8rem;color:#6d6552}
+.facts{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:.6rem 0 1rem}.facts div{background:#faf6ea;border-radius:12px;padding:.4rem .9rem;border:1px solid #ddd2b6;font-size:.92rem}.facts b{display:block;font-size:1.05rem}
+.note{background:#faf6ea;border-radius:12px;padding:.7rem 1rem;border-right:6px solid #c98a2b;margin:1rem 0;line-height:1.6;font-size:.95rem}
+#map{height:min(62vh,460px);min-height:320px;border-radius:14px;border:1px solid #ddd2b6;margin:1rem 0;z-index:1}
+.chips{position:sticky;top:0;z-index:600;background:#efe6d2;display:flex;gap:.35rem;justify-content:center;flex-wrap:wrap;padding:.45rem .3rem;border-bottom:2px solid #8c3b24}
+.chips a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:50%;background:#faf6ea;border:1px solid #8c3b24;color:#8c3b24;font-weight:700;text-decoration:none}
+.chips a:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid #c98a2b;outline-offset:2px}
+.st{background:#faf6ea;border-radius:16px;border-right:6px solid #8c3b24;padding:1rem 1.1rem 1.2rem;margin:1.2rem 0}
+.st h2{font-size:1.4rem;line-height:1.35;margin:.1rem 0 .2rem;display:flex;gap:.6rem;align-items:flex-start}.num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:2.2rem;height:2.2rem;border-radius:50%;background:#8c3b24;color:#fff;font-size:1.05rem}
+.addr{color:#6d6552;font-size:.9rem;margin:0}.leg{background:#efe6d2;border-radius:10px;padding:.35rem .7rem;font-size:.9rem;margin:.6rem 0;color:#4a4333}
+figure{margin:.8rem 0}figure img{width:100%;height:auto;max-height:340px;object-fit:cover;border-radius:12px;display:block;background:#ddd2b6}figcaption{font-size:.78rem;color:#6d6552;margin-top:.2rem}
+h3{font-size:1.02rem;margin:1rem 0 .2rem;color:#8c3b24}ul{margin:.2rem 0;padding-inline-start:1.3rem}li{margin:.2rem 0}
+.x{background:#efe6d2;border-radius:12px;padding:.6rem .8rem;margin:.8rem 0;font-size:.92rem}.x b{color:#4a7a86}.x a{display:inline-block;margin:.15rem 0;color:#8c3b24;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}.btn{display:inline-flex;align-items:center;min-height:48px;padding:.4rem 1rem;border-radius:999px;border:1px solid #8c3b24;background:#faf6ea;color:#8c3b24;text-decoration:none;font:inherit;font-weight:500;cursor:pointer}.btn.p{background:#8c3b24;color:#fff}
+.ok{color:#2f6f3a;font-weight:500}.no{color:#8c3b24;font-weight:500}
+.opt{background:#faf6ea;border-radius:12px;padding:.7rem 1rem;margin:1rem 0}footer{max-width:46rem;margin:2rem auto 3rem;padding:0 1rem;color:#6d6552;font-size:.85rem}
+.pin{background:#8c3b24;color:#fff;border:2px solid #faf6ea;border-radius:50%;width:30px;height:30px;line-height:26px;text-align:center;font-weight:700;font-family:Rubik,sans-serif}.pin.on{background:#c98a2b;color:#2b2a24;transform:scale(1.2)}
+.leaflet-container{font-family:Rubik,sans-serif}.leaflet-popup-content{direction:rtl;text-align:right}
+@media print{body{background:#fff}.chips,#map,.row{display:none}.st{break-inside:avoid}}</style></head><body>
+<header><a class="back" href="../">→ ספריית ורשה</a><h1>ורשה ב־4 שעות</h1><p>סיור חשיפה לעיר: 7 תחנות, מפה וקישורים אל הסיורים הקוליים</p>
+<div class="facts"><div><b>כ־4–4.5 שעות</b>משך</div><div><b>7</b>תחנות</div><div><b>כ־7 ק״מ, או כ־4 עם תחבורה (הערכה)</b>הליכה</div></div></header>
+<nav class="chips" aria-label="תחנות"><a href="#s1" aria-label="תחנה 1: כיכר הטירה">1</a><a href="#s2" aria-label="תחנה 2: הברביקן">2</a><a href="#s3" aria-label="תחנה 3: POLIN ומוראנוב">3</a><a href="#s4" aria-label="תחנה 4: חומת הגטו">4</a><a href="#s5" aria-label="תחנה 5: בית הכנסת נוז׳יק">5</a><a href="#s6" aria-label="תחנה 6: ארמון התרבות">6</a><a href="#s7" aria-label="תחנה 7: Varso">7</a></nav>
+<main>
+<div class="note"><b>איך משתמשים:</b> זהו בריף של חצי יום למי שרואה את ורשה בפעם הראשונה: העיר שנבנתה פעמיים, הגטו והזיכרון, והעיר של היום. אין הקלטות: כל תחנה כתובה, עם תמונה וטיפים. בכל תחנה שמופיעה גם בסיור קולי יש קישור אליו. המרחקים בין התחנות בוורשה גדולים יותר מבפראג, ולכן בקטע אחד או שניים (במיוחד מהמוזיאון POLIN אל שריד החומה) כדאי לשקול תחבורה ציבורית. מרחקים וזמנים הם <span class="no">הערכה</span> לפי קו אווירי ולא נמדדו בשטח. מרץ 2027: לוח הפתיחה עדיין לא נבדק, ולכן בדקו שעות לפני היציאה.</div>
+<div id="map" role="region" aria-label="מפת התחנות"></div>
+<p class="addr">הקו המקווקו הוא סדר ההליכה. הקואורדינטות נלקחו מהסיורים הקוליים ומגוגל מפות ולא נבדקו בשטח.</p>
+<section class="st" id="s1"><h2><span class="num">1</span><span>כיכר הטירה והעיר העתיקה</span></h2>
+<p class="addr">Plac Zamkowy, ורשה</p>
+<div class="leg">נקודת פתיחה · כ־25 דק׳</div>
+<figure><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Plac_Zamkowy_-_panoramio_-_Mister_No_%285%29.jpg?width=1000" alt="כיכר הטירה והעיר העתיקה"><figcaption>כיכר הטירה והעיר העתיקה · צילום: Mister No, ויקימדיה קומונס, CC BY 3.0</figcaption></figure>
+<p>כאן מתחילים, כי כאן רואים את סיפורה של ורשה בבת אחת: הכול נראה ישן ומכובד, וכמעט הכול נבנה מחדש אחרי 1945. אחרי מרד ורשה ב־1944 החריבו הגרמנים את העיר באופן שיטתי, והארמון המלכותי פוצץ.</p>
+<h3>מה לראות</h3><ul><li>הארמון המלכותי ועמוד זיגמונט במרכז הכיכר.</li><li>החזיתות בצבעי פסטל ברחובות הצרים של העיר העתיקה.</li></ul>
+<h3>טוב לדעת</h3><ul><li>לפי אונסק״ו, בהתקוממות אוגוסט 1944 נהרסו יותר מ־85% מהמרכז ההיסטורי של העיר. העיר העתיקה נרשמה כאתר מורשת עולמית ב־1980.</li><li>השחזור נמשך בעיקר בשנות ה־50 ובתחילת שנות ה־60, והסתמך על ציורי העיר של קנאלטו, על תצלומים ישנים ועל מדידות בתים שביצעו סטודנטים לארכיטקטורה לפני המלחמה.</li><li>כבר בראשית 1945 הוקם משרד מיוחד לשיקום הבירה.</li><li>"בנוי מחדש" אינו "מזויף": זו הייתה בחירה מכוונת של העיר.</li></ul>
+<h3>טיפ</h3><p>הכיכר ריקה יותר בבוקר. אם קר, יש בתי קפה ברחובות הצדדיים של העיר העתיקה.</p>
+<div class="x"><b>גם בסיור הקולי:</b><br><a href="../route-layers/">הפלימפססט המלא, תחנה 1: כיכר הטירה והעיר העתיקה</a></div>
+<div class="row">
+<a class="btn p" href="#s2" data-go="1">לתחנה הבאה: הברביקן ←</a>
+<a class="btn" href="#map" data-show="0">הצג במפה</a>
+<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=52.2472527,21.0133776">פתח בגוגל מפות</a>
+</div></section>
+<section class="st" id="s2"><h2><span class="num">2</span><span>הברביקן</span></h2>
+<p class="addr">Nowomiejska, בקצה העיר העתיקה</p>
+<div class="leg">מהתחנה הקודמת: כ־500 מ׳, כ־7 דק׳ הליכה (הערכה לפי מרחק אווירי) · כ־10 דק׳</div>
+<figure><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Barbakan_w_Warszawie_-_01.jpg?width=1000" alt="הברביקן"><figcaption>הברביקן · צילום: Carlos Delgado, ויקימדיה קומונס, CC BY-SA 3.0 pl</figcaption></figure>
+<p>מבצר שער עגול למחצה מלבנים אדומות, שנועד להגן על הכניסה לעיר ולהכריח את הבאים לעבור בדרך צרה. התחנה קצרה, אבל חשובה: היא מדגימה בדיוק את שאלת האמת של ורשה.</p>
+<h3>מה לראות</h3><ul><li>הקשת העגולה והחומה האדומה.</li><li>החומה שמימינו ושמאלו, שגם היא חלק מהשחזור.</li></ul>
+<h3>טוב לדעת</h3><ul><li>הוקם ב־1548 בידי אדריכל איטלקי.</li><li><b>מה שרואים היום הוא בעיקר שחזור:</b> הברביקן נבנה מחדש בשנים 1952–1954 מתוך שרידים ותיעוד.</li></ul>
+<h3>טיפ</h3><p>כאן שווה לעצור ולהסתכל על החומה מלמעלה למטה ולנסות להבחין בין מקור לשחזור.</p>
+<div class="x"><b>גם בסיור הקולי:</b><br><a href="../route-layers/">הפלימפססט המלא, תחנה 2: הברביקן</a></div>
+<div class="row">
+<a class="btn p" href="#s3" data-go="2">לתחנה הבאה: POLIN ומוראנוב ←</a>
+<a class="btn" href="#map" data-show="1">הצג במפה</a>
+<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=52.2501,21.0102">פתח בגוגל מפות</a>
+</div></section>
+<section class="st" id="s3"><h2><span class="num">3</span><span>אנדרטת גיבורי הגטו, מוזיאון POLIN ומוראנוב</span></h2>
+<p class="addr">Anielewicza 6 / ברחבה מול מוזיאון POLIN, מוראנוב</p>
+<div class="leg">מהתחנה הקודמת: כ־1.5 ק״מ, כ־20 דק׳ הליכה (הערכה) · כ־45 דק׳</div>
+<figure><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Museum_of_the_History_of_Polish_Jews_in_Warsaw_building_0012.jpg?width=1000" alt="מוזיאון POLIN, חוץ ולובי"><figcaption>מוזיאון POLIN, חוץ ולובי · צילום: Wojciech Kryński, ויקימדיה קומונס, CC BY-SA 3.0 pl</figcaption></figure>
+<p>אתם בלב אזור הגטו לשעבר. הרחבה מספרת שלושה סיפורים: זיכרון (האנדרטה), אלף שנות חיים יהודיים בפולין (המוזיאון), ועיר שנבנתה מחדש על ההריסות (שכונת מוראנוב).</p>
+<h3>מה לראות</h3><ul><li>אנדרטת גיבורי הגטו של נתן רפופורט: דמויות בתנועה, כל אחת נושאת משהו אחר.</li><li>מוזיאון POLIN: חזית זכוכית עם חריץ אנכי, ולובי גבוה ושקט שהכניסה אליו חופשית.</li><li>הבלוקים האחידים והרחובות הרחבים של מוראנוב: שכונה שנבנתה אחרי המלחמה.</li></ul>
+<h3>טוב לדעת</h3><ul><li>האנדרטה נחנכה ב־1948. מי שעמד כאן אז ראה שדה הריסות.</li><li>POLIN נפתח לקהל באפריל 2013, ותערוכת הקבע ב־2014. האדריכלים: ריינר מהלמקי ואילמרי לאהדלמה מפינלנד. ביקור בתערוכה לוקח שעתיים ויותר ואינו כלול בחישוב הזמן כאן. סגור בימי שלישי (לפי הסיור הקולי, <span class="no">בדקו שוב</span>).</li><li>שכונת מוראנוב הדרומית תוכננה בידי בוהדן לאכרט. לפי Culture.pl הוא פרש מהפרויקט ב־1951, ושלבים מאוחרים נבנו בידי אחרים.</li><li><b>נטען ולא מבוסס:</b> שחלק מהבניינים נבנו מהריסות הגטו. אין מקור אחד שאפשר להישען עליו.</li></ul>
+<h3>טיפ</h3><p>זה אתר זיכרון: להתייחס בשקט וכבוד. לובי POLIN הוא מחסה חם וחינמי.</p>
+<div class="x"><b>גם בסיור הקולי:</b><br><a href="../route-banks/">מוראנוב מול פראגה, תחנה 1: אנדרטת גיבורי הגטו</a><br><a href="../route-banks/">תחנה 2: מוזיאון POLIN</a><br><a href="../route-layers/">הפלימפססט המלא, תחנות 3–4: מוראנוב ו־POLIN</a><br><a href="../warsaw/">שואת יהודי ורשה, תחנה 5: האנדרטה ו־POLIN</a></div>
+<div class="row">
+<a class="btn p" href="#s4" data-go="3">לתחנה הבאה: חומת הגטו ←</a>
+<a class="btn" href="#map" data-show="2">הצג במפה</a>
+<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=52.2495,20.9936">פתח בגוגל מפות</a>
+</div></section>
+<section class="st" id="s4"><h2><span class="num">4</span><span>שריד חומת הגטו, Złota 62</span></h2>
+<p class="addr">Sienna 55 / Złota 62, חצר פנימית של בית מגורים</p>
+<div class="leg">מהתחנה הקודמת: כ־2.8 ק״מ באוויר. מומלץ תחבורה ציבורית (הערכה: 15–20 דק׳, <span class="no">קווים לא אומתו</span>) או הליכה של כ־37 דק׳ · כ־15 דק׳</div>
+<figure><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Fragment_muru_getta_ul._Z%C5%82ota_62.jpg?width=1000" alt="מוראנוב הדרומית ושרידי החומה"><figcaption>מוראנוב הדרומית ושרידי החומה · צילום: Adrian Grycuk, ויקימדיה קומונס, CC BY-SA 3.0 pl</figcaption></figure>
+<p>אחד השרידים האותנטיים המעטים של חומת הגטו, בחצר של בית מגורים רגיל. קטע קטן של לבנים אדומות בין בניינים, ללא שלט גדול. זה בדיוק מה שהופך אותו למרגש: השאר נעלם או שוכב מתחת לרחובות.</p>
+<h3>מה לראות</h3><ul><li>קטע החומה בחצר: לבנים אדומות, כ־35 מטר באורך וכ־3 מטרים בגובה (לפי הסיור הקולי).</li><li>הכניסה מרחוב Złota 62.</li></ul>
+<h3>טוב לדעת</h3><ul><li>זו חצר של דיירים: להיכנס בשקט ולא להפריע.</li><li>ב־12.10.1940 הוכרז רשמית "רובע המגורים היהודי", ובנובמבר נאטמו המעברים (לפי הסיור הקולי).</li></ul>
+<h3>טיפ</h3><p>אם השער סגור, אין להיכנס בכוח. התחנה חשובה אבל אפשר לוותר עליה.</p>
+<div class="x"><b>גם בסיור הקולי:</b><br><a href="../route-banks/">מוראנוב מול פראגה, תחנה 3: מוראנוב הדרומית ושרידי החומה</a><br><a href="../warsaw/">שואת יהודי ורשה, תחנה 3: שרידי חומת הגטו</a></div>
+<div class="row">
+<a class="btn p" href="#s5" data-go="4">לתחנה הבאה: בית הכנסת נוז׳יק ←</a>
+<a class="btn" href="#map" data-show="3">הצג במפה</a>
+<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=52.2306,20.9985">פתח בגוגל מפות</a>
+</div></section>
+<section class="st" id="s5"><h2><span class="num">5</span><span>בית הכנסת נוז׳יק</span></h2>
+<p class="addr">Twarda 6, Śródmieście</p>
+<div class="leg">מהתחנה הקודמת: כ־750 מ׳, כ־10 דק׳ הליכה (הערכה לפי מרחק אווירי) · כ־20 דק׳</div>
+<figure><img loading="lazy" src="../warsaw/images/station_1_nozyk_synagogue.png" alt="חזית בית הכנסת נוז׳יק ברחוב Twarda 6"><figcaption>חזית בית הכנסת נוז׳יק ברחוב Twarda 6 · צילום: מתוך סיור &quot;שואת יהודי ורשה&quot; באתר</figcaption></figure>
+<p>בית הכנסת הפעיל היחיד בוורשה ששרד מלפני מלחמת העולם השנייה. הוא מראה שהחיים היהודיים בעיר נמשכים, ושגם אחרי החורבן יש קהילה שמתפללת.</p>
+<h3>מה לראות</h3><ul><li>החזית והחצר.</li><li>האזור שמסביב היה חלק מהגטו (ה"גטו הקטן").</li></ul>
+<h3>טוב לדעת</h3><ul><li>נבנה בשנים 1898–1903 מכספם של זלמן וריבקה נוז׳יק.</li><li>במלחמה הפכו אותו הגרמנים לאורווה ולמחסן מספוא. לפי הסיור הקולי, שימוש זה הציל את שלד הבניין מפיצוץ.</li><li>כללי כניסה ושעות לביקור <span class="no">לא אומתו</span>. זהו בית כנסת פעיל.</li></ul>
+<h3>טיפ</h3><p>אם סגור לביקורים, מספיק לצפות מבחוץ וללכת הלאה.</p>
+<div class="x"><b>גם בסיור הקולי:</b><br><a href="../warsaw/">שואת יהודי ורשה, תחנה 1: בית הכנסת נוז׳יק</a></div>
+<div class="row">
+<a class="btn p" href="#s6" data-go="5">לתחנה הבאה: ארמון התרבות ←</a>
+<a class="btn" href="#map" data-show="4">הצג במפה</a>
+<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=52.2356,20.9999">פתח בגוגל מפות</a>
+</div></section>
+<section class="st" id="s6"><h2><span class="num">6</span><span>ארמון התרבות והמדע וכיכר המצעדים</span></h2>
+<p class="addr">Plac Defilad 1</p>
+<div class="leg">מהתחנה הקודמת: כ־800 מ׳, כ־11 דק׳ הליכה (הערכה לפי מרחק אווירי) · כ־30 דק׳</div>
+<figure><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Warszawa_-_Pa%C5%82ac_Kultury_i_Nauki_%284%29.jpg?width=1000" alt="ארמון התרבות והמדע"><figcaption>ארמון התרבות והמדע · צילום: Fred Romero, ויקימדיה קומונס, CC BY 2.0</figcaption></figure>
+<p>הבניין הגבוה בעיר, ואחד השנויים במחלוקת: מתנה סובייטית שנבנתה אחרי המלחמה. מולו, בכיכר המצעדים, עומד המוזיאון החדש לאמנות מודרנית. שני הבניינים יחד מספרים איך ורשה מתמודדת עם עברה.</p>
+<h3>מה לראות</h3><ul><li>ארמון התרבות והמדע (PKiN): חזית מעוטרת ומגדל מדורג.</li><li>המוזיאון לאמנות מודרנית: קופסת בטון לבנה, שקטה ואופקית, שניצבת בכוונה מול המגדל.</li><li>הכיכר הגדולה בין שניהם.</li></ul>
+<h3>טוב לדעת</h3><ul><li>PKiN נבנה בין 1952 ל־1955, בגובה של כ־237 מטר, בתכנון האדריכל הסובייטי לב רודנב. נחשב מתנה של ברית המועצות לפולין.</li><li>המוזיאון לאמנות מודרנית נפתח ב־2024, בתכנון האמריקאי תומס פייפר.</li><li>הבניין שנוי במחלוקת: לחלק מהפולנים הוא סמל שליטה זרה, ולאחרים ציון דרך אהוב.</li></ul>
+<h3>טיפ</h3><p>תצפית PKiN ושעות הכניסה למוזיאון <span class="no">לא אומתו</span>. הכיכר חשופה לרוח.</p>
+<div class="x"><b>גם בסיור הקולי:</b><br><a href="../route-layers/">הפלימפססט המלא, תחנה 7: ארמון התרבות, המוזיאון החדש ו־Varso</a><br><a href="../route-modern/">מודרניזם ועכשוויות, תחנות 2 ו־6: ארמון התרבות והמוזיאון לאמנות מודרנית</a></div>
+<div class="row">
+<a class="btn p" href="#s7" data-go="6">לתחנה הבאה: Varso ←</a>
+<a class="btn" href="#map" data-show="5">הצג במפה</a>
+<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=52.2318,21.0067">פתח בגוגל מפות</a>
+</div></section>
+<section class="st" id="s7"><h2><span class="num">7</span><span>Varso Tower</span></h2>
+<p class="addr">Chmielna / Rondo Daszyńskiego, Varso Place</p>
+<div class="leg">מהתחנה הקודמת: כ־700 מ׳, כ־9 דק׳ הליכה (הערכה לפי מרחק אווירי) · כ־20 דק׳</div>
+<figure><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/2025_Warszawa_Varso_Tower%2C_1.jpg?width=1000" alt="Varso Place והתצפית"><figcaption>Varso Place והתצפית · צילום: Cybularny, ויקימדיה קומונס, CC0</figcaption></figure>
+<p>התחנה האחרונה היא הוורשה של היום: מגדל זכוכית שהוא הבניין הגבוה באיחוד האירופי. אחרי חורבות, שחזור וסמל סובייטי, זו עיר שמסתכלת קדימה.</p>
+<h3>מה לראות</h3><ul><li>המגדל והבניינים שבמתחם Varso Place.</li><li>אם יש זמן: תצפית Highline, בגובה של כ־230 מטר, שמראה את כל מה שעברתם: ארמון התרבות, החומה המזרחית והמוזיאון החדש.</li></ul>
+<h3>טוב לדעת</h3><ul><li>המגדל תוכנן על ידי Foster + Partners והושלם בשנים האחרונות. גובהו כ־310 מטרים כולל הצריח (לפי הסיור הקולי).</li><li>מחיר ושעות התצפית <span class="no">לא אומתו</span>.</li></ul>
+<h3>טיפ</h3><p>כאן הסיור מסתיים. הבניין סמוך לתחנת הרכבת המרכזית ולתחבורה הציבורית.</p>
+<div class="x"><b>גם בסיור הקולי:</b><br><a href="../route-modern/">מודרניזם ועכשוויות, תחנה 7: Varso Place והתצפית</a></div>
+<div class="row">
+<a class="btn p" href="#map">סיום: חזרה למפה</a>
+<a class="btn" href="#map" data-show="6">הצג במפה</a>
+<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=52.2288735,21.0006785">פתח בגוגל מפות</a>
+</div></section>
+<div class="opt"><h3 style="margin-top:0">אם נשאר זמן ואור</h3><ul><li><b>רובע פראגה (Praga) והגדה המזרחית</b>: בתים ששרדו, מוזיאון פראגה ו־Koneser (מוראנוב מול פראגה, תחנות 4–7).</li><li><b>כיכר החוקה ורובע MDM</b>: ריאליזם סוציאליסטי (מודרניזם ועכשוויות, תחנה 1).</li><li><b>מוקד הזיכרון של שואת יהודי ורשה</b>: נתיב הזיכרון, תל מילא 18 והאומשלאגפלאץ (שואת יהודי ורשה, תחנות 6–7).</li></ul></div>
+</main>
+<footer>הטקסטים מבוססים על תסריטי הסיורים הקוליים באתר, שנבדקו מול מקורות (ביניהם UNESCO ו־Culture.pl). מה שסומן "לא אומת" טרם אומת. התמונות מוויקימדיה קומונס, עם צלם ורישיון מתחת לכל תמונה.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script><script>
+var P=[{"n": 1, "t": "כיכר הטירה", "lat": 52.2472527, "lng": 21.0133776}, {"n": 2, "t": "הברביקן", "lat": 52.2501, "lng": 21.0102}, {"n": 3, "t": "POLIN ומוראנוב", "lat": 52.2495, "lng": 20.9936}, {"n": 4, "t": "חומת הגטו", "lat": 52.2306, "lng": 20.9985}, {"n": 5, "t": "בית הכנסת נוז׳יק", "lat": 52.2356, "lng": 20.9999}, {"n": 6, "t": "ארמון התרבות", "lat": 52.2318, "lng": 21.0067}, {"n": 7, "t": "Varso", "lat": 52.2288735, "lng": 21.0006785}];
+(function(){
+var el=document.getElementById('map');
+if(!window.L){el.innerHTML='<p style="padding:1rem">המפה אינה זמינה ללא חיבור לרשת. אפשר להשתמש בכפתור "פתח בגוגל מפות" שבכל תחנה.</p>';return}
+var map=L.map('map',{scrollWheelZoom:false});
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+var ll=P.map(function(p){return[p.lat,p.lng]});
+L.polyline(ll,{color:'#8c3b24',weight:3,dashArray:'6 8',opacity:.8}).addTo(map);
+var ms=[];
+P.forEach(function(p,i){
+ var m=L.marker([p.lat,p.lng],{icon:L.divIcon({className:'',html:'<div class="pin">'+p.n+'</div>',iconSize:[30,30],iconAnchor:[15,15]})}).addTo(map);
+ m.bindTooltip(p.n+'. '+p.t,{direction:'top'});
+ m.on('click',function(){location.hash='s'+p.n});
+ ms.push(m)});
+map.fitBounds(L.latLngBounds(ll).pad(.15));
+function mark(i){ms.forEach(function(m,k){var e=m.getElement();if(e){var d=e.firstChild;if(d)d.className='pin'+(k===i?' on':'')}})}
+document.querySelectorAll('[data-show]').forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-show');mark(i);map.setView(ll[i],16)})});
+var io=window.IntersectionObserver&&new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){mark(+e.target.id.slice(1)-1)}})},{rootMargin:'-30% 0px -60% 0px'});
+if(io)document.querySelectorAll('.st').forEach(function(s){io.observe(s)});
+})();
+</script></body></html>
