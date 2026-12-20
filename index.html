@@ -63,7 +63,7 @@ h2{margin:.2rem 0 0;font-weight:300;font-size:clamp(3.4rem,8vw,6.4rem);line-heig
 footer{background:var(--ink);padding:2rem clamp(1.25rem,5vw,4.5rem);color:var(--mute);font-size:.86rem}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 2rem}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-.dest h2 a.hl{color:inherit;text-decoration:none}.dest h2 a.hl:hover,.dest h2 a.hl:focus-visible{text-decoration:underline}.dest .ph a{display:block}</style></head>
+.dest h2 a.hl{color:inherit;text-decoration:none}.dest h2 a.hl:hover,.dest h2 a.hl:focus-visible{text-decoration:underline}.dest .ph a{display:block;height:100%}</style></head>
 <body>
 <header class="hero">
  <svg class="rose" id="rose" viewBox="0 0 1000 1000" aria-hidden="true"></svg>
@@ -75,9 +75,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
   <h1>צידה<br>לדרך</h1>
   <p class="lede">חומרי הכנה לטיולים: סיורים קוליים, מפות, ספרייה ורישום. הכול מוכן לפני היציאה.</p>
  </div>
- <div class="next" id="next" hidden>
-  <b>היציאה הבאה</b><span id="nx-name"></span><span class="days" id="nx-days"></span><span id="nx-unit"></span>
- </div>
 <a class="cue" href="#yaadim"><span>לגלול אל היעדים</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
 </header>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="mini"><circle cx="50" cy="50" r="48" fill="none" stroke="#d3a85a" stroke-width="3"/><g id="mini-r" stroke="#d3a85a" stroke-width="2.4" stroke-linecap="round"></g><circle cx="50" cy="50" r="4" fill="#d3a85a"/></g></defs></svg>
@@ -86,11 +83,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
 <script>
 // להוספת יעד: להוסיף אובייקט ל־DESTS. url ריק לקטגוריה = "בקרוב".
 const DESTS=[
- {name:"פראג",place:"צ'כיה",when:"ינואר 2027",start:"2027-01-01",
+ {name:"פראג",place:"צ'כיה",when:"ינואר 2027",
   text:"שלושה סיורים קוליים מהעיר העתיקה ועד הרובע היהודי, עם ספרייה, אוכל כשר ומפה.",
   url:"prague/",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Prag,_Blick_von_der_Prager_Burg_--_2019_--_6672-5.jpg?width=1400",credit:"Dietmar Rabich, CC BY-SA 4.0",
   cats:[["סיורים קוליים","3 מסלולים","prague/"],["מפה","37 נקודות","prague/map/"],["ספרייה","","prague/library/"],["כלכלה","","prague/library/economy.html"],["ספרים","5 חנויות","prague/library/books.html"],["איור ורישום","","prague/library/sketch.html"]]},
- {name:"ורשה",place:"פולין",when:"מרץ 2027",start:"2027-03-01",
+ {name:"ורשה",place:"פולין",when:"מרץ 2027",
   text:"ארבעה סיורים קוליים: שואת יהודי ורשה, שכבות העיר, המודרניזם ושני עברי הוויסלה.",
   url:"warsaw/",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Castle_Square_(22346p).jpg?width=1400",credit:"Rhododendrites, CC BY-SA 4.0",
   cats:[["סיורים קוליים","4 מסלולים","warsaw/"],["מפה","","warsaw/map/"],["ספרייה","","warsaw/warsaw-library/"],["כלכלה","10 שקפים","warsaw/warsaw-library/economy.html"],["ספרים","5 חנויות","warsaw/warsaw-library/books.html"],["איור ורישום","","warsaw/warsaw-sketch/"]]}
@@ -107,8 +104,5 @@ document.getElementById('list').innerHTML=DESTS.map(d=>`<article class="dest"><d
  for(let i=0;i<32;i++){const a=i*Math.PI*2/32+rot,L=i%2==0?(i%4==0?420:370):260,w=i%2==0?1.1:.7;h+=`<line x1="${C}" y1="${C}" x2="${C+L*Math.cos(a)}" y2="${C+L*Math.sin(a)}" stroke="#d3a85a" stroke-width="${w}" opacity=".55"/>`}
  h+=`<circle cx="${C}" cy="${C}" r="5" fill="#d3a85a"/>`;g.innerHTML=h;
  const m=document.getElementById('mini-r');let k='';for(let i=0;i<16;i++){const a=i*Math.PI/8-.12,L=i%2?26:40;k+=`<line x1="50" y1="50" x2="${50+L*Math.cos(a)}" y2="${50+L*Math.sin(a)}"/>`}m.innerHTML=k;})();
-/* היציאה הבאה */
-(function(){const now=new Date(),up=DESTS.map(d=>({d,t:new Date(d.start+'T00:00:00')})).filter(x=>x.t>now).sort((a,b)=>a.t-b.t)[0];if(!up)return;
- const n=Math.ceil((up.t-now)/864e5);document.getElementById('nx-name').textContent=up.d.name;document.getElementById('nx-days').textContent=n;document.getElementById('nx-unit').textContent=n==1?'יום':'ימים';/* ספירה לאחור הוסרה מטעמי פרטיות */})();
 </script>
 </body></html>
