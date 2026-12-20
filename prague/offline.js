@@ -3,7 +3,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const abs = (u, base) => new URL(u, base || location.href).href;
   const FONT_CSS = (document.querySelector('link[href*="fonts.googleapis"]') || {}).href;
-  const BASE_FILES = () => ['./', 'index.html', 'tours.js', 'header.svg'].map((u) => abs(u))
+  const BASE_FILES = () => ['./', 'index.html', 'tours.js'].map((u) => abs(u))
     .concat((typeof TOURS !== "undefined" ? TOURS : []).map((t) => t.cover).filter((c) => c && !/^https?:/.test(c)).map((c) => abs(c)));
 
   async function fontFiles() {
@@ -31,12 +31,29 @@
     const pages = [base, base + 'index.html', base + 'tour.js', abs('engine/engine.js'), abs('engine/style.css')];
     return { cache: `tour-${TOUR.id}-v${TOUR.version}`, required: [...new Set(pages.concat(BASE_FILES(), imgs, await fontFiles()))], optional: audio };
   }
-  async function libraryUnit() {
-    const idx = abs('library/index.html');
+  // דף בודד (חשיפה, סיור אזורי, מדריך): הדף, התמונות, הסקריפטים, הגופנים והקול (אם קיים)
+  async function pageAssets(url) {
+    try {
+      const doc = new DOMParser().parseFromString(await (await fetch(url, { cache: 'no-cache' })).text(), 'text/html');
+      const pick = (sel, attr) => [...doc.querySelectorAll(sel)].map((e) => e.getAttribute(attr)).filter((v) => v && !/^(data:|#|mailto:)/.test(v)).map((v) => abs(v, url));
+      const audio = pick('audio[src], audio source[src]', 'src');
+      const files = [].concat(pick('img[src]', 'src'), pick('script[src]', 'src'), pick('link[rel~="stylesheet"][href]', 'href'));
+      return { files: files.filter((f) => !audio.includes(f)), audio };
+    } catch (e) { return { files: [], audio: [] }; }
+  }
+  async function pageUnit(t) {
+    const idx = t.url ? abs(t.url) : abs(t.folder + '/index.html');
+    const a = await pageAssets(idx);
+    const ver = t.version || 1;
+    const id = (t.url || t.folder).replace(/[^\w-]+/g, '_');
+    return { cache: `unit-page-${id}-v${ver}`, required: [...new Set([idx, idx.replace(/index\.html$/, '')].concat(BASE_FILES(), a.files, await fontFiles()))], optional: a.audio };
+  }
+  async function libraryUnit(folder) {
+    const idx = abs((folder || 'library') + '/index.html');
     const doc = new DOMParser().parseFromString(await (await fetch(idx)).text(), 'text/html');
     const pages = [idx].concat([...doc.querySelectorAll('a[href$=".html"]')].map((a) => abs(a.getAttribute('href'), idx)));
     const imgs = (await Promise.all(pages.map(pageImages))).flat();
-    return { cache: 'unit-library-v1', required: [...new Set(pages.concat(BASE_FILES(), imgs, await fontFiles()))], optional: [] };
+    return { cache: 'unit-' + (folder || 'library') + '-v1', required: [...new Set(pages.concat(BASE_FILES(), imgs, await fontFiles()))], optional: [] };
   }
   async function mapUnit() {
     const m = abs('map/');
@@ -45,9 +62,11 @@
   function unitsFromTours() {
     const out = [];
     (typeof TOURS !== "undefined" ? TOURS : []).forEach((t) => {
+      const id = (t.url || t.folder).replace(/[^\w-]+/g, '_');
       if (t.kind === 'audio') out.push({ id: t.folder, title: t.title, note: 'סיור קולי: דפים, תמונות וקול', build: () => tourUnit(t) });
-      else if (t.folder === 'library' && !t.url) out.push({ id: 'library', title: t.title, note: 'כולל את כל המאמרים, הקומיקס ורשימת האתרים', build: libraryUnit });
+      else if (t.kind === 'summary') out.push({ id: t.folder, title: t.title, note: 'כולל את כל המאמרים, הקומיקס ורשימת האתרים', build: () => libraryUnit(t.folder) });
       else if (t.folder === 'map') out.push({ id: 'map', title: t.title, note: 'הדף נשמר. אריחי המפה עצמם דורשים חיבור', build: mapUnit });
+      else if (t.kind === 'intro' || t.kind === 'guide') out.push({ id, title: t.title, note: t.group === 'region' ? 'סיור אזורי: דף, תמונות, מצפנים וסיפורים (המפה דורשת חיבור)' : 'דף, תמונות וקול (אם קיים)', build: () => pageUnit(t) });
     });
     return out;
   }

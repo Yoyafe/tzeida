@@ -53,6 +53,7 @@ var chips=g("cv-chips");CUR.forEach(function(x,i){var bt=document.createElement(
 a.addEventListener("input",fa);b.addEventListener("input",fb);a.value=CUR[0].s;show();fa();
 if(window.fetch)CUR.forEach(function(x){fetch("https://api.frankfurter.dev/v1/latest?base="+x.c+"&symbols=ILS",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var r=j&&j.rates&&j.rates.ILS;if(r>0){st[x.c]={rate:r,date:j.date,live:true};try{localStorage.setItem("cv-"+x.c,JSON.stringify({rate:r,date:j.date}))}catch(e){}show();fa()}}).catch(function(){})})})();</script><div id="list"></div></main>
 <script src="tours.js"></script>
+<script src="offline.js"></script>
 <script>
 const icon=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 // kind בקובץ tours.js: audio / intro / summary
