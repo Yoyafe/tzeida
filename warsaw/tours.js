@@ -1,6 +1,6 @@
 // רשימת הסיורים בפורטל. להוספת סיור: להוסיף שורה. kind: "audio" (הדרכה קולית), "intro" (חשיפה), "summary" (סיכום נושא), "guide" (מדריך כיס).
 const TOURS = [
-  { folder: "intro", kind: "intro", title: "ורשה ב־4 שעות: סיור חשיפה", place: "ורשה, פולין", summary: "בריף של חצי יום לעיר: 7 תחנות עם מפה, תמונות וקישורים אל הסיורים הקוליים.", cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Plac_Zamkowy_-_panoramio_-_Mister_No_%285%29.jpg?width=400" },
+  { folder: "intro", kind: "intro", title: "ורשה ב־4 שעות: סיור חשיפה", place: "ורשה, פולין", summary: "בריף של חצי יום לעיר: 7 תחנות עם מפה, מצפן, סיפורים ואגדות (מסומנים), תמונות וקישורים אל הסיורים הקוליים.", cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Plac_Zamkowy_-_panoramio_-_Mister_No_%285%29.jpg?width=400" },
   { folder: "warsaw", kind: "audio", title: "שואת יהודי ורשא", place: "ורשה, פולין", summary: "מבוא ו־7 תחנות, מבית הכנסת נוז'יק עד האומשלאגפלאץ.", cover: "warsaw/images/station_4_ghetto_heroes_monument_polin.png" },
   { folder: "route-layers", kind: "audio", title: "הפלימפססט המלא", place: "ורשה, פולין", summary: "מכונת זמן אדריכלית: מהעיר העתיקה, דרך אזור הגטו לשעבר, ועד Varso. מבוא ו־7 תחנות, בקול נשי.", cover: "route-layers/cover.svg" },
   { folder: "route-modern", kind: "audio", title: "מודרניזם ועכשוויות", place: "ורשה, פולין", summary: "מרובע MDM דרך החומה המזרחית ועד קו הרקיע של היום. מבוא ו־7 תחנות, בקול נשי.", cover: "route-modern/cover.svg" },
