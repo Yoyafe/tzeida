@@ -24,13 +24,23 @@ small{color:#8c3b24;font-weight:500}h2{font-size:1.2rem;line-height:1.3;margin:.
 
 @media (min-width:900px){
 main{max-width:72rem;padding-top:2.5rem}
-#list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:2.5rem}
 .stop{flex-direction:column;align-items:center;text-align:center;padding:0 1.5rem;min-height:0}
 .ph img{width:190px;height:190px}.ph b{width:52px;height:52px}.ph b svg{width:27px;height:27px}
 .stop:not(:last-child):before{top:95px;height:0;right:50%;width:100%;border-right:0;border-top:3px dashed #8c3b24}
 .stop:nth-child(3n):before{display:none}
 h2{font-size:1.35rem}
 }
+
+.grp{background:#faf6ea;border-radius:16px;border-right:8px solid var(--gc);margin:0 0 1rem}
+.gh{display:flex;align-items:center;justify-content:space-between;gap:.8rem;min-height:64px;padding:.7rem 1.1rem;cursor:pointer;list-style:none}
+.gh::-webkit-details-marker{display:none}.gh b{display:block;font-size:1.2rem}.gh em{display:block;font-style:normal;font-size:.88rem;color:#6d6552}
+.gh .n{flex:none;font-style:normal;font-weight:700;min-width:34px;height:34px;border-radius:17px;background:var(--gc);color:#fff;display:grid;place-items:center;padding:0 .5rem;position:relative;padding-inline-end:1.9rem}
+.gh .n:after{content:"";position:absolute;inset-inline-end:.7rem;top:11px;width:8px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.grp[open] .gh .n:after{transform:rotate(-135deg);top:15px}
+.gh:focus-visible{outline:3px solid #c98a2b;outline-offset:2px;border-radius:12px}
+.soon .gh{cursor:default;opacity:.65}.soon em{font-weight:500;color:var(--gc)}
+.glist{padding:1rem 1.1rem .2rem}
+@media (min-width:900px){#list{display:block;max-width:72rem;margin:0 auto}.glist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:2.5rem;padding:1.5rem 1rem .5rem}}
 </style>
 </head>
 <body>
@@ -55,7 +65,18 @@ summary:['סיכום נושא','<rect x="5" y="3" width="14" height="18" rx="2"/
 KINDS.guide=['מדריך כיס','<path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/>'];
 const badge=k=>KINDS[k]?`<b>${icon(KINDS[k][1])}</b>`:'';
 const label=k=>KINDS[k]?KINDS[k][0]+' · ':'';
-document.getElementById('list').innerHTML=TOURS.map(t=>`<a class="stop" href="${t.url||t.folder+'/'}"><span class="ph"><img src="${t.cover}" alt="" loading="lazy">${badge(t.kind)}</span><span><small>${label(t.kind)}${t.place}</small><h2>${t.title}</h2><p>${t.summary}</p></span></a>`).join('');
+const GROUPS=[
+ {id:'expo',title:'סיורי חשיפה',desc:'בריף של חצי יום לעיר, לכניסה הראשונה אליה',color:'#c98a2b'},
+ {id:'theme',title:'סיורים נושאיים',desc:'סיורים לפי נושא, עם הדרכה קולית',color:'#8c3b24'},
+ {id:'region',title:'סיורים אזוריים',desc:'סיורים לפי אזור בעיר, כשלוש שעות כל אחד',color:'#4a7a86'},
+ {id:'more',title:'מדריכים וספרייה',desc:'מפה, ספרייה, מדריכי כיס וסיכומים',color:'#6d6552'}];
+const card=t=>`<a class="stop" href="${t.url||t.folder+'/'}"><span class="ph"><img src="${t.cover}" alt="" loading="lazy">${badge(t.kind)}</span><span><small>${label(t.kind)}${t.place}</small><h2>${t.title}</h2><p>${t.summary}</p></span></a>`;
+const hash=decodeURIComponent(location.hash.slice(1));
+document.getElementById('list').innerHTML=GROUPS.map((g,i)=>{
+ const items=TOURS.filter(t=>(t.group||'more')===g.id);
+ if(!items.length)return `<div class="grp soon" style="--gc:${g.color}"><div class="gh"><span><b>${g.title}</b><em>בקרוב</em></span></div></div>`;
+ const open=hash?hash===g.id:i===0;
+ return `<details class="grp" id="${g.id}" style="--gc:${g.color}"${open?' open':''}><summary class="gh"><span><b>${g.title}</b><em>${g.desc}</em></span><i class="n">${items.length}</i></summary><div class="glist">${items.map(card).join('')}</div></details>`}).join('');
 
 </script>
 </body>
