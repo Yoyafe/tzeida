@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>פראג ב־4 שעות: סיור חשיפה</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23efe6d2%22/%3E%3Cpolygon%20points%3D%2250.0%2C4.0%2053.7%2C31.4%2064.5%2C14.9%2060.6%2C34.2%2082.5%2C17.5%2065.8%2C39.4%2085.1%2C35.5%2068.6%2C46.3%2096.0%2C50.0%2068.6%2C53.7%2085.1%2C64.5%2065.8%2C60.6%2082.5%2C82.5%2060.6%2C65.8%2064.5%2C85.1%2053.7%2C68.6%2050.0%2C96.0%2046.3%2C68.6%2035.5%2C85.1%2039.4%2C65.8%2017.5%2C82.5%2034.2%2C60.6%2014.9%2C64.5%2031.4%2C53.7%204.0%2C50.0%2031.4%2C46.3%2014.9%2C35.5%2034.2%2C39.4%2017.5%2C17.5%2039.4%2C34.2%2035.5%2C14.9%2046.3%2C31.4%22%20fill%3D%22%238c3b24%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%227%22%20fill%3D%22%23efe6d2%22/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:4.2rem}body{margin:0;min-height:100vh;font-family:Rubik,sans-serif;background:#efe6d2;color:#2b2a24;line-height:1.75}
+header,main{max-width:46rem;margin:auto;padding:0 1rem}header{padding-top:1rem;text-align:center}.back{display:block;text-align:right;color:#8c3b24;text-decoration:none;min-height:44px;line-height:44px}
+h1{font-size:clamp(1.6rem,6vw,2.4rem);font-weight:900;line-height:1.25;margin:.4rem 0}header p{margin:0 0 .8rem;color:#6d6552}
+.facts{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:.6rem 0 1rem}.facts div{background:#faf6ea;border-radius:12px;padding:.4rem .9rem;border:1px solid #ddd2b6;font-size:.92rem}.facts b{display:block;font-size:1.05rem}
+.note{background:#faf6ea;border-radius:12px;padding:.7rem 1rem;border-right:6px solid #c98a2b;margin:1rem 0;line-height:1.6;font-size:.95rem}
+#map{height:min(62vh,460px);min-height:320px;border-radius:14px;border:1px solid #ddd2b6;margin:1rem 0;z-index:1}
+.chips{position:sticky;top:0;z-index:600;background:#efe6d2;display:flex;gap:.35rem;justify-content:center;flex-wrap:wrap;padding:.45rem .3rem;border-bottom:2px solid #8c3b24}
+.chips a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:50%;background:#faf6ea;border:1px solid #8c3b24;color:#8c3b24;font-weight:700;text-decoration:none}
+.chips a:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid #c98a2b;outline-offset:2px}
+.st{background:#faf6ea;border-radius:16px;border-right:6px solid #8c3b24;padding:1rem 1.1rem 1.2rem;margin:1.2rem 0}
+.st h2{font-size:1.4rem;line-height:1.35;margin:.1rem 0 .2rem;display:flex;gap:.6rem;align-items:flex-start}.num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:2.2rem;height:2.2rem;border-radius:50%;background:#8c3b24;color:#fff;font-size:1.05rem}
+.addr{color:#6d6552;font-size:.9rem;margin:0}.leg{background:#efe6d2;border-radius:10px;padding:.35rem .7rem;font-size:.9rem;margin:.6rem 0;color:#4a4333}
+figure{margin:.8rem 0}figure img{width:100%;height:auto;max-height:340px;object-fit:cover;border-radius:12px;display:block;background:#ddd2b6}figcaption{font-size:.78rem;color:#6d6552;margin-top:.2rem}
+h3{font-size:1.02rem;margin:1rem 0 .2rem;color:#8c3b24}ul{margin:.2rem 0;padding-inline-start:1.3rem}li{margin:.2rem 0}
+.x{background:#efe6d2;border-radius:12px;padding:.6rem .8rem;margin:.8rem 0;font-size:.92rem}.x b{color:#4a7a86}.x a{display:inline-block;margin:.15rem 0;color:#8c3b24;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}.btn{display:inline-flex;align-items:center;min-height:48px;padding:.4rem 1rem;border-radius:999px;border:1px solid #8c3b24;background:#faf6ea;color:#8c3b24;text-decoration:none;font:inherit;font-weight:500;cursor:pointer}.btn.p{background:#8c3b24;color:#fff}
+.ok{color:#2f6f3a;font-weight:500}.no{color:#8c3b24;font-weight:500}
+.opt{background:#faf6ea;border-radius:12px;padding:.7rem 1rem;margin:1rem 0}footer{max-width:46rem;margin:2rem auto 3rem;padding:0 1rem;color:#6d6552;font-size:.85rem}
+.pin{background:#8c3b24;color:#fff;border:2px solid #faf6ea;border-radius:50%;width:30px;height:30px;line-height:26px;text-align:center;font-weight:700;font-family:Rubik,sans-serif}.pin.on{background:#c98a2b;color:#2b2a24;transform:scale(1.2)}
+.leaflet-container{font-family:Rubik,sans-serif}.leaflet-popup-content{direction:rtl;text-align:right}
+@media print{body{background:#fff}.chips,#map,.row{display:none}.st{break-inside:avoid}}</style></head><body>
+<header><a class="back" href="../">→ ספריית פראג</a><h1>פראג ב־4 שעות</h1><p>סיור חשיפה לעיר: 8 תחנות, מפה וקישורים אל הסיורים הקוליים</p>
+<div class="facts"><div><b>כ־4 שעות</b>משך</div><div><b>8</b>תחנות</div><div><b>כ־3.6 ק״מ (הערכה)</b>הליכה</div></div></header>
+<nav class="chips" aria-label="תחנות"><a href="#s1" aria-label="תחנה 1: כיכר הרפובליקה">1</a><a href="#s2" aria-label="תחנה 2: Celetná">2</a><a href="#s3" aria-label="תחנה 3: העיר העתיקה">3</a><a href="#s4" aria-label="תחנה 4: הישן־חדש">4</a><a href="#s5" aria-label="תחנה 5: פינקס והקברות">5</a><a href="#s6" aria-label="תחנה 6: הספרדי ופריז׳סקה">6</a><a href="#s7" aria-label="תחנה 7: גשר קארל">7</a><a href="#s8" aria-label="תחנה 8: מאלה סטראנה">8</a></nav>
+<main>
+<div class="note"><b>איך משתמשים:</b> זהו בריף של חצי יום למי שרואה את פראג בפעם הראשונה. אין הקלטות: כל תחנה כתובה, עם תמונה וטיפים. בכל תחנה שמופיעה גם באחד הסיורים הקוליים יש קישור אליו, כדי להעמיק במקום. מרחקים וזמני הליכה הם <span class="no">הערכה</span> לפי קו אווירי ולא נמדדו בשטח. כל הכנסיות והמנזרים רק מבחוץ, ובתי הכנסת והמוזיאונים נכנסים פנימה. לוח הפתיחה של ינואר 2027 עדיין לא פורסם בחלק מהאתרים, ולכן בדקו שעות לפני היציאה.</div>
+<div id="map" role="region" aria-label="מפת התחנות"></div>
+<p class="addr">הקו המקווקו הוא סדר ההליכה. הקואורדינטות נלקחו מגוגל מפות ולא נבדקו בשטח.</p>
+<section class="st" id="s1"><h2><span class="num">1</span><span>כיכר הרפובליקה: אבק השרפה ובית העירייה</span></h2>
+<p class="addr">Náměstí Republiky, פראג 1</p>
+<div class="leg">נקודת פתיחה · כ־15 דק׳</div>
+<figure><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Prag,_Pulverturm_--_2019_--_6602.jpg?width=960" alt="מגדל אבק השרפה"><figcaption>מגדל אבק השרפה · צילום: Dietmar Rabich, CC BY-SA 4.0, Wikimedia Commons</figcaption></figure>
+<p>נקודת הפתיחה נוחה כי יש בה שני בניינים צמודים משני עולמות. מגדל אבק השרפה הוא שער גותי שאבן הפינה שלו הונחה ב־1475. לידו עומד בית העירייה (Obecní dům), יצירת ארט נובו שנבנתה בין 1905 ל־1912 באתר ארמון המלכים. מכאן יוצאת הדרך המלכותית אל העיר העתיקה.</p>
+<h3>מה לראות</h3><ul><li>חזית המגדל: רוב הפיסול והעיטור הוא שחזור ניאו־גותי של המאה ה־19, לא גותיקה מקורית.</li><li>מעל הכניסה לבית העירייה: הפסיפס "הוקרה לפראג" של קארל שפילאר, והכיפה המוזהבת.</li><li>שניהם בקו אחד: גותיקה כהה וכבדה מול ארט נובו מוזהב וקל.</li></ul>
+<h3>טוב לדעת</h3><ul><li>במגדל 186 מדרגות ספירליות, בלי מעלית. כניסה: 200 CZK, עם 50% הנחה בשעה הראשונה אחרי הפתיחה (לפי עמוד התיקונים באתר הסיורים). שעות ינואר 2027 <span class="no">לא אומתו</span>.</li><li>ב־28.10.1918, יום ההכרזה על עצמאות צ׳כוסלובקיה, התכנסה בבית העירייה הוועדה הלאומית.</li></ul>
+<h3>טיפ</h3><p>אם אין זמן לעלות, צילום משותף של שני הבניינים מהמדרכה לוקח דקה.</p>
+<div class="x"><b>גם בסיור הקולי:</b><br><a href="../route-a/">הדרך המלכותית, תחנה 1: מגדל אבק השרפה</a><br><a href="../route-b/">ארט נובו, קוביזם ומודרני, תחנה 1: בית העירייה</a></div>
+<div class="row">
+<a class="btn p" href="#s2" data-go="1">לתחנה הבאה: Celetná ←</a>
+<a class="btn" href="#map" data-show="0">הצג במפה</a>
+<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=50.0875,14.4278">פתח בגוגל מפות</a>
+</div></section>
+<section class="st" id="s2"><h2><span class="num">2</span><span>רחוב Celetná ובית המדונה השחורה</span></h2>
+<p class="addr">Celetná, Staré Město</p>
+<div class="leg">מהתחנה הקודמת: כ־300 מ׳, כ־4 דק׳ הליכה (הערכה לפי מרחק אווירי) · כ־10 דק׳</div>
+<figure><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Celetná_-_BugWarp_02.jpg?width=960" alt="רחוב Celetná"><figcaption>רחוב Celetná · צילום: BugWarp, CC0, Wikimedia Commons</figcaption></figure>
+<p>הקטע הראשון של הדרך המלכותית, מהמגדל אל הכיכר. ברחוב רואים איך נראית פראג מעל קומת החנויות: חזיתות בארוק וניאו־קלאסיות, ושלטי בתים. בראשית הרחוב, בפינה ליד Ovocný trh, עומד בית המדונה השחורה, אחד הבניינים הקוביסטיים המפורסמים בעולם.</p>
+<h3>מה לראות</h3><ul><li>שלטי הבתים: עד סוף המאה ה־18 לא היו מספרי בתים בפראג, והבתים זוהו לפי סמל על החזית.</li><li>בית המדונה השחורה: תוכנן בידי יוזף גוצ׳אר ונבנה ב־1911–1912 כחנות כלבו. החזית מורכבת ממשולשים וזוויות חדות.</li><li>בפינה, בשקע בקיר: פסל מדונה בארוק מן המאה ה־17, שנשמר מן הבית הישן ונתן לבית את שמו.</li></ul>
+<h3>טוב לדעת</h3><ul><li>הקוביזם הצ׳כי היה תנועה קצרה, משנת 1911 עד סוף שנות ה־20.</li><li>בבית יש מוזיאון וקפה מעוצב, אך שעותיהם בינואר 2027 <span class="no">לא אומתו</span>.</li></ul>
+<h3>טיפ</h3><p>בבוקר הרחוב שקט וטוב לצילום. אחר הצהריים הוא מתמלא.</p>
+<div class="x"><b>גם בסיור הקולי:</b><br><a href="../route-a/">הדרך המלכותית, תחנה 2: Celetná</a><br><a href="../route-b/">ארט נובו, קוביזם ומודרני, תחנה 2: בית המדונה השחורה</a></div>
+<div class="row">
+<a class="btn p" href="#s3" data-go="2">לתחנה הבאה: העיר העתיקה ←</a>
+<a class="btn" href="#map" data-show="1">הצג במפה</a>
+<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=50.0871695,14.4244266">פתח בגוגל מפות</a>
+</div></section>
+<section class="st" id="s3"><h2><span class="num">3</span><span>כיכר העיר העתיקה והשעון האסטרונומי</span></h2>
+<p class="addr">Staroměstské náměstí, פראג 1</p>
+<div class="leg">מהתחנה הקודמת: כ־350 מ׳, כ־5 דק׳ הליכה (הערכה לפי מרחק אווירי) · כ־25 דק׳</div>
+<figure><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Prague_Town_Hall_Clock_2021_16.jpg?width=960" alt="בניין העירייה הישנה והשעון האסטרונומי"><figcaption>בניין העירייה הישנה והשעון האסטרונומי · צילום: Scotch Mist, CC BY-SA 4.0, Wikimedia Commons</figcaption></figure>
+<p>לב פראג העתיקה, ומקום שבו אפשר ללמוד את כל העיר: כל חזית בסגנון אחר, וכולן יחד יוצרות אחדות. כאן נמצאים בית העירייה הישנה ובו השעון האסטרונומי, אנדרטת יאן הוס, וצריחי כנסיית גבירתנו שלפני טין.</p>
+<h3>מה לראות</h3><ul><li>השעון (Orloj): מופע שנים־עשר השליחים בכל שעה עגולה נמשך כשתי דקות. עיקר החוויה היא הציפייה, והצפייה בו מבחוץ וחינם.</li><li>על אבני הריצוף ליד העירייה: עשרים ושבעה צלבים. ב־1621 הוצאו להורג בכיכר 27 מנהיגי המרד הבוהמי אחרי קרב ההר הלבן.</li><li>אנדרטת יאן הוס, מ־1915 (500 שנה להוצאתו להורג), וארמון קינסקי הוורוד־לבן בסגנון רוקוקו.</li></ul>
+<h3>טוב לדעת</h3><ul><li>בניין העירייה נוסד ב־1338, והשעון פועל מאז 1410 לערך, אחד השעונים האסטרונומיים הוותיקים בעולם שעדיין פועלים.</li><li>כניסה למגדל העירייה (עם מעלית): 350 CZK בקופה, מוזל 230 (לפי עמוד התיקונים).</li><li>כנסיית טין נראית מבחוץ בלבד.</li></ul>
+<h3>טיפ</h3><p>כדאי להגיע חמש דקות לפני השעה העגולה. אם קר, יש אולם קטן מקורה בבניין העירייה.</p>
+<div class="x"><b>גם בסיור הקולי:</b><br><a href="../route-a/">הדרך המלכותית, תחנה 3: כיכר העיר העתיקה והשעון</a><br><a href="../route-c/">יוזפוב: הרובע היהודי, מתחיל דקות ספורות צפונה מכאן</a></div>
+<div class="row">
+<a class="btn p" href="#s4" data-go="3">לתחנה הבאה: הישן־חדש ←</a>
+<a class="btn" href="#map" data-show="2">הצג במפה</a>
+<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=50.0872,14.4207">פתח בגוגל מפות</a>
+</div></section>
+<section class="st" id="s4"><h2><span class="num">4</span><span>בית הכנסת הישן־חדש</span></h2>
+<p class="addr">רובע יוזפוב, ליד Maiselova 18 (מספר הבית של בית הכנסת עצמו: לא אומת)</p>
+<div class="leg">מהתחנה הקודמת: כ־450 מ׳, כ־6 דק׳ הליכה צפונה (הערכה) · כ־25 דק׳ (כולל כניסה)</div>
+<figure><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Old-New_Synagogue,_Prague_-_8283.jpg?width=960" alt="בית הכנסת הישן־חדש"><figcaption>בית הכנסת הישן־חדש · צילום: Jorge Royan, CC BY-SA 3.0, Wikimedia Commons</figcaption></figure>
+<p>מכאן מתחילה יוזפוב. זהו בית הכנסת הפעיל העתיק ביותר באירופה: בניין גותי מן המאה ה־13 עם גמלון לבנים מדורג. לאולם התפילה יורדים כמה מדרגות מתחת למפלס הרחוב, כי מפלס העיר עלה במשך מאות שנים.</p>
+<h3>מה לראות</h3><ul><li>הגמלון המדורג מלבנים, והאולם הנמוך והכבד.</li><li>בית העירייה היהודי ממש לידו: שני שעונים, ובאחד מהם מחוגים שנעים מימין לשמאל, כמו הקריאה בעברית.</li></ul>
+<h3>טוב לדעת</h3><ul><li><b>אגדה מול מחקר:</b> לפי המסורת השם הוא "על תנאי", אבנים שהובאו מבית המקדש. לפי המחקר, הבניין נקרא "החדש" כשנבנה, כדי להבדיל אותו מבית כנסת קדום ממנו, ואחר כך הפך ל"ישן־חדש". זו אגדה יפה, לא עובדה מתועדת.</li><li>הכניסה במסגרת כרטיס המוזיאון היהודי (כרטיס יוזפוב כולל, לפי המפה באתר: 600 CZK). שעות ינואר 2027 <span class="no">לא פורסמו</span>. האתרים היהודיים סגורים בשבתות.</li><li>בית העירייה היהודי סגור לתיירים: משרדי הקהילה.</li></ul>
+<h3>טיפ</h3><p>זה בית כנסת פעיל. כללי הכניסה והלבוש <span class="no">לא אומתו</span>: בדקו באתר המוזיאון היהודי לפני הביקור.</p>
+<div class="x"><b>גם בסיור הקולי:</b><br><a href="../route-c/">יוזפוב: הרובע היהודי, תחנה 1: הישן־חדש</a><br><a href="../route-c/">תחנה 2: בית העירייה היהודי</a></div>
+<div class="row">
+<a class="btn p" href="#s5" data-go="4">לתחנה הבאה: פינקס והקברות ←</a>
+<a class="btn" href="#map" data-show="3">הצג במפה</a>
+<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=50.0900716,14.4186049">פתח בגוגל מפות</a>
+</div></section>
+<section class="st" id="s5"><h2><span class="num">5</span><span>בית הכנסת פינקס ובית הקברות היהודי הישן</span></h2>
+<p class="addr">Široká 3, ובכניסה דרך מתחם המוזיאון (כתובת בית הקברות לא אומתה)</p>
+<div class="leg">מהתחנה הקודמת: כ־200 מ׳, כ־2 דק׳ הליכה (הערכה) · כ־50 דק׳</div>
+<figure><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Old_Jewish_Cemetery_in_Josefov,_Prague_-_8363.jpg?width=960" alt="בית הקברות היהודי הישן"><figcaption>בית הקברות היהודי הישן · צילום: Jorge Royan, CC BY-SA 3.0, Wikimedia Commons</figcaption></figure>
+<p>זו התחנה השקטה והכבדה של הסיור. בית הכנסת פינקס הוא אנדרטת שואה שקירותיה מכוסים בשמות. בית הקברות הישן הוא "יער אבן" של מצבות צפופות ונטויות, שאפשר ללכת בו רק בשבילים.</p>
+<h3>מה לראות</h3><ul><li>בפינקס: שמות של כשמונים אלף יהודים מבוהמיה ומוראביה שנרצחו בשואה, ואחר כך הקומה העליונה, עם ציורי הילדים מגטו טרזין.</li><li>בבית הקברות: המצבות נראות כגלים כי יהודי פראג לא יכלו להרחיב את השטח מעבר לחומות הגטו, ולכן קברו שכבה על שכבה והעלו את המצבות הישנות.</li><li>בין הקברים: מרדכי מייזל, דוד גנז, והמהר"ל מפראג, שעל קברו מניחים פתקים ואבנים קטנות.</li></ul>
+<h3>טוב לדעת</h3><ul><li>משנות ה־50 שימש פינקס כאנדרטה. אחרי 1968 סגר המשטר הקומוניסטי את המקום לכ־20 שנה, והוא נפתח מחדש ב־1995 (לפי הסיור הקולי).</li><li><b>אגדה מול מחקר:</b> אגדת הגולם נולדה במאה ה־19. גדלותו המתועדת של המהר"ל היא בספריו ובהגותו.</li><li>שבילי האדמה חלקלקים בכפור. אין לעלות על המצבות.</li></ul>
+<h3>טיפ</h3><p>להשאיר כאן את רוב הזמן של יוזפוב. אם הזמן קצר, מוותרים על בית הכנסת הספרדי ולא על התחנה הזו.</p>
+<div class="x"><b>גם בסיור הקולי:</b><br><a href="../route-c/">יוזפוב: הרובע היהודי, תחנה 6: פינקס</a><br><a href="../route-c/">תחנה 7: קלאוזן ובית הקברות הישן</a></div>
+<div class="row">
+<a class="btn p" href="#s6" data-go="5">לתחנה הבאה: הספרדי ופריז׳סקה ←</a>
+<a class="btn" href="#map" data-show="4">הצג במפה</a>
+<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=50.0892,14.4172">פתח בגוגל מפות</a>
+</div></section>
+<section class="st" id="s6"><h2><span class="num">6</span><span>בית הכנסת הספרדי ושדרת Pařížská</span></h2>
+<p class="addr">Vězeňská 1 / Dušní 12; Pařížská, Josefov</p>
+<div class="leg">מהתחנה הקודמת: כ־350 מ׳, כ־5 דק׳ הליכה מזרחה (הערכה) · כ־25 דק׳</div>
+<figure><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Spanish_Synagogue_(Prague).jpg?width=960" alt="בית הכנסת הספרדי"><figcaption>בית הכנסת הספרדי · צילום: WCmmns, CC0, Wikimedia Commons</figcaption></figure>
+<p>כאן רואים איך נראתה יוזפוב אחרי "האסאנאצה", ההריסה והבנייה מחדש של הרובע בסוף המאה ה־19. בית הכנסת הספרדי הוא תוצר של התקופה: סגנון ניאו־מורי עשיר בצבע ובזהב. שדרת Pařížská הרחבה היא הרחוב החדש שנבנה על הריסות הגטו הישן.</p>
+<h3>מה לראות</h3><ul><li>חזית הספרדי וחלון הרוזטה: השם בא מהסגנון ולא מקהילה ספרדית.</li><li>בפריז׳סקה: בתי ארט נובו והרחוב הרחב והישר, ניגוד חד לסמטאות שהיו כאן.</li></ul>
+<h3>טוב לדעת</h3><ul><li>חוק האסאנאצה אושר ב־11.2.1893, וההריסות החלו ב־1895–1896. היו מתנגדים (כמו הסופר וילם מרשטיק) ותומכים בתוך הקהילה, שביקשו לחלץ את התושבים מהצפיפות והמחלות.</li><li>כניסה לספרדי בתשלום (כרטיס יוזפוב). שעות ינואר 2027 <span class="no">לא אומתו</span>.</li></ul>
+<h3>טיפ</h3><p>אם קר: הספרדי הוא מחסה חם עם תערוכה על תולדות יהודי בוהמיה ומוראביה במאות ה־19–20.</p>
+<div class="x"><b>גם בסיור הקולי:</b><br><a href="../route-c/">יוזפוב: הרובע היהודי, תחנה 5: בית הכנסת הספרדי</a><br><a href="../route-c/">תחנה 4: שדרת פריזקה והאסאנאצה</a></div>
+<div class="row">
+<a class="btn p" href="#s7" data-go="6">לתחנה הבאה: גשר קארל ←</a>
+<a class="btn" href="#map" data-show="5">הצג במפה</a>
+<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=50.0901479,14.4208465">פתח בגוגל מפות</a>
+</div></section>
+<section class="st" id="s7"><h2><span class="num">7</span><span>Karlova וגשר קארל</span></h2>
+<p class="addr">Karlova → Mostecká; Karlův most</p>
+<div class="leg">מהתחנה הקודמת: כ־900 מ׳, כ־12 דק׳ הליכה (הערכה) · כ־30 דק׳</div>
+<figure><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Prague_Charles_Bridge_2021_04.jpg?width=960" alt="גשר קארל"><figcaption>גשר קארל · צילום: Scotch Mist, CC BY-SA 4.0, Wikimedia Commons</figcaption></figure>
+<p>מהכיכר לנהר דרך Karlova: סמטה צרה ומתפתלת שהייתה מסלול המלכים, עם מכללת Klementinum הענקית. בקצהּ מגדל הגשר של העיר העתיקה, אחד השערים הגותיים היפים באירופה, ואחריו הגשר.</p>
+<h3>מה לראות</h3><ul><li>מגדל הגשר ומבנה הגשר: 16 קשתות ואורך של כ־516 מטרים.</li><li>הפסלים: בארוק, מסוף המאה ה־17 ותחילת ה־18. רבים הם עותקים. הוותיק בהם הוא יוחנן מנפומוק, מ־1683.</li><li>הנוף אל הנהר, אל העיר הקטנה ואל המצודה.</li></ul>
+<h3>טוב לדעת</h3><ul><li>אבן הפינה הונחה ב־1357, אחרי שהשיטפון של 1342 הרס את הגשר הקודם. הבנייה נמשכה עד תחילת המאה ה־15.</li><li><b>מסורת ולא עובדה:</b> נגיעה בלוח של נפומוק מביאה מזל. <b>אגדה ללא בסיס:</b> חלמונים במלט.</li><li>מדרכת האבן חלקה בכפור, והרוח מהנהר חזקה. כניסה למגדל בתשלום, מחיר ושעות ינואר 2027 <span class="no">לא אומתו</span>.</li></ul>
+<h3>טיפ</h3><p>האור היפה בינואר: כ־15:15–16:15, לפני השקיעה. בבוקר מוקדם הגשר שקט יותר.</p>
+<div class="x"><b>גם בסיור הקולי:</b><br><a href="../route-a/">הדרך המלכותית, תחנה 4: Karlova, מגדל הגשר וגשר קארל</a></div>
+<div class="row">
+<a class="btn p" href="#s8" data-go="7">לתחנה הבאה: מאלה סטראנה ←</a>
+<a class="btn" href="#map" data-show="6">הצג במפה</a>
+<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=50.0862306,14.4136141">פתח בגוגל מפות</a>
+</div></section>
+<section class="st" id="s8"><h2><span class="num">8</span><span>מאלה סטראנה (העיר הקטנה) וכנסיית סנט ניקולאס</span></h2>
+<p class="addr">Malostranské náměstí, פראג 1</p>
+<div class="leg">מהתחנה הקודמת: כ־1.0 ק״מ, כ־14 דק׳ הליכה מערבה (הערכה) · כ־25 דק׳</div>
+<figure><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/PragueCzechRepublicMalaStranaMostecka.jpg?width=960" alt="רחוב Mostecká ומגדלי כנסיית סנט ניקולאס ברקע (מבחוץ)"><figcaption>רחוב Mostecká ומגדלי כנסיית סנט ניקולאס ברקע (מבחוץ) · צילום: Massimo Catarinella, CC BY-SA 3.0, Wikimedia Commons</figcaption></figure>
+<p>אחרי הגשר פראג משתנה: רחובות שקטים, גנים וארמונות אצולה בארוק. הרובע נוסד ב־1257 בידי המלך אוטוקר השני, ואחרי תבוסת ההר הלבן ב־1620 קנו כאן אצילים נאמנים להבסבורגים אדמות ובנו ארמונות.</p>
+<h3>מה לראות</h3><ul><li>כנסיית סנט ניקולאס (מבחוץ בלבד): כיפה ירוקה וחזית שנעה ומתעגלת, סימן היכר של הבארוק, בניגוד לגותיקה של כיכר העיר העתיקה.</li><li>נבנתה בין 1704 ל־1755 בידי כריסטוף דינצנהופר ובנו קיליאן איגנץ, והייתה במקור כנסייה של הישועים.</li><li>רחוב Nerudova בצד: משופע ושקט, עולה אל המצודה.</li></ul>
+<h3>טוב לדעת</h3><ul><li>מכאן אפשר להמשיך אל המצודה: חשמלית 22 לעלייה ולרדת ברגל. מתחם החצרות פתוח 6:00–22:00 לפי המפה באתר, והמבנים 9:00–17:00.</li><li>הכניסה לכנסיות אינה חלק מהסיור. כל המסלול מבחוץ.</li></ul>
+<h3>טיפ</h3><p>כאן מסתיימת הדרך. לחזרה אל הגשר ולכוס חמה, או להמשך אל המצודה אם נשאר אור.</p>
+<div class="x"><b>גם בסיור הקולי:</b><br><a href="../route-a/">הדרך המלכותית, תחנה 5: מאלה סטראנה וסנט ניקולאס</a></div>
+<div class="row">
+<a class="btn p" href="#map">סיום: חזרה למפה</a>
+<a class="btn" href="#map" data-show="7">הצג במפה</a>
+<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=50.0880373,14.4027808">פתח בגוגל מפות</a>
+</div></section>
+<div class="opt"><h3 style="margin-top:0">אם נשאר זמן ואור</h3><ul><li><b>כיכר ואצלב והמוזיאון הלאומי</b>: קילומטר דרומית לכיכר הרפובליקה, עם הזיכרון של 1968 ו־1989 (מסלול ב׳, תחנות 3–4).</li><li><b>מצודת פראג</b>: עלייה בחשמלית 22 ממאלה סטראנה.</li><li><b>הבית הרוקד</b>: אחרי הצהריים, על שפת הנהר (מסלול ב׳, תחנה 5).</li></ul></div>
+</main>
+<footer>הטקסטים מבוססים על תסריטי הסיורים הקוליים באתר, שנבדקו מול מקורות. מה שסומן "לא אומת" טרם אומת. התמונות מוויקימדיה קומונס, עם צלם ורישיון מתחת לכל תמונה.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script><script>
+var P=[{"n": 1, "t": "כיכר הרפובליקה", "lat": 50.0875, "lng": 14.4278}, {"n": 2, "t": "Celetná", "lat": 50.0871695, "lng": 14.4244266}, {"n": 3, "t": "העיר העתיקה", "lat": 50.0872, "lng": 14.4207}, {"n": 4, "t": "הישן־חדש", "lat": 50.0900716, "lng": 14.4186049}, {"n": 5, "t": "פינקס והקברות", "lat": 50.0892, "lng": 14.4172}, {"n": 6, "t": "הספרדי ופריז׳סקה", "lat": 50.0901479, "lng": 14.4208465}, {"n": 7, "t": "גשר קארל", "lat": 50.0862306, "lng": 14.4136141}, {"n": 8, "t": "מאלה סטראנה", "lat": 50.0880373, "lng": 14.4027808}];
+(function(){
+var el=document.getElementById('map');
+if(!window.L){el.innerHTML='<p style="padding:1rem">המפה אינה זמינה ללא חיבור לרשת. אפשר להשתמש בכפתור "פתח בגוגל מפות" שבכל תחנה.</p>';return}
+var map=L.map('map',{scrollWheelZoom:false});
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+var ll=P.map(function(p){return[p.lat,p.lng]});
+L.polyline(ll,{color:'#8c3b24',weight:3,dashArray:'6 8',opacity:.8}).addTo(map);
+var ms=[];
+P.forEach(function(p,i){
+ var m=L.marker([p.lat,p.lng],{icon:L.divIcon({className:'',html:'<div class="pin">'+p.n+'</div>',iconSize:[30,30],iconAnchor:[15,15]})}).addTo(map);
+ m.bindTooltip(p.n+'. '+p.t,{direction:'top'});
+ m.on('click',function(){location.hash='s'+p.n});
+ ms.push(m)});
+map.fitBounds(L.latLngBounds(ll).pad(.15));
+function mark(i){ms.forEach(function(m,k){var e=m.getElement();if(e){var d=e.firstChild;if(d)d.className='pin'+(k===i?' on':'')}})}
+document.querySelectorAll('[data-show]').forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-show');mark(i);map.setView(ll[i],16)})});
+var io=window.IntersectionObserver&&new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){mark(+e.target.id.slice(1)-1)}})},{rootMargin:'-30% 0px -60% 0px'});
+if(io)document.querySelectorAll('.st').forEach(function(s){io.observe(s)});
+})();
+</script></body></html>

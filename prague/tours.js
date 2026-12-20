@@ -1,0 +1,13 @@
+// רשימת החומרים בפורטל פראג. להוספה: להוסיף שורה. kind: audio / intro / summary / guide
+const TOURS = [
+  { folder: "intro", kind: "intro", title: "פראג ב־4 שעות: סיור חשיפה", place: "פראג, צ'כיה", summary: "בריף של חצי יום לעיר: 8 תחנות עם מפה, תמונות וקישורים אל הסיורים הקוליים.", cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Prague_Town_Hall_Clock_2021_16.jpg?width=400" },
+  { folder: "route-a", kind: "audio", title: "הדרך המלכותית", place: "פראג, צ'כיה", summary: "מבוא ו־5 תחנות: מגדל אבק השרפה, כיכר העיר העתיקה, גשר קארל, מאלה סטראנה.", cover: "https://commons.wikimedia.org/wiki/Special:FilePath/The_Vltava,_Charles_Bridge,_Old_Town_Bridge_Tower_and_Church_of_St._Francis_of_Assisi._Prague,_Czech_Republic.jpg?width=400" },
+  { folder: "route-b", kind: "audio", title: "ארט נובו, קוביזם ומודרני", place: "פראג, צ'כיה", summary: "מבוא ו־5 תחנות: בית העירייה, המדונה השחורה, ואצלב, המוזיאון הלאומי, הבית הרוקד.", cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Casa_Danzante,_Praga,_República_Checa,_2022-07-01,_DD_01.jpg?width=400" },
+  { folder: "route-c", kind: "audio", title: "יוזפוב: הרובע היהודי", place: "פראג, צ'כיה", summary: "מבוא ו־7 תחנות: מהישן־חדש ועד בית הקברות היהודי הישן.", cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Praha_Old_Jewish_Cemetery_20170501_01.jpg?width=400" },
+  { folder: "library", kind: "summary", title: "ספריית פראג", place: "פראג, צ'כיה", summary: "מסלול יומי, אתרים, אדריכלות, היסטוריה, כלכלה, אוכל כשר ושווקים.", cover: "cover-library.svg" },
+  { folder: "library", url: "library/books.html", kind: "guide", title: "חנויות ספרים באנגלית", place: "פראג, צ'כיה", summary: "חמש חנויות עם מפה, תמונות והסבר: מ־Luxor ועד Shakespeare a Synové.", cover: "cover-books.svg" },
+  { folder: "map", kind: "guide", title: "מפת פראג", place: "פראג, צ'כיה", summary: "37 נקודות: מסלולים, כשרות, שווקים ותרבות.", cover: "cover-map.svg" },
+  { folder: "library", url: "library/sketch.html", kind: "guide", title: "פראג לרושמים", place: "פראג, צ'כיה", summary: "נקודות, אור ומזג אוויר לרישום בינואר, עם סרטון וריל.", cover: "cover-sketch.svg" },
+  { folder: "library", url: "library/maharal.html", kind: "guide", title: "המהר\"ל מפראג", place: "פראג, צ'כיה", summary: "חיים, הגות, אסטרונומיה, הגולם בין תיעוד לאגדה, ופרק א' של \"נצח ישראל\".", cover: "cover-maharal.svg" },
+  { folder: "library", url: "library/kafka.html", kind: "guide", title: "קפקא בפראג", place: "פראג, צ'כיה", summary: "סקירה, \"הגלגול\" בקומיקס, \"לפני החוק\" ואתרים מבחוץ.", cover: "cover-kafka.svg" }
+];

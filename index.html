@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23efe6d2%22/%3E%3Cpolygon%20points%3D%2250.0%2C4.0%2053.7%2C31.4%2064.5%2C14.9%2060.6%2C34.2%2082.5%2C17.5%2065.8%2C39.4%2085.1%2C35.5%2068.6%2C46.3%2096.0%2C50.0%2068.6%2C53.7%2085.1%2C64.5%2065.8%2C60.6%2082.5%2C82.5%2060.6%2C65.8%2064.5%2C85.1%2053.7%2C68.6%2050.0%2C96.0%2046.3%2C68.6%2035.5%2C85.1%2039.4%2C65.8%2017.5%2C82.5%2034.2%2C60.6%2014.9%2C64.5%2031.4%2C53.7%204.0%2C50.0%2031.4%2C46.3%2014.9%2C35.5%2034.2%2C39.4%2017.5%2C17.5%2039.4%2C34.2%2035.5%2C14.9%2046.3%2C31.4%22%20fill%3D%22%238c3b24%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%227%22%20fill%3D%22%23efe6d2%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&display=swap" rel="stylesheet">
+<title>צידה לדרך</title>
+<meta name="description" content="חומרי הכנה לטיולים: סיורים קוליים, מפות, ספרייה ורישום.">
+<style>
+:root{--ink:#0f1a1c;--ink2:#16262a;--paper:#efe6d2;--paper2:#e6dbc2;--gold:#d3a85a;--gold-d:#9a6f22;--rust:#8c3b24;--mute:#a79f8a;--mute-d:#6d6552;--line:#d3a85a55}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Rubik,system-ui,sans-serif;background:var(--ink);color:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+/* hero */
+.hero{position:relative;min-height:92svh;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;isolation:isolate;
+ background:radial-gradient(120% 90% at 15% 10%,#1b3236 0,var(--ink) 62%)}
+.rose{position:absolute;inset:auto auto -24% -18%;width:min(95vw,1000px);aspect-ratio:1;z-index:-1;opacity:.9}
+.top{display:flex;justify-content:space-between;align-items:center;padding:clamp(1.1rem,3vw,2rem) clamp(1.25rem,5vw,4.5rem)}
+.mark{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-weight:500;letter-spacing:.04em}
+.mark svg{width:30px;height:30px}
+.top nav a{font-size:.95rem;color:var(--mute);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+.top nav a:hover{color:var(--paper);border-color:var(--gold)}
+.hero-body{align-self:center;padding:0 clamp(1.25rem,5vw,4.5rem);max-width:78rem;width:100%}
+h1{margin:0;font-weight:300;font-size:clamp(4.6rem,17vw,13.5rem);line-height:.95;letter-spacing:-.025em}
+.lede{margin:clamp(1.4rem,3vw,2.4rem) 0 0;max-width:30rem;font-size:clamp(1.05rem,1.7vw,1.3rem);font-weight:300;color:#d9d0b9}
+.next{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 2rem;margin:0 clamp(1.25rem,5vw,4.5rem);padding:1.3rem 0 clamp(1.4rem,3vw,2.4rem);border-top:1px solid var(--line)}
+.next b{font-weight:500;color:var(--gold)}
+.next .days{font-size:clamp(2rem,4.5vw,3.2rem);font-weight:300;line-height:1;color:var(--paper)}
+.next span{color:var(--mute)}
+.cue{position:absolute;left:clamp(1.25rem,5vw,4.5rem);bottom:clamp(1.2rem,3vw,2.2rem);z-index:3;display:flex;flex-direction:column;align-items:center;gap:.35rem;min-width:48px;min-height:48px;color:var(--gold);text-decoration:none;font-size:.95rem;font-weight:400}
+.cue svg{width:26px;height:26px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:cue 2.4s ease-in-out infinite}
+.cue:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:8px}
+@keyframes cue{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(7px);opacity:1}}
+@media(max-width:640px){.cue{bottom:5.6rem}}
+@media(prefers-reduced-motion:reduce){.cue svg{animation:none}}
+html{scroll-behavior:smooth}
+/* destinations */
+.dests{background:var(--paper);color:var(--ink);padding:clamp(3rem,8vw,7rem) clamp(1.25rem,5vw,4.5rem)}
+.wrap{max-width:78rem;margin:auto}
+.dest{display:grid;gap:clamp(1.5rem,4vw,4rem);grid-template-columns:1fr;padding:clamp(2.5rem,6vw,5rem) 0;border-top:1px solid #2b2a2433}
+.dest:first-child{border-top:0;padding-top:0}
+@media(min-width:900px){.dest{grid-template-columns:7fr 5fr;align-items:center}.dest:nth-child(even){direction:ltr}.dest:nth-child(even)>*{direction:rtl}}
+.ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--ink2)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.7) contrast(1.05) sepia(.18);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.dest:hover .ph img{transform:scale(1.025)}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#0f1a1c99);pointer-events:none}
+.cr{position:absolute;inset:auto .9rem .7rem auto;z-index:1;font-size:.7rem;color:#efe6d2cc;font-style:normal}
+.when{font-size:clamp(1.1rem,2vw,1.4rem);font-weight:300;color:var(--gold-d)}
+h2{margin:.2rem 0 0;font-weight:300;font-size:clamp(3.4rem,8vw,6.4rem);line-height:1;letter-spacing:-.02em}
+.where{margin:.4rem 0 1.2rem;color:var(--mute-d);font-size:1rem}
+.blurb{margin:0 0 1.8rem;max-width:26rem;font-size:1.08rem;color:#2d2c25}
+.cats{list-style:none;margin:0;padding:0;border-top:1px solid #2b2a2455}
+.cats li{border-bottom:1px solid #2b2a2433}
+.cats a,.cats .off{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.78rem .1rem;text-decoration:none;font-size:1.05rem;font-weight:400}
+.cats a{transition:padding .25s,color .25s}
+.cats a:hover{padding-inline-start:.7rem;color:var(--rust)}
+.cats small{font-size:.86rem;color:var(--mute-d);font-weight:400}
+.cats .off{color:#8a826d}
+.enter{display:inline-block;margin-top:1.6rem;padding:.95rem 2.1rem;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:500;letter-spacing:.03em;transition:background .25s}
+.enter:hover{background:var(--rust)}
+.later{margin-top:clamp(2rem,5vw,4rem);padding:clamp(2rem,4vw,3rem);border:1px dashed #2b2a2466;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;align-items:baseline}
+.later strong{font-weight:300;font-size:clamp(1.6rem,3.5vw,2.4rem)}.later span{color:var(--mute-d)}
+footer{background:var(--ink);padding:2rem clamp(1.25rem,5vw,4.5rem);color:var(--mute);font-size:.86rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 2rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body>
+<header class="hero">
+ <svg class="rose" id="rose" viewBox="0 0 1000 1000" aria-hidden="true"></svg>
+ <div class="top">
+  <a class="mark" href="./"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#mini"/></svg><span>צידה לדרך</span></a>
+  <nav><a href="#yaadim">היעדים</a></nav>
+ </div>
+ <div class="hero-body">
+  <h1>צידה<br>לדרך</h1>
+  <p class="lede">חומרי הכנה לטיולים: סיורים קוליים, מפות, ספרייה ורישום. הכול מוכן לפני היציאה.</p>
+ </div>
+ <div class="next" id="next" hidden>
+  <b>היציאה הבאה</b><span id="nx-name"></span><span class="days" id="nx-days"></span><span id="nx-unit"></span>
+ </div>
+<a class="cue" href="#yaadim"><span>לגלול אל היעדים</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
+</header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="mini"><circle cx="50" cy="50" r="48" fill="none" stroke="#d3a85a" stroke-width="3"/><g id="mini-r" stroke="#d3a85a" stroke-width="2.4" stroke-linecap="round"></g><circle cx="50" cy="50" r="4" fill="#d3a85a"/></g></defs></svg>
+<main class="dests" id="yaadim"><div class="wrap" id="list"></div></main>
+<footer><div class="wrap"><span>צידה לדרך · חומרי הכנה אישיים</span><span>צילומים: ויקימדיה קומונס, ברישיונות המצוינים ליד כל תמונה</span></div></footer>
+<script>
+// להוספת יעד: להוסיף אובייקט ל־DESTS. url ריק לקטגוריה = "בקרוב".
+const DESTS=[
+ {name:"פראג",place:"צ'כיה",when:"ינואר 2027",start:"2027-01-01",
+  text:"שלושה סיורים קוליים מהעיר העתיקה ועד הרובע היהודי, עם ספרייה, אוכל כשר ומפה.",
+  url:"prague/",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Prag,_Blick_von_der_Prager_Burg_--_2019_--_6672-5.jpg?width=1400",credit:"Dietmar Rabich, CC BY-SA 4.0",
+  cats:[["סיורים קוליים","3 מסלולים","prague/"],["מפה","37 נקודות","prague/map/"],["ספרייה","","prague/library/"],["כלכלה","","prague/library/economy.html"],["ספרים","5 חנויות","prague/library/books.html"],["איור ורישום","","prague/library/sketch.html"]]},
+ {name:"ורשה",place:"פולין",when:"מרץ 2027",start:"2027-03-01",
+  text:"ארבעה סיורים קוליים: שואת יהודי ורשה, שכבות העיר, המודרניזם ושני עברי הוויסלה.",
+  url:"warsaw/",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Castle_Square_(22346p).jpg?width=1400",credit:"Rhododendrites, CC BY-SA 4.0",
+  cats:[["סיורים קוליים","4 מסלולים","warsaw/"],["מפה","","warsaw/map/"],["ספרייה","","warsaw/warsaw-library/"],["כלכלה","10 שקפים","warsaw/warsaw-library/economy.html"],["ספרים","5 חנויות","warsaw/warsaw-library/books.html"],["איור ורישום","","warsaw/warsaw-sketch/"]]}
+];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.getElementById('list').innerHTML=DESTS.map(d=>`<article class="dest"><div class="ph"><img src="${esc(d.img)}" alt="" loading="lazy"><i class="cr">${esc(d.credit)}</i></div><div><div class="when">${esc(d.when).replace(/^(\d+–\d+)/,'<bdi dir="ltr">$1</bdi>')}</div><h2>${esc(d.name)}</h2><p class="where">${esc(d.place)}</p><p class="blurb">${esc(d.text)}</p><ul class="cats">${d.cats.map(c=>c[2]?`<li><a href="${esc(c[2])}"><span>${esc(c[0])}</span><small>${esc(c[1])}</small></a></li>`:`<li><span class="off"><span>${esc(c[0])}</span><small>${esc(c[1])}</small></span></li>`).join('')}</ul><a class="enter" href="${esc(d.url)}">להיכנס ל${esc(d.name)}</a></div></article>`).join('')
+ +`<div class="later"><strong>היעד הבא בהכנה</strong><span>מופיע כאן כשהחומרים מוכנים.</span></div>`;
+/* רוז רוחות: 32 קווים, בלי ציר דומיננטי */
+(function(){const NS='http://www.w3.org/2000/svg',C=500,g=document.getElementById('rose');let h='';
+ const ring=(r,w,o)=>`<circle cx="${C}" cy="${C}" r="${r}" fill="none" stroke="#d3a85a" stroke-width="${w}" opacity="${o}"/>`;
+ h+=ring(470,1.2,.55)+ring(440,.8,.4)+ring(300,.8,.25)+ring(170,.8,.25);
+ const rot=-7*Math.PI/180;
+ for(let i=0;i<72;i++){const a=i*Math.PI*2/72+rot,r1=440,r2=i%6==0?470:i%2==0?458:450;h+=`<line x1="${C+r1*Math.cos(a)}" y1="${C+r1*Math.sin(a)}" x2="${C+r2*Math.cos(a)}" y2="${C+r2*Math.sin(a)}" stroke="#d3a85a" stroke-width="${i%6==0?1.6:.8}" opacity=".7"/>`}
+ for(let i=0;i<32;i++){const a=i*Math.PI*2/32+rot,L=i%2==0?(i%4==0?420:370):260,w=i%2==0?1.1:.7;h+=`<line x1="${C}" y1="${C}" x2="${C+L*Math.cos(a)}" y2="${C+L*Math.sin(a)}" stroke="#d3a85a" stroke-width="${w}" opacity=".55"/>`}
+ h+=`<circle cx="${C}" cy="${C}" r="5" fill="#d3a85a"/>`;g.innerHTML=h;
+ const m=document.getElementById('mini-r');let k='';for(let i=0;i<16;i++){const a=i*Math.PI/8-.12,L=i%2?26:40;k+=`<line x1="50" y1="50" x2="${50+L*Math.cos(a)}" y2="${50+L*Math.sin(a)}"/>`}m.innerHTML=k;})();
+/* היציאה הבאה */
+(function(){const now=new Date(),up=DESTS.map(d=>({d,t:new Date(d.start+'T00:00:00')})).filter(x=>x.t>now).sort((a,b)=>a.t-b.t)[0];if(!up)return;
+ const n=Math.ceil((up.t-now)/864e5);document.getElementById('nx-name').textContent=up.d.name;document.getElementById('nx-days').textContent=n;document.getElementById('nx-unit').textContent=n==1?'יום':'ימים';/* ספירה לאחור הוסרה מטעמי פרטיות */})();
+</script>
+</body></html>
