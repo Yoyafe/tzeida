@@ -68,7 +68,7 @@ const label=k=>KINDS[k]?KINDS[k][0]+' · ':'';
 const GROUPS=[
  {id:'expo',title:'סיורי חשיפה',desc:'בריף של חצי יום לעיר, לכניסה הראשונה אליה',color:'#c98a2b'},
  {id:'theme',title:'סיורים נושאיים',desc:'סיורים לפי נושא, עם הדרכה קולית',color:'#8c3b24'},
- {id:'region',title:'סיורים אזוריים',desc:'סיורים לפי אזור בעיר, כשלוש שעות כל אחד',color:'#4a7a86'},
+ {id:'region',title:'סיורים אזוריים',desc:'סיורים לפי אזור בעיר, שלוש עד ארבע שעות כל אחד',color:'#4a7a86'},
  {id:'more',title:'מדריכים וספרייה',desc:'מפה, ספרייה, מדריכי כיס וסיכומים',color:'#6d6552'}];
 const card=t=>`<a class="stop" href="${t.url||t.folder+'/'}"><span class="ph"><img src="${t.cover}" alt="" loading="lazy">${badge(t.kind)}</span><span><small>${label(t.kind)}${t.place}</small><h2>${t.title}</h2><p>${t.summary}</p></span></a>`;
 const hash=decodeURIComponent(location.hash.slice(1));
