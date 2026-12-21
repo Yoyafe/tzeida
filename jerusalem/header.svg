@@ -1,11 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400">
-  <rect width="1200" height="400" fill="#efe6d2"/>
-  <path d="M0 320 Q300 280 600 310 T1200 295 L1200 400 L0 400 Z" fill="#e3d8bd"/>
-  <rect x="140" y="210" width="90" height="110" fill="#faf6ea" stroke="#2b2a24" stroke-width="3"/>
-  <polygon points="130,210 185,155 240,210" fill="#8c3b24" stroke="#2b2a24" stroke-width="3"/>
-  <rect x="330" y="230" width="540" height="90" fill="#faf6ea" stroke="#2b2a24" stroke-width="3"/>
-  <path d="M510 230 A90 90 0 0 1 690 230 Z" fill="#c98a2b" stroke="#2b2a24" stroke-width="3"/>
-  <rect x="930" y="190" width="120" height="130" fill="#faf6ea" stroke="#2b2a24" stroke-width="3"/>
-  <path d="M965 320 L965 265 A25 25 0 0 1 1015 265 L1015 320 Z" fill="#4a7a86" stroke="#2b2a24" stroke-width="3"/>
-  <path d="M40 355 L1160 355" stroke="#8c3b24" stroke-width="3" stroke-dasharray="10,8" fill="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <!-- Background warm paper sky -->
+  <rect width="1200" height="400" fill="#faf6ea"/>
+  <!-- Soft rolling Jerusalem hills -->
+  <path d="M0 315 Q180 265 360 295 T760 280 T1200 295 L1200 400 L0 400 Z" fill="#efe6d2"/>
+  <path d="M0 335 Q250 305 520 325 T1000 310 T1200 325 L1200 400 L0 400 Z" fill="#e6dbc2"/>
+
+  <!-- Main skyline group: #2b2a24 stroke 4px rounded, matching prague/header.svg -->
+  <g stroke="#2b2a24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+
+    <!-- 1. Mishkenot Sha'ananim & Montefiore Windmill (left) -->
+    <!-- Low stone row house of Mishkenot Sha'ananim -->
+    <rect x="48" y="275" width="110" height="55" fill="#faf6ea"/>
+    <polygon points="42,275 103,248 164,275" fill="#8c3b24"/>
+    <path d="M68 330 V302 A10 10 0 0 1 88 302 V330 Z" fill="#4a7a86"/>
+    <path d="M116 330 V302 A10 10 0 0 1 136 302 V330 Z" fill="#4a7a86"/>
+
+    <!-- Montefiore Windmill tower -->
+    <polygon points="175,330 185,180 227,180 237,330" fill="#faf6ea"/>
+    <path d="M185 180 A21 21 0 0 1 227 180 Z" fill="#8c3b24"/>
+    <!-- Diagonal windmill sails (angled at 45 deg, no upright cross) -->
+    <g transform="translate(206,172) rotate(38)">
+      <rect x="-5" y="-66" width="10" height="132" rx="3" fill="#c98a2b"/>
+      <rect x="-66" y="-5" width="132" height="10" rx="3" fill="#c98a2b"/>
+      <circle cx="0" cy="0" r="9" fill="#8c3b24"/>
+    </g>
+
+    <!-- 2. Old City Wall & Jaffa Gate (center-left) -->
+    <path d="M270 330 V225 h16 v16 h16 v-16 h16 v16 h16 v-16 h16 v16 h16 v-16 h16 v16 h16 v-16 h16 v16 h16 v-16 h16 v16 h16 v-16 h16 v16 h16 v-16 h16 V330 Z" fill="#efe6d2"/>
+    <!-- Jaffa Gatehouse -->
+    <rect x="366" y="198" width="96" height="132" fill="#faf6ea"/>
+    <path d="M366 198 v-14 h16 v14 h16 v-14 h16 v14 h16 v-14 h16 v14 h16 v-14" fill="#faf6ea"/>
+    <!-- Gate arch -->
+    <path d="M392 330 V268 A22 22 0 0 1 436 268 V330 Z" fill="#4a7a86"/>
+    <!-- Small decorative arch window above gate -->
+    <path d="M406 238 V224 A8 8 0 0 1 422 224 V238 Z" fill="#c98a2b"/>
+
+    <!-- 3. Tower of David Citadel & Minaret (center) -->
+    <!-- Citadel massive fortress base -->
+    <rect x="526" y="218" width="190" height="112" fill="#e6dbc2"/>
+    <!-- Herodian tower block -->
+    <rect x="546" y="162" width="84" height="168" fill="#faf6ea"/>
+    <line x1="546" y1="205" x2="630" y2="205"/>
+    <line x1="546" y1="248" x2="630" y2="248"/>
+    <!-- Minaret tower (no religious symbol on top) -->
+    <rect x="652" y="122" width="40" height="208" fill="#faf6ea"/>
+    <!-- Balcony ring -->
+    <rect x="644" y="114" width="56" height="14" rx="3" fill="#c98a2b"/>
+    <!-- Upper lantern & plain rounded dome -->
+    <rect x="658" y="88" width="28" height="26" fill="#efe6d2"/>
+    <path d="M658 88 A14 14 0 0 1 686 88 Z" fill="#c98a2b"/>
+
+    <!-- 4. Jewish Quarter Domes & Old City skyline (right) -->
+    <!-- Connecting stone wall / stepped quarter houses -->
+    <rect x="742" y="242" width="90" height="88" fill="#efe6d2"/>
+    <path d="M770 330 V290 A17 17 0 0 1 804 290 V330 Z" fill="#4a7a86"/>
+
+    <!-- Prominent Jewish Quarter Dome (general shape) -->
+    <rect x="832" y="206" width="144" height="124" fill="#faf6ea"/>
+    <path d="M848 206 A56 56 0 0 1 960 206 Z" fill="#faf6ea"/>
+    <!-- Arched windows -->
+    <path d="M862 280 V248 A12 12 0 0 1 886 248 V280 Z" fill="#4a7a86"/>
+    <path d="M892 280 V248 A12 12 0 0 1 916 248 V280 Z" fill="#4a7a86"/>
+    <path d="M922 280 V248 A12 12 0 0 1 946 248 V280 Z" fill="#4a7a86"/>
+
+    <!-- Secondary warm dome & stepped stone houses -->
+    <rect x="976" y="230" width="110" height="100" fill="#efe6d2"/>
+    <path d="M994 230 A37 37 0 0 1 1068 230 Z" fill="#c98a2b"/>
+    <path d="M1019 330 V288 A12 12 0 0 1 1043 288 V330 Z" fill="#8c3b24"/>
+
+    <!-- Far right Old City wall continuation -->
+    <path d="M1086 330 V252 h16 v14 h16 v-14 h16 v14 h16 v-14 h16 V330 Z" fill="#faf6ea"/>
+  </g>
+
+  <!-- Foreground route dashed line -->
+  <path d="M30 362 Q300 348 600 362 T1170 358" fill="none" stroke="#8c3b24" stroke-width="3.5" stroke-dasharray="10,8" stroke-linecap="round"/>
 </svg>
