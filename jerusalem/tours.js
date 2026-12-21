@@ -8,5 +8,14 @@ const TOURS = [
     place: "ירושלים",
     summary: "סיור חשיפה קצר ומרוכז ממשכנות שאננים אל לב העיר העתיקה: 7 תחנות עם מפה, מצפן, סיפורים מתועדים ותמונות.",
     cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Montefiore_Windmall_(2688960862).jpg?width=400"
+  },
+  {
+    folder: "tour-oldcity",
+    group: "region",
+    kind: "intro",
+    title: "העיר העתיקה: לקרוא את האבן",
+    place: "ירושלים",
+    summary: "סיור אזורי לא שגרתי בעיר העתיקה (רדיוס כ־0.39 ק״מ): שלטי הקרמיקה, פסי המתכת בשוק, הכותל הקטן, שער האשפות ושער ציון.",
+    cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Old_City_Market_-_David_Street_-_Jerusalem_Israel_(1291465693).jpg?width=400"
   }
 ];
