@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>פראג: צידה לדרך</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23efe6d2%22/%3E%3Cpolygon%20points%3D%2250.0%2C4.0%2053.7%2C31.4%2064.5%2C14.9%2060.6%2C34.2%2082.5%2C17.5%2065.8%2C39.4%2085.1%2C35.5%2068.6%2C46.3%2096.0%2C50.0%2068.6%2C53.7%2085.1%2C64.5%2065.8%2C60.6%2082.5%2C82.5%2060.6%2C65.8%2064.5%2C85.1%2053.7%2C68.6%2050.0%2C96.0%2046.3%2C68.6%2035.5%2C85.1%2039.4%2C65.8%2017.5%2C82.5%2034.2%2C60.6%2014.9%2C64.5%2031.4%2C53.7%204.0%2C50.0%2031.4%2C46.3%2014.9%2C35.5%2034.2%2C39.4%2017.5%2C17.5%2039.4%2C34.2%2035.5%2C14.9%2046.3%2C31.4%22%20fill%3D%22%238c3b24%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%227%22%20fill%3D%22%23efe6d2%22/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Rubik,sans-serif;line-height:1.55}a{color:inherit;text-decoration:none}img{display:block;object-fit:cover}
+a:focus-visible{outline:3px solid #c98a2b;outline-offset:3px}h1,h2,p{margin:0}
+
+body{min-height:100vh;background:#efe6d2;color:#2b2a24;background-image:repeating-radial-gradient(circle at 90% 8%,transparent 0 38px,#8a735018 38px 39px)}
+main{max-width:34rem;margin:auto;padding:2rem 1.25rem 3rem}
+header{text-align:center;margin-bottom:2.5rem}.pano{display:block;width:100%;height:auto;border-radius:14px;margin-bottom:1rem}
+h1{font-size:2.4rem;font-weight:900}header p{color:#6d6552}
+.stop{display:flex;gap:1.1rem;align-items:flex-start;position:relative;padding-bottom:2.2rem;min-height:calc(122px + 2.2rem)}
+.stop:not(:last-child):before{content:"";position:absolute;top:61px;height:100%;right:59px;border-right:3px dashed #8c3b24}
+.stop:hover h2{text-decoration:underline;text-underline-offset:4px}
+.ph{position:relative;flex:none;z-index:1}.ph img{background:#e3d8bd;width:122px;height:122px;border-radius:50%;border:4px solid #efe6d2;outline:2px solid #8c3b24}
+.ph b{position:absolute;bottom:-4px;left:-4px;background:#8c3b24;color:#fff;border:3px solid #efe6d2;border-radius:50%;width:42px;height:42px;display:grid;place-items:center}
+.ph b svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+small{color:#8c3b24;font-weight:500}h2{font-size:1.2rem;line-height:1.3;margin:.15rem 0 .35rem}.stop p{font-size:.92rem;color:#544e40}
+
+@media (min-width:900px){
+main{max-width:72rem;padding-top:2.5rem}
+.stop{flex-direction:column;align-items:center;text-align:center;padding:0 1.5rem;min-height:0}
+.ph img{width:190px;height:190px}.ph b{width:52px;height:52px}.ph b svg{width:27px;height:27px}
+.stop:not(:last-child):before{top:95px;height:0;right:50%;width:100%;border-right:0;border-top:3px dashed #8c3b24}
+.stop:nth-child(3n):before{display:none}
+h2{font-size:1.35rem}
+}
+
+.grp{background:#faf6ea;border-radius:16px;border-right:8px solid var(--gc);margin:0 0 1rem}
+.gh{display:flex;align-items:center;justify-content:space-between;gap:.8rem;min-height:64px;padding:.7rem 1.1rem;cursor:pointer;list-style:none}
+.gh::-webkit-details-marker{display:none}.gh b{display:block;font-size:1.2rem}.gh em{display:block;font-style:normal;font-size:.88rem;color:#6d6552}
+.gh .n{flex:none;font-style:normal;font-weight:700;min-width:34px;height:34px;border-radius:17px;background:var(--gc);color:#fff;display:grid;place-items:center;padding:0 .5rem;position:relative;padding-inline-end:1.9rem}
+.gh .n:after{content:"";position:absolute;inset-inline-end:.7rem;top:11px;width:8px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.grp[open] .gh .n:after{transform:rotate(-135deg);top:15px}
+.gh:focus-visible{outline:3px solid #c98a2b;outline-offset:2px;border-radius:12px}
+.soon .gh{cursor:default;opacity:.65}.soon em{font-weight:500;color:var(--gc)}
+.glist{padding:1rem 1.1rem .2rem}
+@media (min-width:900px){#list{display:block;max-width:72rem;margin:0 auto}.glist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:2.5rem;padding:1.5rem 1rem .5rem}}
+</style>
+</head>
+<body>
+<main><a href="../" style="display:inline-flex;align-items:center;min-height:44px;margin:0 0 .6rem;padding:0 .9rem;border:1px solid #8c3b24;border-radius:999px;color:#8c3b24;text-decoration:none;font-weight:500;font-size:.95rem">→ צידה לדרך: כל היעדים</a><header><img class="pano" src="https://commons.wikimedia.org/wiki/Special:FilePath/Prag,_Blick_von_der_Prager_Burg_--_2019_--_6672-5.jpg?width=1600" onerror="this.onerror=null;this.src=&quot;header.svg&quot;" alt="פראג: מבט מן המצודה אל העיר ואל הנהר" width="1200" height="400" style="height:260px;object-fit:cover"><small class="cr"><a href="https://commons.wikimedia.org/wiki/File:Prag,_Blick_von_der_Prager_Burg_--_2019_--_6672-5.jpg">Dietmar Rabich</a>, CC BY-SA 4.0, Wikimedia Commons</small><style>.cr{display:block;margin:-.4rem 0 1rem;font-size:.72rem;color:#6d6552}.cr a{text-decoration:underline}</style><h1>פראג: צידה לדרך</h1><p>סיורים קוליים, קריאה, מפה ורישום · ינואר 2027</p></header><style>.cv{max-width:56rem;margin:0 auto 1.5rem;background:#faf6ea;border-radius:16px;border-right:6px solid #c98a2b;padding:.9rem 1.1rem}.cv h2{margin:0 0 .5rem;font-size:1.15rem}.cv .chips{display:flex;gap:.5rem;margin-bottom:.6rem}.cv .chips button{font:inherit;min-height:48px;padding:0 1.1rem;border:1px solid #8c3b24;border-radius:999px;background:#faf6ea;color:#2b2a24;cursor:pointer;font-size:1rem}.cv .chips button[aria-pressed=true]{background:#8c3b24;color:#fff}.cv .cr{font-size:.9rem;color:#6d6552;line-height:1.5;margin:0 0 .6rem}.cv .row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.cv label{display:block;font-weight:500;font-size:.9rem}.cv input{font:inherit;width:100%;min-height:56px;padding:.4rem .8rem;border:1px solid #8c3b24;border-radius:12px;background:#fff;direction:ltr;text-align:right;font-size:1.25rem;box-sizing:border-box}.cv small{display:block;margin-top:.5rem;color:#6d6552;line-height:1.5}.cv a{color:#8c3b24}</style><section class="cv" id="cv" aria-label="ממיר מטבע"><h2>ממיר מטבע לשקל, ולהפך</h2><div class="chips" id="cv-chips"></div><p class="cr" id="cv-rate">טוען שער…</p><div class="row"><div><label for="cv-a" id="cv-la"></label><input id="cv-a" type="number" inputmode="decimal" min="0"></div><div><label for="cv-b">שקלים (₪)</label><input id="cv-b" type="number" inputmode="decimal" min="0"></div></div><small>שערי ייחוס של הבנק המרכזי האירופי, ולא השער שבו יחויב הכרטיס. בנק ישראל אינו מפרסם שער יציג לכל מטבע, והשער היציג שלו ליורו עשוי להיות שונה מעט. <a href="https://www.boi.org.il/roles/markets/exchangerates/" target="_blank" rel="noopener">השערים היציגים של בנק ישראל</a>.</small></section><script>(function(){var CUR=[{"c": "CZK", "u": "כתר", "l": "כתרים (CZK)", "fb": 0.14493, "d": 3, "s": 1000}, {"c": "EUR", "u": "אירו", "l": "אירו (EUR)", "fb": 3.5508, "d": 2, "s": 100}],DT="2026-12-18",st={},cur=0;var g=function(i){return document.getElementById(i)},a=g("cv-a"),b=g("cv-b");
+CUR.forEach(function(x){st[x.c]={rate:x.fb,date:DT,live:false};try{var c=JSON.parse(localStorage.getItem("cv-"+x.c)||"null");if(c&&c.rate>0){st[x.c].rate=c.rate;st[x.c].date=c.date}}catch(e){}});
+function f(x,d){return x.toLocaleString("he-IL",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function show(){var x=CUR[cur],s=st[x.c];g("cv-la").textContent=x.l;g("cv-rate").textContent="1 "+x.u+" ≈ "+f(s.rate,x.d)+" ₪ · "+(s.live?"עדכני ל־":"שער שמור מ־")+s.date.split("-").reverse().join(".")+" · 100 ₪ ≈ "+f(100/s.rate,0)+" "+x.u}
+function fa(){var v=parseFloat(a.value);b.value=isNaN(v)?"":(v*st[CUR[cur].c].rate).toFixed(2)}function fb(){var v=parseFloat(b.value);a.value=isNaN(v)?"":(v/st[CUR[cur].c].rate).toFixed(2)}
+var chips=g("cv-chips");CUR.forEach(function(x,i){var bt=document.createElement("button");bt.type="button";bt.textContent=x.u;bt.setAttribute("aria-pressed",i==0);bt.onclick=function(){cur=i;[].forEach.call(chips.children,function(c,j){c.setAttribute("aria-pressed",j==i)});a.value=x.s;show();fa()};chips.appendChild(bt)});
+a.addEventListener("input",fa);b.addEventListener("input",fb);a.value=CUR[0].s;show();fa();
+if(window.fetch)CUR.forEach(function(x){fetch("https://api.frankfurter.dev/v1/latest?base="+x.c+"&symbols=ILS",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var r=j&&j.rates&&j.rates.ILS;if(r>0){st[x.c]={rate:r,date:j.date,live:true};try{localStorage.setItem("cv-"+x.c,JSON.stringify({rate:r,date:j.date}))}catch(e){}show();fa()}}).catch(function(){})})})();</script><section id="tzw" data-lat="50.0755" data-lng="14.4378" data-city="פראג"></section><script src="weather.js" defer></script><div id="list"></div><section id="gmaps" style="max-width:56rem;margin:1.5rem auto;background:#faf6ea;border-radius:16px;border-right:8px solid #4a7a86;padding:1.1rem 1.4rem"><h2 style="margin:.1rem 0 .3rem;font-size:1.3rem">מומלץ: מפה לא מקוונת של גוגל בטלפון</h2><p style="margin:.3rem 0;color:#544e40">לפני הנסיעה, בבית ועם וויי־פיי, הורידו את אזור פראג למפות של גוגל. כך תוכלו לנווט גם בלי אינטרנט או כשהקליטה חלשה.</p><ol style="margin:.4rem 0 .2rem;padding-inline-start:1.3rem;line-height:1.7"><li>פתחו את Google Maps והתחברו לחשבון.</li><li>לחצו על תמונת הפרופיל ובחרו ב״מפות אופליין״ (Offline maps).</li><li>בחרו ״בחירת מפה משלכם״, סמנו את פראג והסביבה ולחצו ״הורדה״.</li><li>בדקו שהמפה נשמרה: העבירו את הטלפון למצב טיסה ופתחו את המפה.</li></ol><p style="margin:.3rem 0;font-size:.9rem;color:#6d6552">המפות השמורות בגוגל לא כוללות את המסלולים שלנו. את המסלולים יש בסיורים עצמם, ולשם כך שמרו אותם לאופליין במדור שמתחת.</p></section>
+</main>
+<script src="tours.js"></script>
+<script src="offline.js"></script>
+<script>
+const icon=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+// kind בקובץ tours.js: audio / intro / summary
+const KINDS={
+audio:['הדרכה קולית','<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>'],
+intro:['חשיפה','<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'],
+summary:['סיכום נושא','<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>']};
+KINDS.guide=['מדריך כיס','<path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/>'];
+const badge=k=>KINDS[k]?`<b>${icon(KINDS[k][1])}</b>`:'';
+const label=k=>KINDS[k]?KINDS[k][0]+' · ':'';
+const GROUPS=[
+ {id:'expo',title:'סיורי חשיפה',desc:'בריף של חצי יום לעיר, לכניסה הראשונה אליה',color:'#c98a2b'},
+ {id:'theme',title:'סיורים נושאיים',desc:'סיורים לפי נושא, עם הדרכה קולית',color:'#8c3b24'},
+ {id:'region',title:'סיורים אזוריים',desc:'סיורים לפי אזור בעיר, שלוש עד ארבע שעות כל אחד',color:'#4a7a86'},
+ {id:'more',title:'מדריכים וספרייה',desc:'מפה, ספרייה, מדריכי כיס וסיכומים',color:'#6d6552'}];
+const card=t=>`<a class="stop" href="${t.url||t.folder+'/'}"><span class="ph"><img src="${t.cover}" alt="" loading="lazy">${badge(t.kind)}</span><span><small>${label(t.kind)}${t.place}</small><h2>${t.title}</h2><p>${t.summary}</p></span></a>`;
+const hash=decodeURIComponent(location.hash.slice(1));
+document.getElementById('list').innerHTML=GROUPS.map((g,i)=>{
+ const items=TOURS.filter(t=>(t.group||'more')===g.id);
+ if(!items.length)return `<div class="grp soon" style="--gc:${g.color}"><div class="gh"><span><b>${g.title}</b><em>בקרוב</em></span></div></div>`;
+ const open=hash?hash===g.id:i===0;
+ return `<details class="grp" id="${g.id}" style="--gc:${g.color}"${open?' open':''}><summary class="gh"><span><b>${g.title}</b><em>${g.desc}</em></span><i class="n">${items.length}</i></summary><div class="glist">${items.map(card).join('')}</div></details>`}).join('');
+
+</script>
+</body>
+</html>
