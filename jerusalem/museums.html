@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מוזיאונים פעילים בירושלים — צידה לדרך</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <style>
+    :root {
+      --bg: #efe6d2;
+      --paper: #faf6ea;
+      --rust: #8c3b24;
+      --ink: #2b2a24;
+      --gold: #c98a2b;
+      --gold-soft: #d3a85a;
+      --turquoise: #4a7a86;
+      --border: rgba(43, 42, 36, 0.14);
+      --shadow: 0 10px 28px rgba(43, 42, 36, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Rubik', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .site-header {
+      background: linear-gradient(135deg, #2b2a24 0%, #3d352b 60%, #5c2e20 100%);
+      color: var(--paper);
+      padding: 2rem 1.25rem 2.25rem;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--paper);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .back-portal {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid rgba(211, 168, 90, 0.55);
+      color: var(--paper);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background-color 0.2s ease;
+    }
+
+    .back-portal:hover {
+      background-color: rgba(201, 138, 43, 0.22);
+    }
+
+    .hero-title {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.75rem, 3.6vw, 2.6rem);
+      font-weight: 900;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      color: rgba(250, 246, 234, 0.88);
+      font-size: 1.02rem;
+      max-width: 720px;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1.1rem;
+      font-size: 0.88rem;
+    }
+
+    .meta-pill {
+      background: rgba(250, 246, 234, 0.12);
+      border: 1px solid rgba(211, 168, 90, 0.38);
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      color: var(--paper);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3.5rem;
+    }
+
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.35rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .panel-title {
+      margin: 0 0 0.9rem;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--rust);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .search-input {
+      flex: 1 1 260px;
+      padding: 0.72rem 1rem;
+      border: 1.5px solid rgba(43, 42, 36, 0.22);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      background: #fffdf8;
+      color: var(--ink);
+    }
+
+    .reset-btn {
+      padding: 0.72rem 1.1rem;
+      border: 1.5px solid var(--rust);
+      border-radius: 12px;
+      background: transparent;
+      color: var(--rust);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      background: var(--rust);
+      color: var(--paper);
+    }
+
+    .filter-group {
+      margin-bottom: 0.85rem;
+    }
+
+    .filter-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #5d584b;
+      margin-bottom: 0.45rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .filter-pill {
+      border: 1px solid rgba(43, 42, 36, 0.2);
+      background: #f5eedc;
+      color: var(--ink);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--gold);
+    }
+
+    .filter-pill.active {
+      background: var(--rust);
+      border-color: var(--rust);
+      color: var(--paper);
+      font-weight: 700;
+    }
+
+    .filter-pill.topic.active {
+      background: var(--turquoise);
+      border-color: var(--turquoise);
+    }
+
+    .quick-index {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed rgba(43, 42, 36, 0.16);
+    }
+
+    .index-chip {
+      display: inline-block;
+      padding: 0.34rem 0.75rem;
+      border-radius: 10px;
+      background: #efe6d2;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 500;
+      border: 1px solid rgba(201, 138, 43, 0.35);
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .index-chip:hover {
+      background: var(--gold);
+      color: #1f1e19;
+    }
+
+    #museums-map {
+      width: 100%;
+      height: 370px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      z-index: 1;
+    }
+
+    .results-count {
+      font-size: 0.92rem;
+      color: #5d584b;
+      font-weight: 500;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .museum-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--gold);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      scroll-margin-top: 1rem;
+    }
+
+    .card-header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .badge-area {
+      background: rgba(140, 59, 36, 0.12);
+      color: var(--rust);
+    }
+
+    .badge-topic {
+      background: rgba(74, 122, 134, 0.13);
+      color: #2f5b66;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.28rem;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .info-block {
+      font-size: 0.93rem;
+    }
+
+    .info-label {
+      font-weight: 700;
+      color: var(--rust);
+      margin-bottom: 0.22rem;
+      display: block;
+    }
+
+    .info-list {
+      margin: 0;
+      padding-right: 1.15rem;
+    }
+
+    .info-list li {
+      margin-bottom: 0.2rem;
+    }
+
+    .card-note {
+      font-size: 0.84rem;
+      color: #5d584b;
+      background: #f4ecda;
+      padding: 0.55rem 0.75rem;
+      border-radius: 10px;
+      border-right: 3px solid var(--gold);
+    }
+
+    .card-actions {
+      margin-top: auto;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(43, 42, 36, 0.1);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.48rem 0.85rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--rust);
+      color: var(--paper);
+    }
+
+    .btn-primary:hover {
+      background: #732f1c;
+    }
+
+    .btn-map {
+      background: var(--turquoise);
+      color: var(--paper);
+    }
+
+    .btn-map:hover {
+      background: #3b636d;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: rgba(43, 42, 36, 0.22);
+      color: var(--ink);
+    }
+
+    .btn-ghost:hover {
+      background: #efe6d2;
+    }
+
+    .btn-top {
+      margin-right: auto;
+      font-size: 0.82rem;
+      color: #5d584b;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .btn-top:hover {
+      color: var(--rust);
+      text-decoration: underline;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 2.5rem 1rem;
+      background: var(--paper);
+      border-radius: var(--radius);
+      border: 1px dashed rgba(43, 42, 36, 0.25);
+    }
+
+    .site-footer {
+      text-align: center;
+      padding: 1.5rem 1rem 2.5rem;
+      font-size: 0.86rem;
+      color: #5d584b;
+    }
+
+    @media (max-width: 600px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      #museums-map {
+        height: 290px;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-bar">
+        <a class="brand-link" href="../index.html">
+          <svg viewBox="0 0 100 100" width="52" height="52" aria-hidden="true" focusable="false">
+  <circle cx="50" cy="50" r="46" fill="none" stroke="#c98a2b" stroke-width="1.5"/>
+  <circle cx="50" cy="50" r="9" fill="#faf6ea" stroke="#8c3b24" stroke-width="1.5"/>
+  <line x1="50.0" y1="40.0" x2="50.0" y2="6.0" stroke="#c98a2b" stroke-width="1.8" stroke-linecap="round"/><line x1="54.3" y1="28.4" x2="56.2" y2="18.6" stroke="#8c3b24" stroke-width="0.7" stroke-linecap="round"/><line x1="56.1" y1="35.2" x2="64.5" y2="14.9" stroke="#8c3b24" stroke-width="1.1" stroke-linecap="round"/><line x1="62.2" y1="31.7" x2="67.8" y2="23.4" stroke="#8c3b24" stroke-width="0.7" stroke-linecap="round"/><line x1="57.1" y1="42.9" x2="81.1" y2="18.9" stroke="#c98a2b" stroke-width="1.8" stroke-linecap="round"/><line x1="68.3" y1="37.8" x2="76.6" y2="32.2" stroke="#8c3b24" stroke-width="0.7" stroke-linecap="round"/><line x1="64.8" y1="43.9" x2="85.1" y2="35.5" stroke="#8c3b24" stroke-width="1.1" stroke-linecap="round"/><line x1="71.6" y1="45.7" x2="81.4" y2="43.8" stroke="#8c3b24" stroke-width="0.7" stroke-linecap="round"/><line x1="60.0" y1="50.0" x2="94.0" y2="50.0" stroke="#c98a2b" stroke-width="1.8" stroke-linecap="round"/><line x1="71.6" y1="54.3" x2="81.4" y2="56.2" stroke="#8c3b24" stroke-width="0.7" stroke-linecap="round"/><line x1="64.8" y1="56.1" x2="85.1" y2="64.5" stroke="#8c3b24" stroke-width="1.1" stroke-linecap="round"/><line x1="68.3" y1="62.2" x2="76.6" y2="67.8" stroke="#8c3b24" stroke-width="0.7" stroke-linecap="round"/><line x1="57.1" y1="57.1" x2="81.1" y2="81.1" stroke="#c98a2b" stroke-width="1.8" stroke-linecap="round"/><line x1="62.2" y1="68.3" x2="67.8" y2="76.6" stroke="#8c3b24" stroke-width="0.7" stroke-linecap="round"/><line x1="56.1" y1="64.8" x2="64.5" y2="85.1" stroke="#8c3b24" stroke-width="1.1" stroke-linecap="round"/><line x1="54.3" y1="71.6" x2="56.2" y2="81.4" stroke="#8c3b24" stroke-width="0.7" stroke-linecap="round"/><line x1="50.0" y1="60.0" x2="50.0" y2="94.0" stroke="#c98a2b" stroke-width="1.8" stroke-linecap="round"/><line x1="45.7" y1="71.6" x2="43.8" y2="81.4" stroke="#8c3b24" stroke-width="0.7" stroke-linecap="round"/><line x1="43.9" y1="64.8" x2="35.5" y2="85.1" stroke="#8c3b24" stroke-width="1.1" stroke-linecap="round"/><line x1="37.8" y1="68.3" x2="32.2" y2="76.6" stroke="#8c3b24" stroke-width="0.7" stroke-linecap="round"/><line x1="42.9" y1="57.1" x2="18.9" y2="81.1" stroke="#c98a2b" stroke-width="1.8" stroke-linecap="round"/><line x1="31.7" y1="62.2" x2="23.4" y2="67.8" stroke="#8c3b24" stroke-width="0.7" stroke-linecap="round"/><line x1="35.2" y1="56.1" x2="14.9" y2="64.5" stroke="#8c3b24" stroke-width="1.1" stroke-linecap="round"/><line x1="28.4" y1="54.3" x2="18.6" y2="56.2" stroke="#8c3b24" stroke-width="0.7" stroke-linecap="round"/><line x1="40.0" y1="50.0" x2="6.0" y2="50.0" stroke="#c98a2b" stroke-width="1.8" stroke-linecap="round"/><line x1="28.4" y1="45.7" x2="18.6" y2="43.8" stroke="#8c3b24" stroke-width="0.7" stroke-linecap="round"/><line x1="35.2" y1="43.9" x2="14.9" y2="35.5" stroke="#8c3b24" stroke-width="1.1" stroke-linecap="round"/><line x1="31.7" y1="37.8" x2="23.4" y2="32.2" stroke="#8c3b24" stroke-width="0.7" stroke-linecap="round"/><line x1="42.9" y1="42.9" x2="18.9" y2="18.9" stroke="#c98a2b" stroke-width="1.8" stroke-linecap="round"/><line x1="37.8" y1="31.7" x2="32.2" y2="23.4" stroke="#8c3b24" stroke-width="0.7" stroke-linecap="round"/><line x1="43.9" y1="35.2" x2="35.5" y2="14.9" stroke="#8c3b24" stroke-width="1.1" stroke-linecap="round"/><line x1="45.7" y1="28.4" x2="43.8" y2="18.6" stroke="#8c3b24" stroke-width="0.7" stroke-linecap="round"/>
+  <circle cx="50" cy="50" r="3.5" fill="#8c3b24"/>
+</svg>
+          <span>צידה לדרך — ירושלים</span>
+        </a>
+        <a class="back-portal" href="./index.html">חזרה לפורטל ירושלים</a>
+      </div>
+      <h1 class="hero-title">מוזיאונים פעילים בירושלים</h1>
+      <p class="hero-subtitle">סקירה מרוכזת של 13 מוזיאונים מרכזיים ופעילים ברחבי העיר — כולל כתובות, נעצי מפה, שעות פתיחה, מחירי כרטיסים ותערוכות קבע. לתערוכות מתחלפות מומלץ להיכנס ישירות לאתר כל מוזיאון.</p>
+      <div class="meta-strip">
+        <span class="meta-pill">עדכון נתונים: דצמבר 2026</span>
+        <span class="meta-pill">13 מוזיאונים פעילים</span>
+        <span class="meta-pill">שעות ומחירים אומתו מול האתרים הרשמיים (22.12.2026); פרטים חסרים מסומנים "לא אומת"</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel" aria-label="סינון, חיפוש ואינדקס מהיר">
+      <div class="panel-title">
+        <span>חיפוש, סינון ואינדקס מהיר</span>
+        <span id="results-count" class="results-count">טוען...</span>
+      </div>
+
+      <div class="search-row">
+        <input id="search-input" class="search-input" type="search" placeholder="חפש לפי שם מוזיאון, כתובת או תערוכת קבע..." aria-label="חיפוש מוזיאונים">
+        <button id="reset-btn" class="reset-btn" type="button">איפוס סינון</button>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">סינון לפי אזור / שכונה:</span>
+        <div id="area-filters" class="pill-row"></div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">סינון לפי תחום:</span>
+        <div id="topic-filters" class="pill-row"></div>
+      </div>
+
+      <div id="quick-index" class="quick-index" aria-label="קפיצה מהירה למוזיאון"></div>
+    </section>
+
+    <section class="panel" id="map-section" aria-label="מפת כל המוזיאונים">
+      <div class="panel-title">
+        <span>מפת המוזיאונים — כל הנעצים</span>
+        <span class="results-count">לחיצה על נעץ מציגה פרטים וקישור לכרטיסייה</span>
+      </div>
+      <div id="museums-map" role="region" aria-label="מפה אינטראקטיבית של מוזיאוני ירושלים"></div>
+    </section>
+
+    <section id="cards-grid" class="cards-grid" aria-label="רשימת כרטיסיות המוזיאונים"></section>
+  </main>
+
+  <footer class="site-footer">
+    צידה לדרך — מדריך מוזיאונים בירושלים | שעות הפתיחה ומחירי הכרטיסים כפופים לשינויים; מומלץ לאמת באתר המוזיאון לפני היציאה.
+  </footer>
+
+  <script id="museums-fallback" type="application/json">{"updated": "דצמבר 2026", "city": "ירושלים", "museums": [{"id": "israel-museum", "name": "מוזיאון ישראל", "area": "קריית המוזיאונים", "topics": ["אמנות", "ארכיאולוגיה והיסטוריה", "יהדות ומורשת"], "website": "https://www.imj.org.il/", "address": "דרך רופין 11, ירושלים", "lat": 31.7725, "lng": 35.2045, "maps_url": "https://www.google.com/maps/search/?api=1&query=מוזיאון+ישראל+דרך+רופין+11+ירושלים", "hours": ["ראשון: סגור", "שני, רביעי, חמישי, שבת: 10:00–16:00", "שלישי: 16:00–20:00", "שישי: 10:00–14:00"], "prices": ["מבוגר: 62 ₪", "סטודנט: 45 ₪", "ילד (5–18), אזרח ותיק (תושב ישראל), בעל תעודת נכה: 31 ₪", "חייל בשירות חובה / שירות לאומי: חינם", "ילדי ירושלים: חינם (בכל ימות השבוע, לא כולל קבוצות ופעילויות); ילדים חינם בשלישי, שבת ואוגוסט"], "permanent_exhibitions": ["היכל הספר (מגילות מדבר יהודה / קומראן וכתר ארם צובא)", "דגם ירושלים בימי הבית השני", "אגף הארכיאולוגיה ע\"ש שמואל ורבקה ברונפמן", "אגף האמנות והתרבות היהודית ע\"ש ג'ק, ג'וזף ומורטון מנדל (כולל שדרת בתי הכנסת)", "אגף האמנויות ע\"ש אדמונד ולילי ספרא (אמנות ישראלית, מודרנית וקלאסית)", "גן האמנות ע\"ש בילי רוז ואגף הנוער"], "note": "יש לוודא שעות ותעריפים עדכניים באתר המוזיאון לפני הביקור. השעות והמחיר אומתו חלקית (Google Maps), לא מול האתר הרשמי."}, {"id": "bible-lands-museum", "name": "מוזיאון ארצות המקרא", "area": "קריית המוזיאונים", "topics": ["ארכיאולוגיה והיסטוריה", "יהדות ומורשת"], "website": "https://www.blmj.org/", "address": "שמואל סטפן וייז 21, ירושלים", "lat": 31.7749, "lng": 35.2023, "maps_url": "https://www.google.com/maps/search/?api=1&query=מוזיאון+ארצות+המקרא+שמואל+סטפן+וייז+21+ירושלים", "hours": ["ראשון, שני, שלישי, חמישי: 10:00–17:00", "רביעי: 10:00–21:00", "שישי: 10:00–14:00", "שבת: סגור (או לקבוצות בתיאום מראש – יש לבדוק באתר)"], "prices": ["מבוגר: 44 ₪", "ילד (5–18), סטודנט, חייל, נכה, עולה חדש, אזרח ותיק: 22 ₪", "מחזיקי כרטיס ירושלמי: 33 ₪", "ילדים חינם בימי רביעי (לא כולל פעילויות מיוחדות)"], "permanent_exhibitions": ["תצוגת הקבע הכרונולוגית של תרבויות המזרח הקדום (מצרים, מסופוטמיה, כנען, פרס, יוון ורומא)", "אוסף חותמות גליל, כתובות עתיקות ופריטי פולחן ואמנות מתקופת המקרא", "הפסיפס הביזנטי ודגמי מקדשים ומבנים עתיקים"], "note": "שעות הפתיחה בשבת משתנות לעיתים; מומלץ לבדוק באתר המוזיאון. שעות הפתיחה אומתו מול האתר הרשמי (דצמבר 2026); המחיר לא אומת."}, {"id": "bloomfield-science-museum", "name": "מוזיאון המדע ע\"ש בלומפילד", "area": "קריית המוזיאונים", "topics": ["מדע"], "website": "https://mada.org.il/", "address": "שדרות המוזיאונים 3, ירושלים", "lat": 31.7782, "lng": 35.2005, "maps_url": "https://www.google.com/maps/search/?api=1&query=מוזיאון+המדע+בלומפילד+שדרות+המוזיאונים+3+ירושלים", "hours": ["ראשון: סגור", "שני–חמישי: 10:00–18:00", "שישי: סגור", "שבת: 10:00–16:00"], "prices": ["מבוגר / ילד (מגיל 5): 65 ₪ (עד גיל 5 חינם)", "אזרח ותיק: 32.5 ₪", "תושבי ירושלים, חיילים, שוטרים, נכים, סטודנטים: 52 ₪", "כרטיס משפחתי: 235 ₪"], "permanent_exhibitions": ["תערוכות אינטראקטיביות בפיזיקה, חשמל, אור, צליל ומכניקה", "\"אשליות\" – תפיסה חושית ואופטיקה", "\"מעשה ידיים\" ומתחם מים וטכנולוגיה בגן המדע"], "note": "הכניסה בשריון כרטיסים מראש בלבד. כניסת ילדים מתחת לגיל 16 בליווי מבוגר. אומת מול האתר הרשמי (22.12.2026)."}, {"id": "tower-of-david", "name": "מגדל דוד מוזיאון ירושלים", "area": "העיר העתיקה", "topics": ["ארכיאולוגיה והיסטוריה", "יהדות ומורשת"], "website": "https://www.tod.org.il/", "address": "שער יפו (הכניסה המערבית מגן דוד), העיר העתיקה, ירושלים", "lat": 31.7763, "lng": 35.2283, "maps_url": "https://www.google.com/maps/search/?api=1&query=מגדל+דוד+מוזיאון+ירושלים+שער+יפו", "hours": ["ראשון: 12:00–17:00", "שני, רביעי, חמישי: 09:00–17:00", "שלישי: 09:00–20:00", "שישי, שבת: 09:00–15:00"], "prices": ["מבוגר: כ-55 ₪ (הנחה בהזמנה מקוונת; יש לבדוק באתר)", "ילד: כ-35 ₪", "מופעי הלילה (\"החיזיון הלילי\" ו\"המלך דוד\") בתשלום נפרד"], "permanent_exhibitions": ["תצוגת הקבע החדשה (10 גלריות) – תולדות ירושלים מהתקופה הכנענית ועד העת החדשה", "החצר הארכיאולוגית ומגדל פצאל (תצפית פנורמית על העיר העתיקה והחדשה)", "הקישלה (חפירות ארכיאולוגיות מתקופת בית ראשון, הורדוס ובית המעצר ההיסטורי)"], "note": "שעות הפתיחה והתעריפים עשויים להשתנות בחגים ואירועים; מומלץ לאמת באתר המוזיאון. שעות ומחיר מבוגר אומתו מול האתר הרשמי (דצמבר 2026)."}, {"id": "old-yishuv-court", "name": "מוזיאון חצר היישוב הישן ע\"ש יצחק קפלן", "area": "העיר העתיקה", "topics": ["יהדות ומורשת", "ארכיאולוגיה והיסטוריה"], "website": "https://www.oyc.co.il/", "address": "אור החיים 6, הרובע היהודי, העיר העתיקה, ירושלים", "lat": 31.7751, "lng": 35.2307, "maps_url": "https://www.google.com/maps/search/?api=1&query=מוזיאון+חצר+היישוב+הישן+אור+החיים+6+ירושלים", "hours": ["ראשון–חמישי: 10:00–15:00", "שישי: 10:00–13:00", "שבת: לא אומת"], "prices": ["מבוגר: 20 ₪", "סטודנט / מחזיק כרטיס ירושלמי: 15 ₪", "ילד (עד גיל 18) / אזרח ותיק: 10 ₪", "כרטיס משפחתי: 50 ₪", "הנחת חייל: לא אומת"], "permanent_exhibitions": ["שחזור חיי היום-יום של תושבי היישוב הישן בירושלים (המאה ה-19 ועד תש\"ח)", "מגורים, מטבחים, מלאכות בית ופריטי יודאיקה מקוריים מחצרות הרובע היהודי", "בתי הכנסת ההיסטוריים במתחם החצר (האר\"י ואור החיים)"], "note": "שעות ומחירים: אומת מול האתר הרשמי (22.12.2026). קיימות סגירות בחגי תשרי."}, {"id": "herodian-quarter", "name": "הרובע ההרודיאני – מוזיאון וואהל לארכיאולוגיה", "area": "העיר העתיקה", "topics": ["ארכיאולוגיה והיסטוריה", "יהדות ומורשת"], "website": "https://travelrova.co.il/the-herodian-quarter/", "address": "רחוב הקראים 1, הרובע היהודי, העיר העתיקה, ירושלים", "lat": 31.7756, "lng": 35.2323, "maps_url": "https://www.google.com/maps/search/?api=1&query=הרובע+ההרודיאני+מוזיאון+וואהל+ירושלים", "hours": ["ראשון–חמישי: 09:00–17:00", "שישי: בתיאום מראש בלבד", "שבת: לא אומת"], "prices": ["מבוגר: 40 ₪", "סטודנט: 32 ₪", "ילד (5–18), חייל, גמלאי: 22 ₪"], "permanent_exhibitions": ["שרידי שכונת הפאר של משפחות הכהונה בימי הבית השני (המאה ה-1 לפנה\"ס – 70 לספירה)", "\"הבית המידות\" ו\"הבית השרוף\" – רצפות פסיפס, ציורי קיר (פרסקאות) וכלי אבן לטהרה", "מקוואות טהרה פרטיים, חפצי יוקרה וממצאי חורבן הבית השני"], "note": "האתר הרשמי של החברה לשיקום ופיתוח הרובע היהודי הוא travelrova.co.il. שעות ומחירים: אומת מול האתר הרשמי (22.12.2026). מספר הבית ברחוב לא אומת."}, {"id": "yad-vashem", "name": "יד ושם – המוזיאון לתולדות השואה", "area": "הר הרצל", "topics": ["יהדות ומורשת", "ארכיאולוגיה והיסטוריה"], "website": "https://www.yadvashem.org/he.html", "address": "הר הזיכרון, ירושלים", "lat": 31.7742, "lng": 35.1753, "maps_url": "https://www.google.com/maps/search/?api=1&query=יד+ושם+הר+הזיכרון+ירושלים", "hours": ["ראשון, רביעי: 09:00–16:00", "שני: 09:00–16:00 (נובמבר–מרס) / 09:00–19:00 (אפריל–אוקטובר)", "שלישי: 09:00–14:00", "חמישי: 09:00–18:00 (נובמבר–מרס) / 09:00–19:00 (אפריל–אוקטובר)", "שישי וערבי חג: 09:00–13:00 | שבת: סגור"], "prices": ["כניסה ללא תשלום", "הזמנת מקום מראש באתר כרוכה בדמי הרשמה וטיפול; כניסה ללא הזמנה על בסיס מקום פנוי בלבד"], "permanent_exhibitions": ["המוזיאון לתולדות השואה (9 גלריות כרונולוגיות והיכל השמות)", "המוזיאון לאמנות השואה", "בית הכנסת, יד לילד, אוהל יזכור ושדרת חסידי אומות העולם"], "note": "הכניסה חינם; הזמנה מראש כרוכה בדמי טיפול שאינם ניתנים להחזר (הסכום לא אומת). אי-התאמה באתר הרשמי: דף שעות הפתיחה קובע שבקעת הקהילות סגורה למבקרים עד הודעה חדשה, ואילו דף הביקור מתאר אותה כפתוחה אחרי שיפוץ. יש לברר טלפונית (02-6443400) לפני תכנון. כניסה למוזיאון לתולדות השואה מגיל 10 ומעלה. שעות: אומת מול האתר הרשמי (22.12.2026)."}, {"id": "herzl-museum", "name": "מוזיאון הרצל", "area": "הר הרצל", "topics": ["יהדות ומורשת", "ארכיאולוגיה והיסטוריה"], "website": "https://www.herzl.org.il/", "address": "שדרות הרצל, בכניסה להר הרצל, ירושלים", "lat": 31.775, "lng": 35.1806, "maps_url": "https://www.google.com/maps/search/?api=1&query=מוזיאון+הרצל+שדרות+הרצל+ירושלים", "hours": ["ראשון–חמישי: 08:30–18:00 (כניסה אחרונה 17:00)", "שישי: 08:30–12:20 (כניסה אחרונה 11:30)", "שבת: לא אומת"], "prices": ["מחיר כרטיס: לא אומת (מוצג רק במערכת הסליקה החיצונית)"], "permanent_exhibitions": ["מיצג אור-קולי רב-חושי (4 אולמות) על חייו, חזונו ופועלו של בנימין זאב הרצל", "פריטים אישיים, כתבים ומסמכים מקוריים מתקופת הקונגרסים הציוניים"], "note": "הביקור בתיאום והזמנה מראש בלבד; מומלץ מגיל 8 ומעלה. שעות: אומת מול האתר הרשמי (22.12.2026)."}, {"id": "islamic-art-museum", "name": "המוזיאון לאמנות האסלאם", "area": "מרכז העיר", "topics": ["אמנות", "ארכיאולוגיה והיסטוריה"], "website": "https://www.islamicart.co.il/", "address": "הפלמ\"ח 2, טלביה, ירושלים", "lat": 31.7689, "lng": 35.2127, "maps_url": "https://www.google.com/maps/search/?api=1&query=המוזיאון+לאמנות+האסלאם+הפלמח+2+ירושלים", "hours": ["ראשון: לא אומת", "שני–רביעי: 10:00–15:00", "חמישי: 10:00–16:00", "שישי: 10:00–14:00", "שבת: 10:00–14:00"], "prices": ["מבוגר: 44 ₪", "אזרח ותיק: 22 ₪", "ילד: 25 ₪", "סטודנט, חייל, שוטר, נכה, מחזיק כרטיס ירושלמי: 35 ₪"], "permanent_exhibitions": ["תצוגת הקבע של אמנות האסלאם מהמאה ה-7 ועד המאה ה-19 (קרמיקה, זכוכית, מתכת, טקסטיל וקליגרפיה)", "אוסף השעונים הנדיר ע\"ש סר דייוויד סלומונס (כולל שעוני ברגה)"], "note": "שעות ומחירים: אומת מול האתר הרשמי (22.12.2026). חלק מהתערוכות עשויות להיות סגורות בתקופות מסוימות; יש לבדוק הודעות באתר."}, {"id": "italian-jewish-art", "name": "מוזיאון יהדות איטליה ע\"ש ש\"א נכון", "area": "מרכז העיר", "topics": ["יהדות ומורשת", "אמנות"], "website": "https://www.moija.org/", "address": "הלל 25, מרכז העיר, ירושלים", "lat": 31.7805, "lng": 35.2191, "maps_url": "https://www.google.com/maps/search/?api=1&query=מוזיאון+יהדות+איטליה+הלל+25+ירושלים", "hours": ["ראשון, שלישי, חמישי: 10:30–16:30", "שני, רביעי, שישי, שבת: סגור (פתוח לקבוצות בתיאום מראש)"], "prices": ["מבוגר: 30 ₪", "סטודנט: 25 ₪", "אזרח ותיק / ילד: 15 ₪", "חיילים, בני ובנות שירות לאומי: חינם"], "permanent_exhibitions": ["בית הכנסת העתיק מקונליאנו ונטו (המאה ה-18) – הועבר בשלמותו מאיטליה לירושלים", "אוסף יודאיקה, תשמישי קדושה, פרוכות, כתובות וכתבי יד של קהילות יהדות איטליה"], "note": "פתוח ליחידים בימים א', ג', ה' בלבד. שעות ומחירים: אומת מול האתר הרשמי (22.12.2026)."}, {"id": "underground-prisoners", "name": "מוזיאון אסירי המחתרות – ירושלים", "area": "מרכז העיר", "topics": ["ארכיאולוגיה והיסטוריה", "יהדות ומורשת"], "website": "https://mod.gov.il/%D7%94%D7%A0%D7%A6%D7%97%D7%94-%D7%95%D7%9E%D7%95%D7%A8%D7%A9%D7%AA/%D7%9C%D7%9E%D7%95%D7%96%D7%99%D7%90%D7%95%D7%A0%D7%99%D7%9D-%D7%A9%D7%9C-%D7%9E%D7%A9%D7%A8%D7%93-%D7%94%D7%91%D7%99%D7%98%D7%97%D7%95%D7%9F/%D7%9E%D7%95%D7%96%D7%99%D7%90%D7%95%D7%9F-%D7%90%D7%A1%D7%99%D7%A8%D7%99-%D7%94%D7%9E%D7%97%D7%AA%D7%A8%D7%95%D7%AA-%D7%91%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D", "address": "משעול הגבורה, ליד מגרש הרוסים, ירושלים", "lat": 31.7819, "lng": 35.2233, "maps_url": "https://www.google.com/maps/search/?api=1&query=מוזיאון+אסירי+המחתרות+משעול+הגבורה+1+ירושלים", "hours": ["ראשון–חמישי: 09:00–17:00", "שישי וערבי חג: בתיאום מראש לקבוצות של 25 ואילך בלבד", "שבת: סגור"], "prices": ["מבוגר: 20 ₪", "נוער, סטודנט, אזרח ותיק: 15 ₪"], "permanent_exhibitions": ["תאי המעצר, חדר הגרדום, בית הכנסת והצינוק של בית הסוהר המרכזי הבריטי (ימי המנדט)", "סיפורי ההעפלה, הבריחות (כולל מנהרת הבריחה) ולוחמי ההגנה, האצ\"ל והלח\"י", "חדר הנצחה למשה ברזאני ומאיר פיינשטיין"], "note": "בניהול יחידת המוזיאונים של משרד הביטחון (museums.mod.gov.il). שעות ומחירים: אומת מול האתר הרשמי (22.12.2026). שם הרחוב המדויק לא אומת."}, {"id": "hebrew-music-museum", "name": "מוזיאון המוזיקה העברי", "area": "מרכז העיר", "topics": ["יהדות ומורשת", "אמנות"], "website": "https://hebrewmusicmuseum.com/he/", "address": "יואל משה סלומון 10, נחלת שבעה, ירושלים", "lat": 31.7802, "lng": 35.2206, "maps_url": "https://www.google.com/maps/search/?api=1&query=מוזיאון+המוזיקה+העברי+יואל+משה+סלומון+10+ירושלים", "hours": ["ראשון–חמישי: 10:00–19:00", "שישי: 10:00–14:00", "שבת: לא אומת"], "prices": ["מחיר כרטיס: לא אומת (מוצג רק במערכת ההזמנות)"], "permanent_exhibitions": ["שבעה חללי תצוגה המוקדשים למסורות המוזיקליות של תפוצות ישראל (מרכז אסיה, מרוקו ואנדלוסיה, אתיופיה, תימן, אירופה, הבלקן, עיראק וסוריה)", "חדר מוזיקת הלוויים הקדומה ובית המקדש (כולל דגמים וכלי נגינה משוחזרים)", "אוסף כלי נגינה עתיקים ואינטראקטיביים"], "note": "הביקור מלווה בהדרכה או טאבלט אינטראקטיבי. שעות (א'–ו'): אומת מול האתר הרשמי (22.12.2026)."}, {"id": "begin-heritage-center", "name": "מרכז מורשת מנחם בגין", "area": "מרכז העיר", "topics": ["ארכיאולוגיה והיסטוריה", "יהדות ומורשת"], "website": "https://www.begincenter.org.il/", "address": "ש.א. נכון 6, כתף הינום, ירושלים", "lat": 31.7712, "lng": 35.2265, "maps_url": "https://www.google.com/maps/search/?api=1&query=מרכז+מורשת+מנחם+בגין+ש.א.+נכון+6+ירושלים", "hours": ["ראשון–חמישי: 09:00–16:30", "שישי: 09:00–12:00", "שבת: לא אומת"], "prices": ["מבוגר: 30 ₪", "אזרח ותיק, סטודנט, חייל, ילד: 25 ₪", "קבוצה (מעל 20 איש): 20 ₪ לאדם"], "permanent_exhibitions": ["המוזיאון האור-קולי לתולדות חייו ומנהיגותו של מנחם בגין (מהנעורים בפולין, פיקוד האצ\"ל, שנות האופוזיציה וראשות הממשלה)", "אתר העתיקות כתף הינום הסמוך (מערות קבורה מתקופת בית ראשון – מקום מציאת לוחיות ברכת הכוהנים)"], "note": "הביקור כולל הדרכה ומתקיים בתיאום מראש. שעות ומחירים: אומת מול האתר הרשמי (22.12.2026)."}]}</script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+    (function () {
+      let allMuseums = [];
+      let selectedArea = 'הכול';
+      let selectedTopic = 'הכול';
+      let searchTerm = '';
+      let map = null;
+      let markersLayer = null;
+      let markerById = {};
+
+      const areaFiltersEl = document.getElementById('area-filters');
+      const topicFiltersEl = document.getElementById('topic-filters');
+      const quickIndexEl = document.getElementById('quick-index');
+      const cardsGridEl = document.getElementById('cards-grid');
+      const resultsCountEl = document.getElementById('results-count');
+      const searchInputEl = document.getElementById('search-input');
+      const resetBtnEl = document.getElementById('reset-btn');
+
+      function formatLtrNumbers(text) {
+        return String(text).replace(/(\d+(?:[:.–-]\d+)*(?:\s*₪)?)/g, '<span dir="ltr">$1</span>');
+      }
+
+      function initMap() {
+        if (typeof L === 'undefined') return;
+        map = L.map('museums-map', { scrollWheelZoom: false }).setView([31.7755, 35.211], 13);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap contributors',
+          maxZoom: 19
+        }).addTo(map);
+        markersLayer = L.layerGroup().addTo(map);
+      }
+
+      function renderFilters() {
+        const areas = ['הכול', ...new Set(allMuseums.map(m => m.area))];
+        const topics = ['הכול', ...new Set(allMuseums.flatMap(m => m.topics))];
+
+        areaFiltersEl.innerHTML = areas.map(area =>
+          `<button type="button" class="filter-pill ${area === selectedArea ? 'active' : ''}" data-area="${area}">${area}</button>`
+        ).join('');
+
+        topicFiltersEl.innerHTML = topics.map(topic =>
+          `<button type="button" class="filter-pill topic ${topic === selectedTopic ? 'active' : ''}" data-topic="${topic}">${topic}</button>`
+        ).join('');
+
+        areaFiltersEl.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedArea = btn.dataset.area;
+            renderFilters();
+            renderAll();
+          });
+        });
+
+        topicFiltersEl.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedTopic = btn.dataset.topic;
+            renderFilters();
+            renderAll();
+          });
+        });
+      }
+
+      function getFilteredMuseums() {
+        const q = searchTerm.trim().toLowerCase();
+        return allMuseums.filter(m => {
+          const areaOk = selectedArea === 'הכול' || m.area === selectedArea;
+          const topicOk = selectedTopic === 'הכול' || m.topics.includes(selectedTopic);
+          const textBlob = [m.name, m.address, m.area, ...m.topics, ...m.permanent_exhibitions].join(' ').toLowerCase();
+          const searchOk = !q || textBlob.includes(q);
+          return areaOk && topicOk && searchOk;
+        });
+      }
+
+      function renderMapMarkers(list) {
+        if (!map || !markersLayer) return;
+        markersLayer.clearLayers();
+        markerById = {};
+        const bounds = [];
+
+        list.forEach(m => {
+          const marker = L.marker([m.lat, m.lng]).addTo(markersLayer);
+          marker.bindPopup(
+            `<div dir="rtl" style="font-family: Rubik, sans-serif; min-width: 180px;">
+              <strong>${m.name}</strong><br>
+              <span style="font-size: 0.85em; color: #555;">${m.address}</span><br>
+              <div style="margin-top: 6px; display: flex; gap: 8px;">
+                <a href="#museum-${m.id}" style="color: #8c3b24; font-weight: 700;">לכרטיסייה</a>
+                <a href="${m.maps_url}" target="_blank" rel="noopener noreferrer" style="color: #4a7a86; font-weight: 700;">Google Maps</a>
+              </div>
+            </div>`
+          );
+          markerById[m.id] = marker;
+          bounds.push([m.lat, m.lng]);
+        });
+
+        if (bounds.length > 0) {
+          map.fitBounds(bounds, { padding: [30, 30], maxZoom: 15 });
+        }
+      }
+
+      function focusOnMap(id) {
+        const marker = markerById[id];
+        if (!map || !marker) return;
+        document.getElementById('map-section').scrollIntoView({ behavior: 'smooth' });
+        map.setView(marker.getLatLng(), 16);
+        marker.openPopup();
+      }
+
+      function renderAll() {
+        const filtered = getFilteredMuseums();
+        resultsCountEl.textContent = `מציג ${filtered.length} מתוך ${allMuseums.length} מוזיאונים`;
+
+        quickIndexEl.innerHTML = filtered.length
+          ? filtered.map(m => `<a class="index-chip" href="#museum-${m.id}">${m.name}</a>`).join('')
+          : '<span class="results-count">לא נמצאו מוזיאונים התואמים לסינון.</span>';
+
+        if (!filtered.length) {
+          cardsGridEl.innerHTML = '<div class="empty-state">לא נמצאו מוזיאונים התואמים לבחירה שלך. לחץ על "איפוס סינון" להצגת כל המוזיאונים.</div>';
+          renderMapMarkers([]);
+          return;
+        }
+
+        cardsGridEl.innerHTML = filtered.map(m => `
+          <article class="museum-card" id="museum-${m.id}">
+            <div class="card-header">
+              <div class="card-badges">
+                <span class="badge badge-area">${m.area}</span>
+                ${m.topics.map(t => `<span class="badge badge-topic">${t}</span>`).join('')}
+              </div>
+              <h2 class="card-title">${m.name}</h2>
+            </div>
+
+            <div class="info-block">
+              <span class="info-label">כתובת:</span>
+              <span>${formatLtrNumbers(m.address)}</span>
+            </div>
+
+            <div class="info-block">
+              <span class="info-label">ימים ושעות פתיחה:</span>
+              <ul class="info-list">
+                ${m.hours.map(h => `<li>${formatLtrNumbers(h)}</li>`).join('')}
+              </ul>
+            </div>
+
+            <div class="info-block">
+              <span class="info-label">עלויות כרטיס:</span>
+              <ul class="info-list">
+                ${m.prices.map(p => `<li>${formatLtrNumbers(p)}</li>`).join('')}
+              </ul>
+            </div>
+
+            <div class="info-block">
+              <span class="info-label">תערוכות קבע עיקריות:</span>
+              <ul class="info-list">
+                ${m.permanent_exhibitions.map(ex => `<li>${ex}</li>`).join('')}
+              </ul>
+            </div>
+
+            ${m.note ? `<div class="card-note">${m.note}</div>` : ''}
+
+            <div class="card-actions">
+              <a class="btn btn-primary" href="${m.website}" target="_blank" rel="noopener noreferrer">אתר המוזיאון</a>
+              <a class="btn btn-map" href="${m.maps_url}" target="_blank" rel="noopener noreferrer">נעץ ב-Google Maps</a>
+              <button type="button" class="btn btn-ghost" data-focus-map="${m.id}">הצג במפה למעלה</button>
+              <a class="btn-top" href="#top">חזרה למעלה ↑</a>
+            </div>
+          </article>
+        `).join('');
+
+        cardsGridEl.querySelectorAll('[data-focus-map]').forEach(btn => {
+          btn.addEventListener('click', () => focusOnMap(btn.dataset.focusMap));
+        });
+
+        renderMapMarkers(filtered);
+      }
+
+      searchInputEl.addEventListener('input', (e) => {
+        searchTerm = e.target.value;
+        renderAll();
+      });
+
+      resetBtnEl.addEventListener('click', () => {
+        selectedArea = 'הכול';
+        selectedTopic = 'הכול';
+        searchTerm = '';
+        searchInputEl.value = '';
+        renderFilters();
+        renderAll();
+      });
+
+      async function loadData() {
+        initMap();
+        try {
+          const res = await fetch('./museums.json', { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          allMuseums = data.museums || [];
+        } catch (_) {
+          const fallback = JSON.parse(document.getElementById('museums-fallback').textContent);
+          allMuseums = fallback.museums || [];
+        }
+        renderFilters();
+        renderAll();
+      }
+
+      loadData();
+    })();
+  </script>
+</body>
+</html>

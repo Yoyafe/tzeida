@@ -89,5 +89,15 @@ const TOURS = [
     "place": "ירושלים",
     "summary": "סיור אדריכלי במגדל דוד, במגרש הרוסים ובקמפוס בצלאל (רדיוס כ־0.52 ק״מ).",
     "cover": "https://commons.wikimedia.org/wiki/Special:FilePath/Russian_Compound,_Jerusalem,_Israel_01.jpg?width=400"
+  },
+  {
+    "folder": "museums",
+    "url": "museums.html",
+    "group": "museums",
+    "kind": "guide",
+    "title": "מוזיאונים פעילים בירושלים",
+    "place": "ירושלים",
+    "summary": "13 מוזיאונים מרכזיים עם מפה, כתובות, שעות ומחירים, תערוכות קבע וסינון לפי אזור ותחום.",
+    "cover": "museums-cover.svg"
   }
 ];
