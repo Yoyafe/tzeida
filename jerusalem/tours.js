@@ -24,7 +24,16 @@ const TOURS = [
     kind: "intro",
     title: "נחלאות ושוק מחנה יהודה: מה שמסתתר מאחורי הבסטות",
     place: "ירושלים",
-    summary: "סיור אזורי בנחלאות ובשוק מחנה יהודה (רדיוס כ־0.24 ק״מ): בית הכנסת בית זבול, אבן ישראל, רחוב ר׳ אריה ומרקם החצרות.",
+    summary: "סיור אזורי בנחלאות ובשוק מחנה יהודה (רדיוס כ־0.20 ק״מ): בית הכנסת בית זבול, אבן ישראל, רחוב ר׳ אריה ומרקם החצרות.",
     cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Jerusalem_Machne_Yehuda_Market_(8118461527).jpg?width=400"
+  },
+  {
+    folder: "tour-neviim",
+    group: "region",
+    kind: "intro",
+    title: "רחוב הנביאים, מוסררה ונחלת שבעה: אומץ, גבול ומרד",
+    place: "ירושלים",
+    summary: "סיור אזורי בציר הנביאים–מוסררה–נחלת שבעה (רדיוס כ־0.33 ק״מ): כינויי הרחוב, הפנתרים השחורים, בית טיכו ונחלת שבעה.",
+    cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Ha-Nevi%27im_Street,_Jerusalem,_Israel_16.jpg?width=400"
   }
 ];
