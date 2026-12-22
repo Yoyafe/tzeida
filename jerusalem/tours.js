@@ -17,5 +17,14 @@ const TOURS = [
     place: "ירושלים",
     summary: "סיור אזורי לא שגרתי בעיר העתיקה (רדיוס כ־0.39 ק״מ): שלטי הקרמיקה, פסי המתכת בשוק, הכותל הקטן, שער האשפות ושער ציון.",
     cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Old_City_Market_-_David_Street_-_Jerusalem_Israel_(1291465693).jpg?width=400"
+  },
+  {
+    folder: "tour-nahlaot",
+    group: "region",
+    kind: "intro",
+    title: "נחלאות ושוק מחנה יהודה: מה שמסתתר מאחורי הבסטות",
+    place: "ירושלים",
+    summary: "סיור אזורי בנחלאות ובשוק מחנה יהודה (רדיוס כ־0.24 ק״מ): בית הכנסת בית זבול, אבן ישראל, רחוב ר׳ אריה ומרקם החצרות.",
+    cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Jerusalem_Machne_Yehuda_Market_(8118461527).jpg?width=400"
   }
 ];
