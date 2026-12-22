@@ -1,176 +1,179 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>אדריכלות עתיקה, אימפריאלית ועכשווית — צידה לדרך</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #efe6d2;
-      --paper: #faf6ea;
-      --rust: #8c3b24;
-      --ink: #2b2a24;
-      --gold: #c98a2b;
-      --teal: #4a7a86;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: 'Rubik', sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.65;
-    }
-    header {
-      background: var(--paper);
-      border-bottom: 2px solid var(--rust);
-      padding: 1.25rem;
-    }
-    .wrap {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 1rem;
-    }
-    h1 { margin: 0 0 0.25rem; color: var(--rust); font-weight: 900; }
-    .meta { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; font-size: 0.95rem; color: #4a473f; }
-    .badge {
-      display: inline-block;
-      background: var(--teal);
-      color: #fff;
-      padding: 0.15rem 0.6rem;
-      border-radius: 4px;
-      font-size: 0.85rem;
-      font-weight: 500;
-    }
-    .compass-box {
-      background: var(--paper);
-      border: 1px solid #d5cab0;
-      border-radius: 8px;
-      padding: 1rem;
-      margin: 1rem 0;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    .map-box {
-      background: var(--paper);
-      border: 1px solid #d5cab0;
-      border-radius: 8px;
-      padding: 1rem;
-      margin: 1rem 0;
-    }
-    .stop {
-      background: var(--paper);
-      border: 1px solid #d5cab0;
-      border-right: 4px solid var(--gold);
-      border-radius: 8px;
-      padding: 1rem 1.25rem;
-      margin: 1rem 0;
-    }
-    .stop h2 { margin: 0 0 0.25rem; font-size: 1.2rem; color: var(--rust); }
-    .coord { font-size: 0.88rem; color: #555; }
-    .source { font-size: 0.85rem; color: var(--teal); margin-top: 0.5rem; }
-    :focus-visible { outline: 2px solid var(--rust); outline-offset: 2px; }
-    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="wrap">
-      <div style="display:flex;align-items:center;gap:0.75rem;">
-        <svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true">
-          <circle cx="50" cy="50" r="46" fill="none" stroke="#8c3b24" stroke-width="2"/>
-          <circle cx="50" cy="50" r="3" fill="#8c3b24"/>
-          <g id="rays" stroke="#2b2a24" stroke-width="1"></g>
-        </svg>
-        <div>
-          <h1>אדריכלות עתיקה, אימפריאלית ועכשווית</h1>
-          <div>שער יפו ומגרש הרוסים</div>
-        </div>
-      </div>
-      <div class="meta" style="margin-top:0.75rem;">
-        <span class="badge">אדריכלות</span>
-        <span>מרחק: <span dir="ltr">כ־1.0 ק״מ</span></span>
-        <span>משך: <span dir="ltr">3–4 שעות</span></span>
-        <span>תחנות: <span dir="ltr">3</span></span>
-        <span>כיסוי: שער יפו, מגרש הרוסים וקמפוס בצלאל</span>
-      </div>
-    </div>
-  </header>
+<html lang="he" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>אדריכלות עתיקה, אימפריאלית ועכשווית | צידה לדרך</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23efe6d2%22/%3E%3Cpolygon%20points%3D%2250.0%2C4.0%2053.7%2C31.4%2064.5%2C14.9%2060.6%2C34.2%2082.5%2C17.5%2065.8%2C39.4%2085.1%2C35.5%2068.6%2C46.3%2096.0%2C50.0%2068.6%2C53.7%2085.1%2C64.5%2065.8%2C60.6%2082.5%2C82.5%2060.6%2C65.8%2064.5%2C85.1%2053.7%2C68.6%2050.0%2C96.0%2046.3%2C68.6%2035.5%2C85.1%2039.4%2C65.8%2017.5%2C82.5%2034.2%2C60.6%2014.9%2C64.5%2031.4%2C53.7%204.0%2C50.0%2031.4%2C46.3%2014.9%2C35.5%2034.2%2C39.4%2017.5%2C17.5%2039.4%2C34.2%2035.5%2C14.9%2046.3%2C31.4%22%20fill%3D%22%238c3b24%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%227%22%20fill%3D%22%23efe6d2%22/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:4.2rem}body{margin:0;min-height:100vh;font-family:Rubik,sans-serif;background:#efe6d2;color:#2b2a24;line-height:1.75}
+header,main{max-width:46rem;margin:auto;padding:0 1rem}header{padding-top:1rem;text-align:center}.back{display:block;text-align:right;color:#8c3b24;text-decoration:none;min-height:44px;line-height:44px}
+h1{font-size:clamp(1.6rem,6vw,2.4rem);font-weight:900;line-height:1.25;margin:.4rem 0}header p{margin:0 0 .8rem;color:#6d6552}
+.facts{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:.6rem 0 1rem}.facts div{background:#faf6ea;border-radius:12px;padding:.4rem .9rem;border:1px solid #ddd2b6;font-size:.92rem}.facts b{display:block;font-size:1.05rem}
+.note{background:#faf6ea;border-radius:12px;padding:.7rem 1rem;border-right:6px solid #c98a2b;margin:1rem 0;line-height:1.6;font-size:.95rem}
+#map{height:min(62vh,460px);min-height:320px;border-radius:14px;border:1px solid #ddd2b6;margin:1rem 0;z-index:1}
+.chips{position:sticky;top:0;z-index:600;background:#efe6d2;display:flex;gap:.35rem;justify-content:center;flex-wrap:wrap;padding:.45rem .3rem;border-bottom:2px solid #8c3b24}
+.chips a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:50%;background:#faf6ea;border:1px solid #8c3b24;color:#8c3b24;font-weight:700;text-decoration:none}
+.chips a:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid #c98a2b;outline-offset:2px}
+.st{background:#faf6ea;border-radius:16px;border-right:6px solid #8c3b24;padding:1rem 1.1rem 1.2rem;margin:1.2rem 0}
+.st h2{font-size:1.4rem;line-height:1.35;margin:.1rem 0 .2rem;display:flex;gap:.6rem;align-items:flex-start}.num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:2.2rem;height:2.2rem;border-radius:50%;background:#8c3b24;color:#fff;font-size:1.05rem}
+.addr{color:#6d6552;font-size:.9rem;margin:0}.leg{background:#efe6d2;border-radius:10px;padding:.35rem .7rem;font-size:.9rem;margin:.6rem 0;color:#4a4333}
+figure{margin:.8rem 0}figure img{width:100%;height:auto;max-height:340px;object-fit:cover;border-radius:12px;display:block;background:#ddd2b6}figcaption{font-size:.78rem;color:#6d6552;margin-top:.2rem}
+h3{font-size:1.02rem;margin:1rem 0 .2rem;color:#8c3b24}ul{margin:.2rem 0;padding-inline-start:1.3rem}li{margin:.2rem 0}
+.x{background:#efe6d2;border-radius:12px;padding:.6rem .8rem;margin:.8rem 0;font-size:.92rem}.x b{color:#4a7a86}.x a{display:inline-block;margin:.15rem 0;color:#8c3b24;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}.btn{display:inline-flex;align-items:center;min-height:48px;padding:.4rem 1rem;border-radius:999px;border:1px solid #8c3b24;background:#faf6ea;color:#8c3b24;text-decoration:none;font:inherit;font-weight:500;cursor:pointer}.btn.p{background:#8c3b24;color:#fff}
+.ok{color:#2f6f3a;font-weight:500}.no{color:#8c3b24;font-weight:500}
+.opt{background:#faf6ea;border-radius:12px;padding:.7rem 1rem;margin:1rem 0}footer{max-width:46rem;margin:2rem auto 3rem;padding:0 1rem;color:#6d6552;font-size:.85rem}
+.pin{background:#8c3b24;color:#fff;border:2px solid #faf6ea;border-radius:50%;width:30px;height:30px;line-height:26px;text-align:center;font-weight:700;font-family:Rubik,sans-serif}.pin.on{background:#c98a2b;color:#2b2a24;transform:scale(1.2)}
+.leaflet-container{font-family:Rubik,sans-serif}.leaflet-popup-content{direction:rtl;text-align:right}
 
-  <main class="wrap">
-    <section class="compass-box" aria-label="מצפן">
-      <svg id="compass-dial" width="56" height="56" viewBox="0 0 100 100" aria-label="רוז רוחות 32 קווים">
-        <circle cx="50" cy="50" r="45" fill="#faf6ea" stroke="#8c3b24" stroke-width="2"/>
-        <circle cx="50" cy="50" r="4" fill="#c98a2b"/>
-      </svg>
-      <div>
-        <strong>מצפן שטח</strong>
-        <div id="compass-status" style="font-size:0.9rem;color:#555;">כיוון לנקודה הבאה יופעל במכשיר נייד עם הרשאת מיקום/מצפן.</div>
-      </div>
-    </section>
+.stories{margin:.4rem 0}.sty{background:#faf6ea;border-inline-start:4px solid #4a7a86;border-radius:8px;padding:.6rem .8rem;margin:.55rem 0}.sty.legend,.sty.theory{border-inline-start-color:#c98a2b}.sty.joke{border-inline-start-color:#8c3b24}.sty .tg{display:inline-block;font-size:.78rem;font-weight:600;padding:.05rem .5rem;border-radius:999px;background:#4a7a86;color:#fff;margin-inline-end:.4rem}.sty.legend .tg,.sty.theory .tg{background:#c98a2b;color:#2b2a24}.sty.joke .tg{background:#8c3b24}.sty p{margin:.3rem 0 .2rem}.sty a{color:#8c3b24;font-size:.85rem}.stand{background:#efe6d2;border-radius:12px;padding:.7rem .9rem;margin:.6rem 0;font-size:1.02rem}.stand a{color:#8c3b24;font-size:.88rem}
+.look{display:grid;grid-template-columns:1fr;gap:.8rem;margin:.6rem 0}.rosewrap{max-width:360px;width:100%;margin:0 auto}.rose{width:100%;height:auto;display:block}
+.dir{background:#efe6d2;border-radius:12px;padding:.1rem .8rem .5rem;margin:.5rem 0;border-right:5px solid #4a7a86}.dir h4{margin:.5rem 0 .1rem;font-size:1.05rem;color:#2b2a24}.dir ul{list-style:none;padding:0;margin:.2rem 0}.dir li{margin:.45rem 0;line-height:1.6}
+.dir.ahead{outline:4px solid #c98a2b;background:#f6e6bf}
+.mkb{display:inline-flex;align-items:center;justify-content:center;min-width:1.6rem;height:1.6rem;border-radius:50%;border:2px solid #8c3b24;font-weight:700;font-size:.85rem;vertical-align:middle}.mkb.see{background:#8c3b24;color:#fff}.mkb.tow{background:#faf6ea;color:#8c3b24}
+.kd{font-size:.82rem;font-weight:700;padding:.05rem .45rem;border-radius:999px}.kd.see{background:#d9e8d9;color:#2f6f3a}.kd.tow{background:#e3e3e3;color:#4a4333}.dd{color:#6d6552;font-size:.85rem}
+.live{background:#faf6ea;border-radius:12px;padding:.7rem 1rem;margin:1rem 0;border-right:6px solid #4a7a86}.live .btn{min-height:56px;font-size:1.05rem}.live p{margin:.4rem 0 0;font-size:.9rem;line-height:1.55}#livest{font-weight:500}
+@media(min-width:44rem){.look{grid-template-columns:minmax(260px,330px) 1fr;align-items:start}}
+@media print{body{background:#fff}.chips,#map,.row{display:none}.st{break-inside:avoid}}
+.aud{background:#faf6ea;border:1px solid #ddd2b6;border-right:6px solid #4a7a86;border-radius:12px;padding:.7rem .8rem;margin:.8rem 0}
+.aud .ah{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;font-size:.92rem;color:#6d6552;margin-bottom:.5rem}.aud .ah b{color:#2b2a24}
+.aud .ctl{display:flex;gap:.5rem;justify-content:center;align-items:center;direction:ltr}
+.aud button{min-width:64px;min-height:64px;border-radius:50%;border:2px solid #8c3b24;background:#fff;color:#8c3b24;font-size:1.6rem;line-height:1;cursor:pointer;font-family:inherit;padding:0}
+.aud button.pp{min-width:76px;min-height:76px;background:#8c3b24;color:#faf6ea;font-size:2rem}
+.aud button:focus-visible{outline:3px solid #c98a2b;outline-offset:2px}
+.aud .bar{display:flex;align-items:center;gap:.6rem;direction:ltr;margin-top:.6rem;font-size:.9rem;color:#6d6552}
+.aud input[type=range]{flex:1;min-height:44px;accent-color:#8c3b24}
+</style></head><body>
+<header><a class="back" href="../">→ ירושלים: כל החומרים</a><h1>אדריכלות עתיקה, אימפריאלית ועכשווית</h1><p>מגדל דוד, מגרש הרוסים וקמפוס בצלאל.</p>
+<div class="facts"><div><b>כ־3–4 שעות (הערכה)</b>משך</div><div><b>3</b>תחנות</div><div><b>כ־1.4 ק״מ (הערכה)</b>הליכה</div><div><b>כ־0.52 ק״מ</b>רדיוס</div></div></header>
+<nav class="chips" aria-label="תחנות"><a href="#s1" aria-label="תחנה 1: מגדל דוד: שכבות">1</a><a href="#s2" aria-label="תחנה 2: מגרש הרוסים">2</a><a href="#s3" aria-label="תחנה 3: קמפוס בצלאל">3</a></nav>
+<main>
+<div class="note"><b>איך משתמשים:</b> בכל תחנה עומדים בנקודה ומסתכלים סביב, ואז קוראים את הרקע והסיפורים. הדף כולל טקסט קריינות לקריאה; הקלטה סינתטית תתווסף בהמשך. מרחקים וזמני הליכה הם <span class="no">הערכה</span> לפי קו אווירי. בתי כנסת ומוזיאונים נכנסים פנימה; כנסיות ומנזרים מבחוץ בלבד. שעות ומחירים שלא צוינו כאן <span class="no">לא אומתו</span>: בדקו באתרים הרשמיים לפני הביקור.<br><b>כיווני ההבטה:</b> חושבו מקואורדינטות, מנקודת עמידה שנבחרה על המפה ולא נבדקה בשטח, ולכן ייתכנו סטיות של כמה מעלות. הכיוונים מצביעים אל התחנות האחרות בסיור ואינם בהכרח נראים מהנקודה.</div>
+<div class="live"><button class="btn p" id="livebtn" type="button">הפעילו מצפן חי</button> <span id="livest" role="status" aria-live="polite">כבוי. המצפן בכל תחנה מציג צפון למעלה.</span><p>כשהמצפן החי פעיל, הוא מסובב את הוורד לפי הכיוון שאליו הטלפון פונה, ומדגיש את הכיוון שמולכם. כך אפשר לעמוד, להרים את הטלפון ולראות מה נמצא מולכם. הוא עובד רק בטלפון עם חיישן כיוון, בדיוק של כמה מעלות בלבד, ולא נבדק על המכשיר שלכם. אין לו תלות ברשת, אבל הדפדפן ישאל הרשאה.</p></div>
+<div id="map" role="region" aria-label="מפת התחנות"></div>
+<p class="addr">הקו המקווקו הוא סדר ההליכה. סמני המפה הם נקודות התחנות. הקואורדינטות לקוחות מוויקיפדיה או מ־OpenStreetMap ולא נבדקו בשטח.</p>
+<section class="st" id="s1"><h2><span class="num">1</span><span>תחנה 1: מצודת מגדל דוד: שכבות מכמה תקופות</span></h2>
+<p class="addr">שער יפו, העיר העתיקה, ירושלים</p>
+<div class="leg">נקודת פתיחה · כ־45 דק׳</div>
+<figure><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Old_City_Walls_and_Tower_of_David_in_Jerusalem_(2019)_02.jpg?width=1000" alt="חומת העיר העתיקה ומגדל דוד"><figcaption>חומת העיר העתיקה ומגדל דוד · צילום: Pudelek, CC BY-SA 4.0</figcaption></figure>
+<h3>עמדו כאן</h3><div class="stand"><b>בתחנה: מגדל דוד: שכבות.</b> עמדו בנקודת התחנה (שער יפו, העיר העתיקה, ירושלים). <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=31.77611,35.22778">נקודת העמידה בגוגל מפות</a></div>
+<h3>הביטו סביב</h3><div class="look"><div class="rosewrap"><svg class="rose" viewBox="-12 0 384 360" role="img" aria-label="מצפן לתחנה 1: כיווני ההבטה ונקודות הציון"><polygon points="180,18 171,2 189,2" fill="#c98a2b" stroke="#2b2a24" stroke-width="1"/><g class="rot" data-cx="180" data-cy="180"><circle cx="180" cy="180" r="140" fill="#faf6ea" stroke="#2b2a24" stroke-width="1.5"/><circle cx="180" cy="180" r="128" fill="none" stroke="#ddd2b6" stroke-width="1"/><line x1="180.0" y1="40.0" x2="180.0" y2="52.0" stroke="#2b2a24" stroke-width="1.2"/><line x1="204.3" y1="42.1" x2="203.3" y2="48.0" stroke="#2b2a24" stroke-width="0.7"/><line x1="227.9" y1="48.4" x2="225.8" y2="54.1" stroke="#2b2a24" stroke-width="0.7"/><line x1="250.0" y1="58.8" x2="244.0" y2="69.1" stroke="#2b2a24" stroke-width="1.2"/><line x1="270.0" y1="72.8" x2="266.1" y2="77.4" stroke="#2b2a24" stroke-width="0.7"/><line x1="287.2" y1="90.0" x2="282.6" y2="93.9" stroke="#2b2a24" stroke-width="0.7"/><line x1="301.2" y1="110.0" x2="290.9" y2="116.0" stroke="#2b2a24" stroke-width="1.2"/><line x1="311.6" y1="132.1" x2="305.9" y2="134.2" stroke="#2b2a24" stroke-width="0.7"/><line x1="317.9" y1="155.7" x2="312.0" y2="156.7" stroke="#2b2a24" stroke-width="0.7"/><line x1="320.0" y1="180.0" x2="308.0" y2="180.0" stroke="#2b2a24" stroke-width="1.2"/><line x1="317.9" y1="204.3" x2="312.0" y2="203.3" stroke="#2b2a24" stroke-width="0.7"/><line x1="311.6" y1="227.9" x2="305.9" y2="225.8" stroke="#2b2a24" stroke-width="0.7"/><line x1="301.2" y1="250.0" x2="290.9" y2="244.0" stroke="#2b2a24" stroke-width="1.2"/><line x1="287.2" y1="270.0" x2="282.6" y2="266.1" stroke="#2b2a24" stroke-width="0.7"/><line x1="270.0" y1="287.2" x2="266.1" y2="282.6" stroke="#2b2a24" stroke-width="0.7"/><line x1="250.0" y1="301.2" x2="244.0" y2="290.9" stroke="#2b2a24" stroke-width="1.2"/><line x1="227.9" y1="311.6" x2="225.8" y2="305.9" stroke="#2b2a24" stroke-width="0.7"/><line x1="204.3" y1="317.9" x2="203.3" y2="312.0" stroke="#2b2a24" stroke-width="0.7"/><line x1="180.0" y1="320.0" x2="180.0" y2="308.0" stroke="#2b2a24" stroke-width="1.2"/><line x1="155.7" y1="317.9" x2="156.7" y2="312.0" stroke="#2b2a24" stroke-width="0.7"/><line x1="132.1" y1="311.6" x2="134.2" y2="305.9" stroke="#2b2a24" stroke-width="0.7"/><line x1="110.0" y1="301.2" x2="116.0" y2="290.9" stroke="#2b2a24" stroke-width="1.2"/><line x1="90.0" y1="287.2" x2="93.9" y2="282.6" stroke="#2b2a24" stroke-width="0.7"/><line x1="72.8" y1="270.0" x2="77.4" y2="266.1" stroke="#2b2a24" stroke-width="0.7"/><line x1="58.8" y1="250.0" x2="69.1" y2="244.0" stroke="#2b2a24" stroke-width="1.2"/><line x1="48.4" y1="227.9" x2="54.1" y2="225.8" stroke="#2b2a24" stroke-width="0.7"/><line x1="42.1" y1="204.3" x2="48.0" y2="203.3" stroke="#2b2a24" stroke-width="0.7"/><line x1="40.0" y1="180.0" x2="52.0" y2="180.0" stroke="#2b2a24" stroke-width="1.2"/><line x1="42.1" y1="155.7" x2="48.0" y2="156.7" stroke="#2b2a24" stroke-width="0.7"/><line x1="48.4" y1="132.1" x2="54.1" y2="134.2" stroke="#2b2a24" stroke-width="0.7"/><line x1="58.8" y1="110.0" x2="69.1" y2="116.0" stroke="#2b2a24" stroke-width="1.2"/><line x1="72.8" y1="90.0" x2="77.4" y2="93.9" stroke="#2b2a24" stroke-width="0.7"/><line x1="90.0" y1="72.8" x2="93.9" y2="77.4" stroke="#2b2a24" stroke-width="0.7"/><line x1="110.0" y1="58.8" x2="116.0" y2="69.1" stroke="#2b2a24" stroke-width="1.2"/><line x1="132.1" y1="48.4" x2="134.2" y2="54.1" stroke="#2b2a24" stroke-width="0.7"/><line x1="155.7" y1="42.1" x2="156.7" y2="48.0" stroke="#2b2a24" stroke-width="0.7"/><polygon points="183.3,163.3 203.7,122.7 189.4,165.9 180,180" fill="#c98a2b" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="194.1,170.6 237.3,156.3 196.7,176.7 180,180" fill="#c98a2b" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="196.7,183.3 237.3,203.7 194.1,189.4 180,180" fill="#c98a2b" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="189.4,194.1 203.7,237.3 183.3,196.7 180,180" fill="#c98a2b" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="176.7,196.7 156.3,237.3 170.6,194.1 180,180" fill="#c98a2b" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="165.9,189.4 122.7,203.7 163.3,183.3 180,180" fill="#c98a2b" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="163.3,176.7 122.7,156.3 165.9,170.6 180,180" fill="#c98a2b" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="170.6,165.9 156.3,122.7 176.7,163.3 180,180" fill="#c98a2b" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="188.2,165.1 238.0,122.0 194.9,171.8 180,180" fill="#4a7a86" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="194.9,188.2 238.0,238.0 188.2,194.9 180,180" fill="#4a7a86" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="171.8,194.9 122.0,238.0 165.1,188.2 180,180" fill="#4a7a86" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="165.1,171.8 122.0,122.0 171.8,165.1 180,180" fill="#4a7a86" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="173.5,164.3 180.0,76.0 186.5,164.3 180,180" fill="#8c3b24" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="195.7,173.5 284.0,180.0 195.7,186.5 180,180" fill="#8c3b24" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="186.5,195.7 180.0,284.0 173.5,195.7 180,180" fill="#8c3b24" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="164.3,186.5 76.0,180.0 164.3,173.5 180,180" fill="#8c3b24" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><circle cx="180" cy="180" r="5" fill="#faf6ea" stroke="#2b2a24" stroke-width="1.2"/><g class="cl" data-x="180.0" data-y="23.0"><text x="180.0" y="23.0" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#2b2a24" font-family="Rubik,sans-serif">צפון</text></g><g class="cl" data-x="337.0" data-y="180.0"><text x="337.0" y="180.0" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#2b2a24" font-family="Rubik,sans-serif">מזרח</text></g><g class="cl" data-x="180.0" data-y="337.0"><text x="180.0" y="337.0" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#2b2a24" font-family="Rubik,sans-serif">דרום</text></g><g class="cl" data-x="23.0" data-y="180.0"><text x="23.0" y="180.0" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#2b2a24" font-family="Rubik,sans-serif">מערב</text></g><g class="mk" data-x="102.9" data-y="90.7"><circle cx="102.9" cy="90.7" r="14" fill="#faf6ea" stroke="#8c3b24" stroke-width="2.2"/><text x="102.9" y="90.7" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#8c3b24" font-family="Rubik,sans-serif">1</text></g><g class="mk" data-x="128.4" data-y="106.3"><circle cx="128.4" cy="106.3" r="14" fill="#faf6ea" stroke="#8c3b24" stroke-width="2.2"/><text x="128.4" y="106.3" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#8c3b24" font-family="Rubik,sans-serif">2</text></g></g></svg></div><div class="dirs"><div class="dir" data-sec="7"><h4>הביטו צפון־מערבה</h4><ul><li><span class="mkb tow">1</span> <span class="kd tow">בכיוון</span> <b>מגרש הרוסים</b> <span class="dd">(כ־880 מ׳, <span dir="ltr">320°</span>)</span>: תחנה הבאה בסיור.</li><li><span class="mkb tow">2</span> <span class="kd tow">בכיוון</span> <b>קמפוס בצלאל</b> <span class="dd">(כ־690 מ׳, <span dir="ltr">325°</span>)</span>: תחנה נוספת בסיור.</li></ul></div></div></div>
+<h3>הרקע</h3><p>המבנה הקיים משויך ברובו לתקופה הצלבנית, אבל במצודה שרידים מתקופת הורדוס, מהתקופה הרומית המאוחרת, הביזנטית, המוסלמית הקדומה, הממלוכית והעות׳מאנית. כך אפשר לקרוא בה את שכבות העיר.</p>
+<h3>סיפורים</h3><div class="stories"><div class="sty fact"><span class="tg">עובדה מתועדת</span><p>לפי הערך, אחרי החורבן הקימו הרומאים על חורבות מגדליו של הורדוס את מחנה הלגיון העשירי פרטנסיס, ובחפירות נמצאו רעפים ולבנים עם טביעות חותם של הלגיון.</p><a target="_blank" rel="noopener" href="https://he.wikipedia.org/wiki/%D7%9E%D7%92%D7%93%D7%9C_%D7%93%D7%95%D7%93">מקור: ויקיפדיה העברית: מגדל דוד</a></div></div>
+<h3>טוב לדעת</h3><ul><li>זיהוי המגדל הגדול כמגדל פצאל הוא "כנראה" לפי הערך. יש הרואים בו את מגדל היפיקוס.</li><li>מחיר וכניסה: <span class="no">לא אומת</span>.</li></ul>
+<h3>טיפ</h3><p>נסו לזהות מה בבניין צלבני, ומה נוסף בתקופה העות׳מאנית, כמו המינרט.</p>
+<p class="addr" style="margin-top:.8rem">לתחנה הבאה, מגרש הרוסים: צעדו צפון־מערבה (<span dir="ltr">320°</span>), כ־880 מ׳ מקו אווירי.</p>
+<div class="row">
+<a class="btn p" href="#s2" data-go="1">לתחנה הבאה: מגרש הרוסים ←</a>
+<a class="btn" href="#map" data-show="0">הצג במפה</a>
+<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=31.77611,35.22778">פתח בגוגל מפות</a>
+</div></section>
+<section class="st" id="s2"><h2><span class="num">2</span><span>תחנה 2: מגרש הרוסים (מבחוץ)</span></h2>
+<p class="addr">מגרש הרוסים, מרכז ירושלים</p>
+<div class="leg">מהתחנה הקודמת: כ־1.1 ק״מ, כ־15 דק׳ הליכה (הערכה לפי מרחק אווירי) · כ־45 דק׳</div>
+<figure><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Russian_Compound,_Jerusalem,_Israel_01.jpg?width=1000" alt="מגרש הרוסים"><figcaption>מגרש הרוסים · צילום: Hoshvilim, CC BY-SA 4.0</figcaption></figure>
+<h3>עמדו כאן</h3><div class="stand"><b>בתחנה: מגרש הרוסים.</b> עמדו בנקודת התחנה (מגרש הרוסים, מרכז ירושלים). <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=31.78208,35.22172">נקודת העמידה בגוגל מפות</a></div>
+<h3>הביטו סביב</h3><div class="look"><div class="rosewrap"><svg class="rose" viewBox="-12 0 384 360" role="img" aria-label="מצפן לתחנה 2: כיווני ההבטה ונקודות הציון"><polygon points="180,18 171,2 189,2" fill="#c98a2b" stroke="#2b2a24" stroke-width="1"/><g class="rot" data-cx="180" data-cy="180"><circle cx="180" cy="180" r="140" fill="#faf6ea" stroke="#2b2a24" stroke-width="1.5"/><circle cx="180" cy="180" r="128" fill="none" stroke="#ddd2b6" stroke-width="1"/><line x1="180.0" y1="40.0" x2="180.0" y2="52.0" stroke="#2b2a24" stroke-width="1.2"/><line x1="204.3" y1="42.1" x2="203.3" y2="48.0" stroke="#2b2a24" stroke-width="0.7"/><line x1="227.9" y1="48.4" x2="225.8" y2="54.1" stroke="#2b2a24" stroke-width="0.7"/><line x1="250.0" y1="58.8" x2="244.0" y2="69.1" stroke="#2b2a24" stroke-width="1.2"/><line x1="270.0" y1="72.8" x2="266.1" y2="77.4" stroke="#2b2a24" stroke-width="0.7"/><line x1="287.2" y1="90.0" x2="282.6" y2="93.9" stroke="#2b2a24" stroke-width="0.7"/><line x1="301.2" y1="110.0" x2="290.9" y2="116.0" stroke="#2b2a24" stroke-width="1.2"/><line x1="311.6" y1="132.1" x2="305.9" y2="134.2" stroke="#2b2a24" stroke-width="0.7"/><line x1="317.9" y1="155.7" x2="312.0" y2="156.7" stroke="#2b2a24" stroke-width="0.7"/><line x1="320.0" y1="180.0" x2="308.0" y2="180.0" stroke="#2b2a24" stroke-width="1.2"/><line x1="317.9" y1="204.3" x2="312.0" y2="203.3" stroke="#2b2a24" stroke-width="0.7"/><line x1="311.6" y1="227.9" x2="305.9" y2="225.8" stroke="#2b2a24" stroke-width="0.7"/><line x1="301.2" y1="250.0" x2="290.9" y2="244.0" stroke="#2b2a24" stroke-width="1.2"/><line x1="287.2" y1="270.0" x2="282.6" y2="266.1" stroke="#2b2a24" stroke-width="0.7"/><line x1="270.0" y1="287.2" x2="266.1" y2="282.6" stroke="#2b2a24" stroke-width="0.7"/><line x1="250.0" y1="301.2" x2="244.0" y2="290.9" stroke="#2b2a24" stroke-width="1.2"/><line x1="227.9" y1="311.6" x2="225.8" y2="305.9" stroke="#2b2a24" stroke-width="0.7"/><line x1="204.3" y1="317.9" x2="203.3" y2="312.0" stroke="#2b2a24" stroke-width="0.7"/><line x1="180.0" y1="320.0" x2="180.0" y2="308.0" stroke="#2b2a24" stroke-width="1.2"/><line x1="155.7" y1="317.9" x2="156.7" y2="312.0" stroke="#2b2a24" stroke-width="0.7"/><line x1="132.1" y1="311.6" x2="134.2" y2="305.9" stroke="#2b2a24" stroke-width="0.7"/><line x1="110.0" y1="301.2" x2="116.0" y2="290.9" stroke="#2b2a24" stroke-width="1.2"/><line x1="90.0" y1="287.2" x2="93.9" y2="282.6" stroke="#2b2a24" stroke-width="0.7"/><line x1="72.8" y1="270.0" x2="77.4" y2="266.1" stroke="#2b2a24" stroke-width="0.7"/><line x1="58.8" y1="250.0" x2="69.1" y2="244.0" stroke="#2b2a24" stroke-width="1.2"/><line x1="48.4" y1="227.9" x2="54.1" y2="225.8" stroke="#2b2a24" stroke-width="0.7"/><line x1="42.1" y1="204.3" x2="48.0" y2="203.3" stroke="#2b2a24" stroke-width="0.7"/><line x1="40.0" y1="180.0" x2="52.0" y2="180.0" stroke="#2b2a24" stroke-width="1.2"/><line x1="42.1" y1="155.7" x2="48.0" y2="156.7" stroke="#2b2a24" stroke-width="0.7"/><line x1="48.4" y1="132.1" x2="54.1" y2="134.2" stroke="#2b2a24" stroke-width="0.7"/><line x1="58.8" y1="110.0" x2="69.1" y2="116.0" stroke="#2b2a24" stroke-width="1.2"/><line x1="72.8" y1="90.0" x2="77.4" y2="93.9" stroke="#2b2a24" stroke-width="0.7"/><line x1="90.0" y1="72.8" x2="93.9" y2="77.4" stroke="#2b2a24" stroke-width="0.7"/><line x1="110.0" y1="58.8" x2="116.0" y2="69.1" stroke="#2b2a24" stroke-width="1.2"/><line x1="132.1" y1="48.4" x2="134.2" y2="54.1" stroke="#2b2a24" stroke-width="0.7"/><line x1="155.7" y1="42.1" x2="156.7" y2="48.0" stroke="#2b2a24" stroke-width="0.7"/><polygon points="183.3,163.3 203.7,122.7 189.4,165.9 180,180" fill="#c98a2b" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="194.1,170.6 237.3,156.3 196.7,176.7 180,180" fill="#c98a2b" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="196.7,183.3 237.3,203.7 194.1,189.4 180,180" fill="#c98a2b" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="189.4,194.1 203.7,237.3 183.3,196.7 180,180" fill="#c98a2b" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="176.7,196.7 156.3,237.3 170.6,194.1 180,180" fill="#c98a2b" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="165.9,189.4 122.7,203.7 163.3,183.3 180,180" fill="#c98a2b" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="163.3,176.7 122.7,156.3 165.9,170.6 180,180" fill="#c98a2b" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="170.6,165.9 156.3,122.7 176.7,163.3 180,180" fill="#c98a2b" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="188.2,165.1 238.0,122.0 194.9,171.8 180,180" fill="#4a7a86" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="194.9,188.2 238.0,238.0 188.2,194.9 180,180" fill="#4a7a86" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="171.8,194.9 122.0,238.0 165.1,188.2 180,180" fill="#4a7a86" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="165.1,171.8 122.0,122.0 171.8,165.1 180,180" fill="#4a7a86" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="173.5,164.3 180.0,76.0 186.5,164.3 180,180" fill="#8c3b24" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="195.7,173.5 284.0,180.0 195.7,186.5 180,180" fill="#8c3b24" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="186.5,195.7 180.0,284.0 173.5,195.7 180,180" fill="#8c3b24" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="164.3,186.5 76.0,180.0 164.3,173.5 180,180" fill="#8c3b24" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><circle cx="180" cy="180" r="5" fill="#faf6ea" stroke="#2b2a24" stroke-width="1.2"/><g class="cl" data-x="180.0" data-y="23.0"><text x="180.0" y="23.0" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#2b2a24" font-family="Rubik,sans-serif">צפון</text></g><g class="cl" data-x="337.0" data-y="180.0"><text x="337.0" y="180.0" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#2b2a24" font-family="Rubik,sans-serif">מזרח</text></g><g class="cl" data-x="180.0" data-y="337.0"><text x="180.0" y="337.0" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#2b2a24" font-family="Rubik,sans-serif">דרום</text></g><g class="cl" data-x="23.0" data-y="180.0"><text x="23.0" y="180.0" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#2b2a24" font-family="Rubik,sans-serif">מערב</text></g><g class="mk" data-x="282.7" data-y="238.2"><circle cx="282.7" cy="238.2" r="14" fill="#faf6ea" stroke="#8c3b24" stroke-width="2.2"/><text x="282.7" y="238.2" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#8c3b24" font-family="Rubik,sans-serif">1</text></g><g class="mk" data-x="238.8" data-y="248.1"><circle cx="238.8" cy="248.1" r="14" fill="#faf6ea" stroke="#8c3b24" stroke-width="2.2"/><text x="238.8" y="248.1" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#8c3b24" font-family="Rubik,sans-serif">2</text></g></g></svg></div><div class="dirs"><div class="dir" data-sec="3"><h4>הביטו דרום־מזרחה</h4><ul><li><span class="mkb tow">1</span> <span class="kd tow">בכיוון</span> <b>קמפוס בצלאל</b> <span class="dd">(כ־210 מ׳, <span dir="ltr">120°</span>)</span>: תחנה הבאה בסיור.</li><li><span class="mkb tow">2</span> <span class="kd tow">בכיוון</span> <b>מגדל דוד: שכבות</b> <span class="dd">(כ־880 מ׳, <span dir="ltr">140°</span>)</span>: התחנה הקודמת.</li></ul></div></div></div>
+<h3>הרקע</h3><p>מגרש הרוסים הוא מתחם משולש בשטח של כ־68 דונם במרכז ירושלים. הוא נבנה ב־1860 ביוזמתה ובמימונה של משפחת הצאר הרוסי אלכסנדר השני, כדי לארח צליינים. מאז תקופת המנדט הוא משמש מרכז שלטוני.</p>
+<h3>סיפורים</h3><div class="stories"><div class="sty fact"><span class="tg">עובדה מתועדת</span><p>במתחם שוכן גם בית משפט השלום בירושלים. בעבר שימש המתחם גם את בית המשפט העליון, עד שעבר לבניין החדש בגבעת רם.</p><a target="_blank" rel="noopener" href="https://he.wikipedia.org/wiki/%D7%9E%D7%92%D7%A8%D7%A9_%D7%94%D7%A8%D7%95%D7%A1%D7%99%D7%9D">מקור: ויקיפדיה העברית: מגרש הרוסים</a></div></div>
+<h3>טוב לדעת</h3><ul><li>מבני הכנסייה במתחם נצפים מבחוץ בלבד.</li><li>פירוט סגנון הבנייה (כיפות מתכת, אריחי קרמיקה): <span class="no">לא אומת</span>.</li></ul>
+<h3>טיפ</h3><p>המתחם כולל תחנת משטרה, בית מעצר ובית משפט. כבדו הוראות הביטחון ובדקו מה מותר לצלם.</p>
+<p class="addr" style="margin-top:.8rem">לתחנה הבאה, קמפוס בצלאל: צעדו דרום־מזרחה (<span dir="ltr">120°</span>), כ־210 מ׳ מקו אווירי.</p>
+<div class="row">
+<a class="btn p" href="#s3" data-go="2">לתחנה הבאה: קמפוס בצלאל ←</a>
+<a class="btn" href="#map" data-show="1">הצג במפה</a>
+<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=31.78208,35.22172">פתח בגוגל מפות</a>
+</div></section>
+<section class="st" id="s3"><h2><span class="num">3</span><span>תחנה 3: קמפוס בצלאל החדש (SANAA)</span></h2>
+<p class="addr">מגרש הרוסים, מרכז ירושלים</p>
+<div class="leg">מהתחנה הקודמת: כ־250 מ׳, כ־4 דק׳ הליכה (הערכה לפי מרחק אווירי) · כ־45 דק׳</div>
+<figure><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bezalel_Academy_of_Arts_and_Design_Jerusalem.jpg?width=1000" alt="קמפוס בצלאל החדש בירושלים"><figcaption>קמפוס בצלאל החדש בירושלים · צילום: BezalelArchive, CC BY-SA 4.0</figcaption></figure>
+<h3>עמדו כאן</h3><div class="stand"><b>בתחנה: קמפוס בצלאל.</b> עמדו בנקודת התחנה (מגרש הרוסים, מרכז ירושלים). <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=31.78117,35.22361">נקודת העמידה בגוגל מפות</a></div>
+<h3>הביטו סביב</h3><div class="look"><div class="rosewrap"><svg class="rose" viewBox="-12 0 384 360" role="img" aria-label="מצפן לתחנה 3: כיווני ההבטה ונקודות הציון"><polygon points="180,18 171,2 189,2" fill="#c98a2b" stroke="#2b2a24" stroke-width="1"/><g class="rot" data-cx="180" data-cy="180"><circle cx="180" cy="180" r="140" fill="#faf6ea" stroke="#2b2a24" stroke-width="1.5"/><circle cx="180" cy="180" r="128" fill="none" stroke="#ddd2b6" stroke-width="1"/><line x1="180.0" y1="40.0" x2="180.0" y2="52.0" stroke="#2b2a24" stroke-width="1.2"/><line x1="204.3" y1="42.1" x2="203.3" y2="48.0" stroke="#2b2a24" stroke-width="0.7"/><line x1="227.9" y1="48.4" x2="225.8" y2="54.1" stroke="#2b2a24" stroke-width="0.7"/><line x1="250.0" y1="58.8" x2="244.0" y2="69.1" stroke="#2b2a24" stroke-width="1.2"/><line x1="270.0" y1="72.8" x2="266.1" y2="77.4" stroke="#2b2a24" stroke-width="0.7"/><line x1="287.2" y1="90.0" x2="282.6" y2="93.9" stroke="#2b2a24" stroke-width="0.7"/><line x1="301.2" y1="110.0" x2="290.9" y2="116.0" stroke="#2b2a24" stroke-width="1.2"/><line x1="311.6" y1="132.1" x2="305.9" y2="134.2" stroke="#2b2a24" stroke-width="0.7"/><line x1="317.9" y1="155.7" x2="312.0" y2="156.7" stroke="#2b2a24" stroke-width="0.7"/><line x1="320.0" y1="180.0" x2="308.0" y2="180.0" stroke="#2b2a24" stroke-width="1.2"/><line x1="317.9" y1="204.3" x2="312.0" y2="203.3" stroke="#2b2a24" stroke-width="0.7"/><line x1="311.6" y1="227.9" x2="305.9" y2="225.8" stroke="#2b2a24" stroke-width="0.7"/><line x1="301.2" y1="250.0" x2="290.9" y2="244.0" stroke="#2b2a24" stroke-width="1.2"/><line x1="287.2" y1="270.0" x2="282.6" y2="266.1" stroke="#2b2a24" stroke-width="0.7"/><line x1="270.0" y1="287.2" x2="266.1" y2="282.6" stroke="#2b2a24" stroke-width="0.7"/><line x1="250.0" y1="301.2" x2="244.0" y2="290.9" stroke="#2b2a24" stroke-width="1.2"/><line x1="227.9" y1="311.6" x2="225.8" y2="305.9" stroke="#2b2a24" stroke-width="0.7"/><line x1="204.3" y1="317.9" x2="203.3" y2="312.0" stroke="#2b2a24" stroke-width="0.7"/><line x1="180.0" y1="320.0" x2="180.0" y2="308.0" stroke="#2b2a24" stroke-width="1.2"/><line x1="155.7" y1="317.9" x2="156.7" y2="312.0" stroke="#2b2a24" stroke-width="0.7"/><line x1="132.1" y1="311.6" x2="134.2" y2="305.9" stroke="#2b2a24" stroke-width="0.7"/><line x1="110.0" y1="301.2" x2="116.0" y2="290.9" stroke="#2b2a24" stroke-width="1.2"/><line x1="90.0" y1="287.2" x2="93.9" y2="282.6" stroke="#2b2a24" stroke-width="0.7"/><line x1="72.8" y1="270.0" x2="77.4" y2="266.1" stroke="#2b2a24" stroke-width="0.7"/><line x1="58.8" y1="250.0" x2="69.1" y2="244.0" stroke="#2b2a24" stroke-width="1.2"/><line x1="48.4" y1="227.9" x2="54.1" y2="225.8" stroke="#2b2a24" stroke-width="0.7"/><line x1="42.1" y1="204.3" x2="48.0" y2="203.3" stroke="#2b2a24" stroke-width="0.7"/><line x1="40.0" y1="180.0" x2="52.0" y2="180.0" stroke="#2b2a24" stroke-width="1.2"/><line x1="42.1" y1="155.7" x2="48.0" y2="156.7" stroke="#2b2a24" stroke-width="0.7"/><line x1="48.4" y1="132.1" x2="54.1" y2="134.2" stroke="#2b2a24" stroke-width="0.7"/><line x1="58.8" y1="110.0" x2="69.1" y2="116.0" stroke="#2b2a24" stroke-width="1.2"/><line x1="72.8" y1="90.0" x2="77.4" y2="93.9" stroke="#2b2a24" stroke-width="0.7"/><line x1="90.0" y1="72.8" x2="93.9" y2="77.4" stroke="#2b2a24" stroke-width="0.7"/><line x1="110.0" y1="58.8" x2="116.0" y2="69.1" stroke="#2b2a24" stroke-width="1.2"/><line x1="132.1" y1="48.4" x2="134.2" y2="54.1" stroke="#2b2a24" stroke-width="0.7"/><line x1="155.7" y1="42.1" x2="156.7" y2="48.0" stroke="#2b2a24" stroke-width="0.7"/><polygon points="183.3,163.3 203.7,122.7 189.4,165.9 180,180" fill="#c98a2b" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="194.1,170.6 237.3,156.3 196.7,176.7 180,180" fill="#c98a2b" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="196.7,183.3 237.3,203.7 194.1,189.4 180,180" fill="#c98a2b" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="189.4,194.1 203.7,237.3 183.3,196.7 180,180" fill="#c98a2b" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="176.7,196.7 156.3,237.3 170.6,194.1 180,180" fill="#c98a2b" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="165.9,189.4 122.7,203.7 163.3,183.3 180,180" fill="#c98a2b" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="163.3,176.7 122.7,156.3 165.9,170.6 180,180" fill="#c98a2b" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="170.6,165.9 156.3,122.7 176.7,163.3 180,180" fill="#c98a2b" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="188.2,165.1 238.0,122.0 194.9,171.8 180,180" fill="#4a7a86" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="194.9,188.2 238.0,238.0 188.2,194.9 180,180" fill="#4a7a86" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="171.8,194.9 122.0,238.0 165.1,188.2 180,180" fill="#4a7a86" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="165.1,171.8 122.0,122.0 171.8,165.1 180,180" fill="#4a7a86" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="173.5,164.3 180.0,76.0 186.5,164.3 180,180" fill="#8c3b24" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="195.7,173.5 284.0,180.0 195.7,186.5 180,180" fill="#8c3b24" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="186.5,195.7 180.0,284.0 173.5,195.7 180,180" fill="#8c3b24" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><polygon points="164.3,186.5 76.0,180.0 164.3,173.5 180,180" fill="#8c3b24" fill-opacity=".88" stroke="#2b2a24" stroke-width=".6"/><circle cx="180" cy="180" r="5" fill="#faf6ea" stroke="#2b2a24" stroke-width="1.2"/><g class="cl" data-x="180.0" data-y="23.0"><text x="180.0" y="23.0" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#2b2a24" font-family="Rubik,sans-serif">צפון</text></g><g class="cl" data-x="337.0" data-y="180.0"><text x="337.0" y="180.0" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#2b2a24" font-family="Rubik,sans-serif">מזרח</text></g><g class="cl" data-x="180.0" data-y="337.0"><text x="180.0" y="337.0" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#2b2a24" font-family="Rubik,sans-serif">דרום</text></g><g class="cl" data-x="23.0" data-y="180.0"><text x="23.0" y="180.0" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#2b2a24" font-family="Rubik,sans-serif">מערב</text></g><g class="mk" data-x="247.7" data-y="276.6"><circle cx="247.7" cy="276.6" r="14" fill="#faf6ea" stroke="#8c3b24" stroke-width="2.2"/><text x="247.7" y="276.6" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#8c3b24" font-family="Rubik,sans-serif">1</text></g><g class="mk" data-x="77.3" data-y="121.8"><circle cx="77.3" cy="121.8" r="14" fill="#faf6ea" stroke="#8c3b24" stroke-width="2.2"/><text x="77.3" y="121.8" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#8c3b24" font-family="Rubik,sans-serif">2</text></g></g></svg></div><div class="dirs"><div class="dir" data-sec="3"><h4>הביטו דרום־מזרחה</h4><ul><li><span class="mkb tow">1</span> <span class="kd tow">בכיוון</span> <b>מגדל דוד: שכבות</b> <span class="dd">(כ־690 מ׳, <span dir="ltr">145°</span>)</span>: תחנה נוספת בסיור.</li></ul></div><div class="dir" data-sec="7"><h4>הביטו צפון־מערבה</h4><ul><li><span class="mkb tow">2</span> <span class="kd tow">בכיוון</span> <b>מגרש הרוסים</b> <span class="dd">(כ־210 מ׳, <span dir="ltr">300°</span>)</span>: התחנה הקודמת.</li></ul></div></div></div>
+<h3>הרקע</h3><p>קמפוס ג׳ק, ג׳וזף ומורטון מנדל של בצלאל תוכנן בידי משרד האדריכלים היפני SANAA. עבודות הבנייה החלו ב־2019, והמעבר אליו הושלם בסוף מרץ 2023.</p>
+<h3>סיפורים</h3><div class="stories"><div class="sty fact"><span class="tg">עובדה מתועדת</span><p>בצלאל נוסדה ב־1906 בידי בוריס שץ. עד סוף שנות ה־80 פעלה בעיקר בהר הצופים, ובמרץ 2023 השלימה את המעבר לקמפוס במגרש הרוסים, בסמוך לעיריית ירושלים.</p><a target="_blank" rel="noopener" href="https://he.wikipedia.org/wiki/%D7%91%D7%A6%D7%9C%D7%90%D7%9C_%D7%90%D7%A7%D7%93%D7%9E%D7%99%D7%94_%D7%9C%D7%90%D7%9E%D7%A0%D7%95%D7%AA_%D7%95%D7%A2%D7%99%D7%A6%D7%95%D7%91_%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D">מקור: ויקיפדיה העברית: בצלאל</a></div></div>
+<h3>טוב לדעת</h3><ul><li>הבניין בשטח של 42,000 מ״ר, על מגרש של 13 דונם, בשש קומות: שתיים מתחת לפני הקרקע וארבע מעליה.</li><li>כניסה פנימה למבקרים: <span class="no">לא אומת</span>.</li></ul>
+<h3>טיפ</h3><p>שימו לב כיצד הבטון והזכוכית נפגשים עם האבן הירושלמית בשישה הגרעינים.</p>
+<div class="row">
+<a class="btn p" href="#map">סיום: חזרה למפה</a>
+<a class="btn" href="#map" data-show="2">הצג במפה</a>
+<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=31.78117,35.22361">פתח בגוגל מפות</a>
+</div></section>
+</main>
+<footer>צידה לדרך: ירושלים. העובדות נבדקו מול ויקיפדיה, ומה שסומן "לא אומת" טרם אומת. הדף כולל טקסט קריינות לקריאה; הקלטה סינתטית תתווסף בהמשך. התמונות מוויקימדיה קומונס, עם צלם ורישיון מתחת לכל תמונה.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script><script>
+var P=[{"n": 1, "t": "מגדל דוד: שכבות", "lat": 31.77611, "lng": 35.22778}, {"n": 2, "t": "מגרש הרוסים", "lat": 31.78208, "lng": 35.22172}, {"n": 3, "t": "קמפוס בצלאל", "lat": 31.78117, "lng": 35.22361}];
+(function(){
+var el=document.getElementById('map');
+if(!window.L){el.innerHTML='<p style="padding:1rem">המפה אינה זמינה ללא חיבור לרשת. אפשר להשתמש בכפתור "פתח בגוגל מפות" שבכל תחנה.</p>';return}
+var map=L.map('map',{scrollWheelZoom:false});
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+var ll=P.map(function(p){return[p.lat,p.lng]});
+L.polyline(ll,{color:'#8c3b24',weight:3,dashArray:'6 8',opacity:.8}).addTo(map);
+var ms=[];
+P.forEach(function(p,i){
+ var m=L.marker([p.lat,p.lng],{icon:L.divIcon({className:'',html:'<div class="pin">'+p.n+'</div>',iconSize:[30,30],iconAnchor:[15,15]})}).addTo(map);
+ m.bindTooltip(p.n+'. '+p.t,{direction:'top'});
+ m.on('click',function(){location.hash='s'+p.n});
+ ms.push(m)});
+map.fitBounds(L.latLngBounds(ll).pad(.15));
+function mark(i){ms.forEach(function(m,k){var e=m.getElement();if(e){var d=e.firstChild;if(d)d.className='pin'+(k===i?' on':'')}})}
+document.querySelectorAll('[data-show]').forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-show');mark(i);map.setView(ll[i],16)})});
+var io=window.IntersectionObserver&&new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){mark(+e.target.id.slice(1)-1)}})},{rootMargin:'-30% 0px -60% 0px'});
+if(io)document.querySelectorAll('.st').forEach(function(s){io.observe(s)});
+})();
 
-    <section class="map-box" aria-label="מפת המסלול">
-      <h2 style="margin-top:0;font-size:1.1rem;color:var(--rust);">מפת התחנות</h2>
-      <div id="map-list"></div>
-    </section>
+(function(){
+var btn=document.getElementById('livebtn');if(!btn)return;
+var st=document.getElementById('livest'),on=false,last=null,got=false,raf=0,cur=0;
+var NAMES=['צפון','צפון־מזרח','מזרח','דרום־מזרח','דרום','דרום־מערב','מערב','צפון־מערב'];
+function setRot(h){
+ document.querySelectorAll('.rose .rot').forEach(function(g){var cx=g.getAttribute('data-cx'),cy=g.getAttribute('data-cy');g.setAttribute('transform','rotate('+(-h).toFixed(1)+' '+cx+' '+cy+')');
+  g.querySelectorAll('.mk,.cl').forEach(function(m){var x=m.getAttribute('data-x'),y=m.getAttribute('data-y');m.setAttribute('transform','rotate('+h.toFixed(1)+' '+x+' '+y+')')})});
+ var sec=Math.floor(((h+22.5)%360)/45);
+ document.querySelectorAll('.dir').forEach(function(d){d.classList.toggle('ahead',+d.getAttribute('data-sec')===sec)});
+ st.textContent='פעיל. אתם פונים '+NAMES[sec]+' (כ־'+Math.round(h)+'°).';
+}
+function reset(){document.querySelectorAll('.rose .rot').forEach(function(g){g.removeAttribute('transform');g.querySelectorAll('.mk,.cl').forEach(function(m){m.removeAttribute('transform')})});document.querySelectorAll('.dir.ahead').forEach(function(d){d.classList.remove('ahead')})}
+function handler(e){
+ var h=null;
+ if(typeof e.webkitCompassHeading==='number'&&!isNaN(e.webkitCompassHeading))h=e.webkitCompassHeading;
+ else if((e.absolute===true||e.type==='deviceorientationabsolute')&&e.alpha!=null)h=(360-e.alpha)%360;
+ if(h==null)return;
+ got=true;
+ var d=((h-cur+540)%360)-180;cur=(cur+d*0.35+360)%360;
+ if(raf)return;raf=requestAnimationFrame(function(){raf=0;setRot(cur)});
+}
+function attach(){window.addEventListener('deviceorientationabsolute',handler,true);window.addEventListener('deviceorientation',handler,true);
+ setTimeout(function(){if(on&&!got){st.textContent='המכשיר לא מדווח על כיוון. ייתכן שהחיישן כבוי או שהדפדפן אינו תומך.'}},3500)}
+function detach(){window.removeEventListener('deviceorientationabsolute',handler,true);window.removeEventListener('deviceorientation',handler,true)}
+btn.addEventListener('click',function(){
+ if(on){on=false;detach();reset();btn.textContent='הפעילו מצפן חי';st.textContent='כבוי. המצפן בכל תחנה מציג צפון למעלה.';return}
+ on=true;got=false;btn.textContent='כבו מצפן חי';st.textContent='מחכה לחיישן…';
+ var DO=window.DeviceOrientationEvent;
+ if(DO&&typeof DO.requestPermission==='function'){DO.requestPermission().then(function(r){if(r==='granted')attach();else{on=false;btn.textContent='הפעילו מצפן חי';st.textContent='ההרשאה נדחתה.'}}).catch(function(){on=false;btn.textContent='הפעילו מצפן חי';st.textContent='לא ניתן להפעיל את החיישן.'})}
+ else if(DO){attach()}else{on=false;btn.textContent='הפעילו מצפן חי';st.textContent='הדפדפן אינו תומך בחיישן כיוון.'}
+});
+})();
 
-    <section id="stops">
-      
-      <article class="stop" id="stop-1">
-        <h2>תחנה <span dir="ltr">1</span>: מצודת מגדל דוד והקישלה</h2>
-        <div class="coord">כתובת: מגדל דוד, ירושלים | קואורדינטות: <span dir="ltr">31.7765, 35.2285</span> (מיקום משוער)</div>
-        <p>עובדה מתועדת: מצודת ימי־ביניים הניצבת על אתר ביצורים בן כ־2,000 שנה ומשמשת כמוזיאון לתולדות ירושלים. מתוכנית האב: מציגה שכבות מן הבית השני (גזית הרודיאנית במגדל פצאל וחפירות הקישלה), הצלבנית־ממלוכית (קמרונות חבית ומצולעים) והעות׳מאנית (מינרט מגדל דוד ומבנה הקישלה).</p>
-        <div class="source">מקור: Google Maps; גיליון תוכנית האב</div>
-      </article>
-      <article class="stop" id="stop-2">
-        <h2>תחנה <span dir="ltr">2</span>: מגרש הרוסים (התרשמות חיצונית)</h2>
-        <div class="coord">כתובת: מגרש הרוסים, ירושלים | קואורדינטות: <span dir="ltr">31.7815, 35.2240</span> (מיקום משוער)</div>
-        <p>עובדה מתועדת מתוכנית האב: מתחם מהמאות ה־19–20 המאופיין באדריכלות אימפריאלית (חצרות סגורות, אבן מסורתית, כיפות מתכת ואריחי קרמיקה). הערת הלכה וערכים: התרשמות חיצונית בלבד — אין כניסה למבני כנסייה.</p>
-        <div class="source">מקור: גיליון תוכנית האב; Google Maps</div>
-      </article>
-      <article class="stop" id="stop-3">
-        <h2>תחנה <span dir="ltr">3</span>: קמפוס בצלאל החדש (SANAA)</h2>
-        <div class="coord">כתובת: ישראל זמורה 1, ירושלים | קואורדינטות: <span dir="ltr">31.7812, 35.2238</span> (מיקום משוער)</div>
-        <p>עובדה מתועדת: קמפוס ג׳ק, ג׳וזף ומורטון מנדל של האקדמיה לאמנות ועיצוב בצלאל, השוכן במגרש הרוסים ותוכנן על ידי משרד האדריכלים SANAA. המבנה בולט בזכות חזיתות הזכוכית והבטון הלבן, בניגוד לאבן הירושלמית של סביבתו.</p>
-        <div class="source">מקור: טיולי (tiuli.com); טיולים ואגדות (meny.co.il); Google Maps</div>
-      </article>
-    </section>
-  </main>
 
-  <script src="tour.js"></script>
-  <script>
-    (function() {
-      // Build 32-line compass rose (no cross shape)
-      const g = document.getElementById('rays');
-      if (g) {
-        for (let i = 0; i < 32; i++) {
-          const angle = (i * 360 / 32) * Math.PI / 180;
-          const inner = (i % 4 === 0) ? 10 : (i % 2 === 0 ? 18 : 26);
-          const outer = 44;
-          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-          line.setAttribute('x1', 50 + inner * Math.cos(angle));
-          line.setAttribute('y1', 50 + inner * Math.sin(angle));
-          line.setAttribute('x2', 50 + outer * Math.cos(angle));
-          line.setAttribute('y2', 50 + outer * Math.sin(angle));
-          g.appendChild(line);
-        }
-      }
-      const mapList = document.getElementById('map-list');
-      if (window.TOUR_DATA && mapList) {
-        const ul = document.createElement('ol');
-        window.TOUR_DATA.stops.forEach(s => {
-          const li = document.createElement('li');
-          li.innerHTML = '<strong>' + s.name + '</strong> — <span dir="ltr">' + s.lat.toFixed(4) + ', ' + s.lng.toFixed(4) + '</span> (' + s.coord_source + ')';
-          ul.appendChild(li);
-        });
-        mapList.appendChild(ul);
-      }
-    })();
-  </script>
-</body>
-</html>
+(function(){
+var bx=[].slice.call(document.querySelectorAll('.aud'));if(!bx.length)return;
+function fm(t){t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+('0'+(t%60)).slice(-2)}
+function stopAll(except){bx.forEach(function(b){var a=b.querySelector('audio');if(a!==except){a.pause();b.querySelector('.pp').textContent='▶';b.querySelector('.pp').setAttribute('aria-label','נגן')}})}
+bx.forEach(function(b,k){
+ var a=b.querySelector('audio'),pp=b.querySelector('.pp'),r=b.querySelector('input'),tc=b.querySelector('.tc');
+ function play(){stopAll(a);a.play().catch(function(){});}
+ pp.addEventListener('click',function(){if(a.paused)play();else a.pause()});
+ a.addEventListener('play',function(){pp.textContent='⏸';pp.setAttribute('aria-label','השהה')});
+ a.addEventListener('pause',function(){pp.textContent='▶';pp.setAttribute('aria-label','נגן')});
+ a.addEventListener('timeupdate',function(){tc.textContent=fm(a.currentTime);if(a.duration)r.value=Math.round(a.currentTime/a.duration*1000)});
+ a.addEventListener('ended',function(){pp.textContent='▶';r.value=0;tc.textContent='0:00'});
+ r.addEventListener('input',function(){if(a.duration)a.currentTime=r.value/1000*a.duration});
+ b.querySelector('.sp').addEventListener('click',function(){a.pause();a.currentTime=0;r.value=0;tc.textContent='0:00'});
+ b.querySelector('.pv').addEventListener('click',function(){if(a.currentTime>3||k===0){a.currentTime=0;return}a.pause();var t=bx[k-1];t.scrollIntoView({behavior:'smooth',block:'start'});var ta=t.querySelector('audio');ta.currentTime=0;stopAll(ta);ta.play().catch(function(){})});
+ b.querySelector('.nx').addEventListener('click',function(){if(k===bx.length-1){a.pause();return}a.pause();var t=bx[k+1];t.scrollIntoView({behavior:'smooth',block:'start'});var ta=t.querySelector('audio');ta.currentTime=0;stopAll(ta);ta.play().catch(function(){})});
+});
+})();
+
+</script></body></html>

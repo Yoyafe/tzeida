@@ -94,7 +94,7 @@ const DESTS=[
  ,{name:"ירושלים",place:"ישראל",when:"",
   text:"סיור חשיפה ממשכנות שאננים אל לב העיר העתיקה, עם מפה, מצפן וסיפורים מתועדים.",
   url:"jerusalem/",img:"https://commons.wikimedia.org/wiki/Special:FilePath/ISR-2013-Aerial-Jerusalem-Temple_Mount_%26_Mount_of_Olives.jpg?width=1400",credit:"Godot13, CC BY-SA 4.0",
-  cats:[["סיור חשיפה","7 תחנות","jerusalem/intro/"],["סיורים אזוריים","5 סיורים","jerusalem/"],["איור ורישום","","jerusalem/sketch/"],["סיורים אדריכליים","בקרוב",""],["מוזיאונים","בקרוב",""],["ספרייה","בקרוב",""]]}
+  cats:[["סיור חשיפה","7 תחנות","jerusalem/intro/"],["סיורים אזוריים","5 סיורים","jerusalem/"],["איור ורישום","","jerusalem/sketch/"],["סיורים אדריכליים","3 סיורים","jerusalem/#arch"],["מוזיאונים","בקרוב",""],["ספרייה","בקרוב",""]]}
 ];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 document.getElementById('list').innerHTML=DESTS.map(d=>`<article class="dest"><div class="ph"><a href="${esc(d.url)}" aria-label="${esc(d.name)}"><img src="${esc(d.img)}" alt="${esc(d.name)}" loading="lazy"></a><i class="cr">${esc(d.credit)}</i></div><div><div class="when">${esc(d.when).replace(/^(\d+–\d+)/,'<bdi dir="ltr">$1</bdi>')}</div><h2><a class="hl" href="${esc(d.url)}">${esc(d.name)}</a></h2><p class="where">${esc(d.place)}</p><p class="blurb">${esc(d.text)}</p><ul class="cats">${d.cats.map(c=>c[2]?`<li><a href="${esc(c[2])}"><span>${esc(c[0])}</span><small>${esc(c[1])}</small></a></li>`:`<li><span class="off"><span>${esc(c[0])}</span><small>${esc(c[1])}</small></span></li>`).join('')}</ul><a class="enter" href="${esc(d.url)}">להיכנס ל${esc(d.name)}</a></div></article>`).join('')
