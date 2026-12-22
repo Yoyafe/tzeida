@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>חדש וישן מתמזגים זה בזה — צידה לדרך</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #efe6d2;
+      --paper: #faf6ea;
+      --rust: #8c3b24;
+      --ink: #2b2a24;
+      --gold: #c98a2b;
+      --teal: #4a7a86;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Rubik', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    header {
+      background: var(--paper);
+      border-bottom: 2px solid var(--rust);
+      padding: 1.25rem;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+    h1 { margin: 0 0 0.25rem; color: var(--rust); font-weight: 900; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; font-size: 0.95rem; color: #4a473f; }
+    .badge {
+      display: inline-block;
+      background: var(--teal);
+      color: #fff;
+      padding: 0.15rem 0.6rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    .compass-box {
+      background: var(--paper);
+      border: 1px solid #d5cab0;
+      border-radius: 8px;
+      padding: 1rem;
+      margin: 1rem 0;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .map-box {
+      background: var(--paper);
+      border: 1px solid #d5cab0;
+      border-radius: 8px;
+      padding: 1rem;
+      margin: 1rem 0;
+    }
+    .stop {
+      background: var(--paper);
+      border: 1px solid #d5cab0;
+      border-right: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+    }
+    .stop h2 { margin: 0 0 0.25rem; font-size: 1.2rem; color: var(--rust); }
+    .coord { font-size: 0.88rem; color: #555; }
+    .source { font-size: 0.85rem; color: var(--teal); margin-top: 0.5rem; }
+    :focus-visible { outline: 2px solid var(--rust); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div style="display:flex;align-items:center;gap:0.75rem;">
+        <svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="46" fill="none" stroke="#8c3b24" stroke-width="2"/>
+          <circle cx="50" cy="50" r="3" fill="#8c3b24"/>
+          <g id="rays" stroke="#2b2a24" stroke-width="1"></g>
+        </svg>
+        <div>
+          <h1>חדש וישן מתמזגים זה בזה</h1>
+          <div>מדרחוב ממילא ושער יפו</div>
+        </div>
+      </div>
+      <div class="meta" style="margin-top:0.75rem;">
+        <span class="badge">אדריכלות</span>
+        <span>מרחק: <span dir="ltr">כ־1.2 ק״מ</span></span>
+        <span>משך: <span dir="ltr">2.5–3 שעות</span></span>
+        <span>תחנות: <span dir="ltr">3</span></span>
+        <span>כיסוי: מדרחוב ממילא, שער יפו והשער החדש</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="compass-box" aria-label="מצפן">
+      <svg id="compass-dial" width="56" height="56" viewBox="0 0 100 100" aria-label="רוז רוחות 32 קווים">
+        <circle cx="50" cy="50" r="45" fill="#faf6ea" stroke="#8c3b24" stroke-width="2"/>
+        <circle cx="50" cy="50" r="4" fill="#c98a2b"/>
+      </svg>
+      <div>
+        <strong>מצפן שטח</strong>
+        <div id="compass-status" style="font-size:0.9rem;color:#555;">כיוון לנקודה הבאה יופעל במכשיר נייד עם הרשאת מיקום/מצפן.</div>
+      </div>
+    </section>
+
+    <section class="map-box" aria-label="מפת המסלול">
+      <h2 style="margin-top:0;font-size:1.1rem;color:var(--rust);">מפת התחנות</h2>
+      <div id="map-list"></div>
+    </section>
+
+    <section id="stops">
+      
+      <article class="stop" id="stop-1">
+        <h2>תחנה <span dir="ltr">1</span>: שדרות ממילא ובית שטרן</h2>
+        <div class="coord">כתובת: יצחק קריב 10 / שדרות אלרוב ממילא 8, ירושלים | קואורדינטות: <span dir="ltr">31.7775, 35.2225</span> (מיקום משוער)</div>
+        <p>עובדה מתועדת מתוכנית האב: במתחם ממילא ובית שטרן נעשה שימוש בטכניקת אנסטילוזיס (פירוק, מספור והרכבה מחדש) בשילוב ויטרינות זכוכית ושלד פלדה. הייעוד המקורי היה בית מגורים משפחתי (1874 — לא אומת במקור חיצוני בהרצה זו) והייעוד הנוכחי הוא מתחם מסחר ובילוי.</p>
+        <div class="source">מקור: גיליון תוכנית האב של יוסי; Google Maps</div>
+      </article>
+      <article class="stop" id="stop-2">
+        <h2>תחנה <span dir="ltr">2</span>: ביתן הכניסה במגדל דוד</h2>
+        <div class="coord">כתובת: מגדל דוד, שער יפו, ירושלים | קואורדינטות: <span dir="ltr">31.7765, 35.2285</span> (מיקום משוער)</div>
+        <p>עובדה מתועדת: ביתן הכניסה ע״ש אנג׳לינה דרהי במגדל דוד מוזיאון ירושלים. מתוכנית האב: הביתן כולל בנייה תת־קרקעית מזערית והנגשה אנכית בזכוכית שקופה, ברזל מושחר ובטון (פרטים אלה ותאריך הפתיחה לא אומתו במקור חיצוני בהרצה זו).</p>
+        <div class="source">מקור: אתר מגדל דוד (tod.org.il); גיליון תוכנית האב</div>
+      </article>
+      <article class="stop" id="stop-3">
+        <h2>תחנה <span dir="ltr">3</span>: מתחם השער החדש ורחוב בן סירא</h2>
+        <div class="coord">כתובת: השער החדש, ירושלים | קואורדינטות: <span dir="ltr">31.7793, 35.2262</span> (מיקום משוער)</div>
+        <p>עובדה מתועדת מתוכנית האב: שימור חזיתות היסטוריות והסבה מותאמת למתחם תרבות ובילוי אורבני, בשילוב פרזול מעוצב ותאורת אדריכלות סמויה. (מבני מנזרים/אכסניות — התרשמות חיצונית בלבד, ללא כניסה).</p>
+        <div class="source">מקור: גיליון תוכנית האב; Google Maps</div>
+      </article>
+    </section>
+  </main>
+
+  <script src="tour.js"></script>
+  <script>
+    (function() {
+      // Build 32-line compass rose (no cross shape)
+      const g = document.getElementById('rays');
+      if (g) {
+        for (let i = 0; i < 32; i++) {
+          const angle = (i * 360 / 32) * Math.PI / 180;
+          const inner = (i % 4 === 0) ? 10 : (i % 2 === 0 ? 18 : 26);
+          const outer = 44;
+          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          line.setAttribute('x1', 50 + inner * Math.cos(angle));
+          line.setAttribute('y1', 50 + inner * Math.sin(angle));
+          line.setAttribute('x2', 50 + outer * Math.cos(angle));
+          line.setAttribute('y2', 50 + outer * Math.sin(angle));
+          g.appendChild(line);
+        }
+      }
+      const mapList = document.getElementById('map-list');
+      if (window.TOUR_DATA && mapList) {
+        const ul = document.createElement('ol');
+        window.TOUR_DATA.stops.forEach(s => {
+          const li = document.createElement('li');
+          li.innerHTML = '<strong>' + s.name + '</strong> — <span dir="ltr">' + s.lat.toFixed(4) + ', ' + s.lng.toFixed(4) + '</span> (' + s.coord_source + ')';
+          ul.appendChild(li);
+        });
+        mapList.appendChild(ul);
+      }
+    })();
+  </script>
+</body>
+</html>

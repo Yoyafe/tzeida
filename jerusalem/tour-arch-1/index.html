@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>אדריכלות חדישה, קיימות וחיבוריות — צידה לדרך</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #efe6d2;
+      --paper: #faf6ea;
+      --rust: #8c3b24;
+      --ink: #2b2a24;
+      --gold: #c98a2b;
+      --teal: #4a7a86;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Rubik', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    header {
+      background: var(--paper);
+      border-bottom: 2px solid var(--rust);
+      padding: 1.25rem;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+    h1 { margin: 0 0 0.25rem; color: var(--rust); font-weight: 900; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; font-size: 0.95rem; color: #4a473f; }
+    .badge {
+      display: inline-block;
+      background: var(--teal);
+      color: #fff;
+      padding: 0.15rem 0.6rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    .compass-box {
+      background: var(--paper);
+      border: 1px solid #d5cab0;
+      border-radius: 8px;
+      padding: 1rem;
+      margin: 1rem 0;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .map-box {
+      background: var(--paper);
+      border: 1px solid #d5cab0;
+      border-radius: 8px;
+      padding: 1rem;
+      margin: 1rem 0;
+    }
+    .stop {
+      background: var(--paper);
+      border: 1px solid #d5cab0;
+      border-right: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+    }
+    .stop h2 { margin: 0 0 0.25rem; font-size: 1.2rem; color: var(--rust); }
+    .coord { font-size: 0.88rem; color: #555; }
+    .source { font-size: 0.85rem; color: var(--teal); margin-top: 0.5rem; }
+    :focus-visible { outline: 2px solid var(--rust); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div style="display:flex;align-items:center;gap:0.75rem;">
+        <svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="46" fill="none" stroke="#8c3b24" stroke-width="2"/>
+          <circle cx="50" cy="50" r="3" fill="#8c3b24"/>
+          <g id="rays" stroke="#2b2a24" stroke-width="1"></g>
+        </svg>
+        <div>
+          <h1>אדריכלות חדישה, קיימות וחיבוריות</h1>
+          <div>קריית הלאום וקריית המוזיאונים</div>
+        </div>
+      </div>
+      <div class="meta" style="margin-top:0.75rem;">
+        <span class="badge">אדריכלות</span>
+        <span>מרחק: <span dir="ltr">כ־1.5–1.8 ק״מ</span></span>
+        <span>משך: <span dir="ltr">3.5–4 שעות (כולל שהייה בפארק)</span></span>
+        <span>תחנות: <span dir="ltr">4</span></span>
+        <span>כיסוי: קריית הלאום וקריית המוזיאונים</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="compass-box" aria-label="מצפן">
+      <svg id="compass-dial" width="56" height="56" viewBox="0 0 100 100" aria-label="רוז רוחות 32 קווים">
+        <circle cx="50" cy="50" r="45" fill="#faf6ea" stroke="#8c3b24" stroke-width="2"/>
+        <circle cx="50" cy="50" r="4" fill="#c98a2b"/>
+      </svg>
+      <div>
+        <strong>מצפן שטח</strong>
+        <div id="compass-status" style="font-size:0.9rem;color:#555;">כיוון לנקודה הבאה יופעל במכשיר נייד עם הרשאת מיקום/מצפן.</div>
+      </div>
+    </section>
+
+    <section class="map-box" aria-label="מפת המסלול">
+      <h2 style="margin-top:0;font-size:1.1rem;color:var(--rust);">מפת התחנות</h2>
+      <div id="map-list"></div>
+    </section>
+
+    <section id="stops">
+      
+      <article class="stop" id="stop-1">
+        <h2>תחנה <span dir="ltr">1</span>: אקדמיית פולונסקי (מכון ון ליר)</h2>
+        <div class="coord">כתובת: ז׳בוטינסקי 43, ירושלים | קואורדינטות: <span dir="ltr">31.7700, 35.2153</span> (ויקיפדיה העברית (מכון ון ליר בירושלים): 31°46′12″N 35°12′55″E)</div>
+        <p>עובדה מתועדת: מכון ון ליר בירושלים הוקם על שטח של 23 דונם בטלביה. הבניין הראשי תוכנן בידי דוד רזניק ושמעון פובזנר ונחנך ב־1965 (בנייתו החלה ב־1961). אקדמיית פולונסקי למחקר מתקדם במדעי הרוח והחברה הוקמה בתרומתו של ד״ר לאונרד פולונסקי ב־2014, בתכנון משרד חיוטין אדריכלים.</p>
+        <div class="source">מקור: ויקיפדיה העברית — מכון ון ליר בירושלים; חיוטין אדריכלים</div>
+      </article>
+      <article class="stop" id="stop-2">
+        <h2>תחנה <span dir="ltr">2</span>: בית המשפט העליון</h2>
+        <div class="coord">כתובת: דרך השופט מאיר שמגר, ירושלים | קואורדינטות: <span dir="ltr">31.7810, 35.2035</span> (מיקום משוער)</div>
+        <p>עובדה מתועדת: מבנה בית המשפט העליון הנוכחי נבנה בשנת 1992 ומאכלס את הערכאה השיפוטית העליונה בישראל. קואורדינטות מדויקות ושם האדריכל לא אומתו במקור שנפתח בהרצה זו — יש לאמת לפני שידור.</p>
+        <div class="source">מקור: Google Maps (בית המשפט העליון)</div>
+      </article>
+      <article class="stop" id="stop-3">
+        <h2>תחנה <span dir="ltr">3</span>: הספרייה הלאומית החדשה</h2>
+        <div class="coord">כתובת: קפלן / דרך רופין, ירושלים | קואורדינטות: <span dir="ltr">31.7785, 35.2030</span> (מיקום משוער)</div>
+        <p>עובדה מתועדת: משכן הספרייה הלאומית החדש תוכנן על ידי משרד האדריכלים השוויצרי הרצוג ודה מרון, ונפתח לציבור בנובמבר 2023. (קואורדינטות מדויקות ופרטי מערכות הקיימות טרם אומתו מול מקור שנפתח.)</p>
+        <div class="source">מקור: חדשות ירושלים (נובמבר 2023) / Google Maps</div>
+      </article>
+      <article class="stop" id="stop-4">
+        <h2>תחנה <span dir="ltr">4</span>: פארק רופין (פארק אייל)</h2>
+        <div class="coord">כתובת: דרך רופין, מול הספרייה הלאומית | קואורדינטות: <span dir="ltr">31.7775, 35.2032</span> (מיקום משוער)</div>
+        <p>עובדה מתועדת: פארק רופין הוא פארק ציבורי בשטח של 30 דונם במרכז רובע התרבות והממשל בירושלים, שהוזמן על ידי הרשות לפיתוח ירושלים ותוכנן על ידי משרד אולך + תול (נתי אולך, אביאל ארגמן, פיליפ צוקר, יניר שניידרמן). הפארק מבוסס על קווים מעוקלים רציפים היוצרים את השבילים, המדשאות והטרסות, ומחבר בין הספרייה הלאומית, מוזיאון ישראל ומוזיאון המדע. (הערה: טרם אומת במקור חיצוני השם המשני 'פארק אייל' וכן פרטי האנדרטה).</p>
+        <div class="source">מקור: אתר משרד אולך + תול (olltol.com); arttelling.co.il (יולי 2026)</div>
+      </article>
+    </section>
+  </main>
+
+  <script src="tour.js"></script>
+  <script>
+    (function() {
+      // Build 32-line compass rose (no cross shape)
+      const g = document.getElementById('rays');
+      if (g) {
+        for (let i = 0; i < 32; i++) {
+          const angle = (i * 360 / 32) * Math.PI / 180;
+          const inner = (i % 4 === 0) ? 10 : (i % 2 === 0 ? 18 : 26);
+          const outer = 44;
+          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          line.setAttribute('x1', 50 + inner * Math.cos(angle));
+          line.setAttribute('y1', 50 + inner * Math.sin(angle));
+          line.setAttribute('x2', 50 + outer * Math.cos(angle));
+          line.setAttribute('y2', 50 + outer * Math.sin(angle));
+          g.appendChild(line);
+        }
+      }
+      const mapList = document.getElementById('map-list');
+      if (window.TOUR_DATA && mapList) {
+        const ul = document.createElement('ol');
+        window.TOUR_DATA.stops.forEach(s => {
+          const li = document.createElement('li');
+          li.innerHTML = '<strong>' + s.name + '</strong> — <span dir="ltr">' + s.lat.toFixed(4) + ', ' + s.lng.toFixed(4) + '</span> (' + s.coord_source + ')';
+          ul.appendChild(li);
+        });
+        mapList.appendChild(ul);
+      }
+    })();
+  </script>
+</body>
+</html>
