@@ -34,7 +34,7 @@ const TOUR = {
       "lng": 35.2208,
       "stay": "כ־30 דק׳",
       "img": {
-        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Russian_Compound,_Jerusalem,_Israel_01.jpg?width=1000",
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/%D7%9E%D7%91%D7%A0%D7%99%D7%9D_%D7%A8%D7%95%D7%A1%D7%99%D7%99%D7%9D_%D7%95%D7%94%D7%9B%D7%A0%D7%A1%D7%99%D7%94_%D7%91%D7%9E%D7%92%D7%A8%D7%A9_%D7%94%D7%A8%D7%95%D7%A1%D7%99%D7%9D.jpg?width=1000",
         "caption": "מגרש הרוסים — מבט חיצוני על המתחם (האובייקט המצויר)",
         "credit": "Wikimedia Commons"
       },
