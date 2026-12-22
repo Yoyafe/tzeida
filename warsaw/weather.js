@@ -4,7 +4,7 @@ var el=document.getElementById('tzw');if(!el)return;
 var LAT=el.getAttribute('data-lat'),LNG=el.getAttribute('data-lng'),CITY=el.getAttribute('data-city')||'';
 var css='.tzw{max-width:56rem;margin:0 auto 1.5rem;background:#faf6ea;border-radius:16px;border-right:6px solid #4a7a86;padding:.9rem 1.1rem;font-family:Rubik,sans-serif;color:#2b2a24}'
 +'.tzw h2{margin:0 0 .6rem;font-size:1.15rem}'
-+'.tzw .sc{overflow-x:auto;-webkit-overflow-scrolling:touch}.tzw .in{min-width:640px}'
++'.tzw .sc{overflow-x:auto;-webkit-overflow-scrolling:touch}.tzw .in{min-width:540px}.tzw .wr{display:block}.tzw .rc{margin-top:.6rem}.tzw .rc h3{margin:.7rem 0 .25rem;font-size:.95rem}.tzw .rc ul{margin:0;padding-inline-start:1.2rem;line-height:1.65;font-size:.93rem}@media(min-width:900px){.tzw .wr{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:1.2rem;align-items:start}.tzw .rc{margin-top:0}}'
 +'.tzw .g{display:grid;grid-template-columns:repeat(10,1fr);direction:rtl;text-align:center}'
 +'.tzw .g button{font:inherit;color:inherit;background:none;border:0;border-radius:12px;padding:.35rem 0;cursor:pointer;min-height:48px}'
 +'.tzw .g button[aria-pressed=true]{background:#efe6d2}'
@@ -49,19 +49,32 @@ function draw(d){
   var p=d.time[k].split('-'),dt=new Date(+p[0],+p[1]-1,+p[2]);
   var wd=k===0?'היום':dt.toLocaleDateString('he-IL',{weekday:'long'});
   var uv=d.uv_index_max&&d.uv_index_max[k]!=null?Math.round(d.uv_index_max[k]):null,pr=d.precipitation_probability_max[k];
-  return '<b>'+wd+', '+pad(+p[2])+'/'+pad(+p[1])+'</b>: '+'<bdi>'+Math.round(d.temperature_2m_min[k])+'°</bdi> עד <bdi>'+Math.round(d.temperature_2m_max[k])+'°</bdi>'
+  return '<b>'+wd+', '+pad(+p[2])+'/'+pad(+p[1])+'</b>: '+'\u2066'+Math.round(d.temperature_2m_min[k])+'°\u2069 עד \u2066'+Math.round(d.temperature_2m_max[k])+'°\u2069'
    +' · גשם: '+(pr==null?'—':pr+'%')+' · רוח: עד '+Math.round(d.windspeed_10m_max[k])+' קמ״ש'+(uv==null?'':' · UV: '+uv);
  }
- el.innerHTML='<h2>תחזית ל־10 ימים: '+CITY+'</h2><div class="sc"><div class="in"><div class="g" id="tzw-top">'+top+'</div>'
+ function rec(k){
+  var mx=d.temperature_2m_max[k],mn=d.temperature_2m_min[k],pr=d.precipitation_probability_max[k]||0,w=d.windspeed_10m_max[k]||0,uv=d.uv_index_max&&d.uv_index_max[k]!=null?d.uv_index_max[k]:0,c=[],t=[];
+  if(mx>=30){c.push('בגדים קלים ונושמים בצבע בהיר, כובע ומשקפי שמש');t.push('תכננו הליכה ארוכה לשעות הבוקר והערב, ובצהריים עברו למקומות מוצלים או ממוזגים: מוזיאונים, בתי קפה וקניונים');t.push('מלאו בקבוק מים בכל הזדמנות ושתו לפני שמרגישים צמא')}
+  else if(mx>=22){c.push('בגדים קלים, ושכבה דקה לערב');t.push('לקראת צהריים חפשו צל והפסקות שתייה')}
+  else if(mx>=12){c.push('שכבה בינונית וז׳קט או סווטשירט, ונעליים נוחות וסגורות');t.push('ערב קריר: שימו בתיק שכבה נוספת')}
+  else if(mx>=4){c.push('מעיל חם, צעיף וכובע');t.push('תכננו הפסקות חימום בבתי קפה, מוזיאונים ובתי כנסת או מבנים מחוממים אחרים')}
+  else{c.push('מעיל חם מאוד, שכבה תרמית מתחת, כובע, צעיף וכפפות (עדיף כפפות שמתאימות למסך מגע)');t.push('הליכה ארוכה בקור מתישה: חלקו את היום להליכות קצרות עם הפסקות חימום בפנים, כל שעה בערך');t.push('הקור מרוקן סוללת טלפון מהר: החזיקו אותו בכיס פנימי וקחו מטען נייד')}
+  if(mn<=0){c.push('נעליים עם אחיזה: ייתכן קרח בבוקר ובערב')}
+  if(pr>=40){c.push('מעיל גשם או מטרייה, ונעליים שלא נרטבות')}else if(pr>=20){c.push('מטרייה קטנה בתיק')}
+  if(w>=30){c.push('מעיל רוח, ושימו לב שהרוח מגבירה את תחושת הקור')}
+  if(uv>=6){c.push('קרם הגנה')}else if(mx>=22&&uv>=3){c.push('קרם הגנה לפנים ולידיים')}
+  return '<h3>מה ללבוש</h3><ul><li>'+c.join('</li><li>')+'</li></ul>'+(t.length?'<h3>טיפים להתמודדות</h3><ul><li>'+t.join('</li><li>')+'</li></ul>':'')+'<small class="sm">המלצה כללית לפי התחזית של היום שנבחר, לא לפי מקום מסוים.</small>';
+ }
+ el.innerHTML='<h2>תחזית ל־10 ימים: '+CITY+'</h2><div class="wr"><div class="gp"><div class="sc"><div class="in"><div class="g" id="tzw-top">'+top+'</div>'
  +'<svg viewBox="0 0 700 190" role="img" aria-label="גרף טמפרטורות יום ולילה ל־10 ימים">'+gr+'<polyline points="'+pn+'" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round"/><polyline points="'+pd+'" fill="none" stroke="#f97316" stroke-width="3" stroke-linejoin="round"/>'+cn+cd+'</svg>'
  +'<div class="g">'+bot+'</div></div></div>'
  +'<div class="lg"><span><i style="background:#f97316"></i>טמפרטורת יום</span><span><i style="background:#2563eb"></i>טמפרטורת לילה</span><span><span style="color:#2563eb;font-weight:700">%</span> סיכוי לגשם</span></div>'
- +'<div class="dd" id="tzw-dd" aria-live="polite">'+det(0)+'</div>'
+ +'</div><div class="rc"><div class="dd" id="tzw-dd" aria-live="polite">'+det(0)+'</div><div id="tzw-rec">'+rec(0)+'</div></div></div>'
  +'<small class="sm">הערכה בלבד. נתונים: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0). מתעדכן בכל טעינה של הדף.</small>';
  var btns=el.querySelectorAll('#tzw-top button');
  for(var b=0;b<btns.length;b++)btns[b].addEventListener('click',function(){
   var kk=+this.getAttribute('data-k');for(var c=0;c<btns.length;c++)btns[c].setAttribute('aria-pressed',c===kk);
-  document.getElementById('tzw-dd').innerHTML=det(kk)});
+  document.getElementById('tzw-dd').innerHTML=det(kk);document.getElementById('tzw-rec').innerHTML=rec(kk)});
 }
 var KEY='tzw-'+LAT+','+LNG;
 function fail(){var c=null;try{c=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
