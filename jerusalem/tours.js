@@ -35,5 +35,32 @@ const TOURS = [
     place: "ירושלים",
     summary: "סיור אזורי בציר הנביאים–מוסררה–נחלת שבעה (רדיוס כ־0.33 ק״מ): כינויי הרחוב, הפנתרים השחורים, בית טיכו ונחלת שבעה.",
     cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Ha-Nevi%27im_Street,_Jerusalem,_Israel_16.jpg?width=400"
+  },
+  {
+    folder: "tour-arnona",
+    group: "region",
+    kind: "intro",
+    title: "ארנונה ורמת רחל: מבצר בקצה העיר וזיתים",
+    place: "ירושלים",
+    summary: "סיור אזורי בדרום ירושלים (רדיוס כ־0.63 ק״מ): בית עגנון, ארנונה, תצפית ורמת רחל.",
+    cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Ramat_Rachel_olive_trees_sculpture.jpg?width=400"
+  },
+  {
+    folder: "tour-meash",
+    group: "region",
+    kind: "intro",
+    title: "מאה שערים ואגפיה: חצרות, הקדשות ומעברים",
+    place: "ירושלים",
+    summary: "סיור אזורי במאה שערים ואגפיה (רדיוס כ־0.17 ק״מ): בתי אונגרין, בתי נייטין ובתי ורשה.",
+    cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Mea_Shearim_Jerusalem.jpg?width=400"
+  },
+  {
+    folder: "sketch",
+    group: "more",
+    kind: "guide",
+    title: "ירושלים: סיור רישום אורבני",
+    place: "ירושלים",
+    summary: "מסלול רישום בעט דיו עמיד במים וצבעי מים שקופים (רדיוס כ־0.71 ק״מ).",
+    cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Montefiore_Windmall_(2688960862).jpg?width=400"
   }
 ];
