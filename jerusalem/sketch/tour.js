@@ -34,7 +34,7 @@ const TOUR = {
       "lng": 35.2208,
       "stay": "כ־30 דק׳",
       "img": {
-        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Russian_Compound_Jerusalem_01.jpg?width=1000",
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Russian_Compound,_Jerusalem,_Israel_01.jpg?width=1000",
         "caption": "מגרש הרוסים — מבט חיצוני על המתחם (האובייקט המצויר)",
         "credit": "Wikimedia Commons"
       },
@@ -55,7 +55,7 @@ const TOUR = {
       "lng": 35.21972,
       "stay": "כ־30 דק׳",
       "img": {
-        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Ticho_House_Jerusalem.jpg?width=1000",
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Jerusalem_Ticho_House_Entrance.jpg?width=1000",
         "caption": "חזית בית טיכו והגן (האובייקט המצויר)",
         "credit": "Wikimedia Commons"
       },
