@@ -1,6 +1,6 @@
 const TOUR = {
   "id": "tour-arnona",
-  "version": 3,
+  "version": 4,
   "title": "ארנונה ורמת רחל: מבצר בקצה העיר וזיתים",
   "distance": "כ־2.7 ק״מ (הערכה)",
   "radiusKm": 0.87,

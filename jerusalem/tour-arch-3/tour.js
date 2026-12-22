@@ -1,6 +1,6 @@
 const TOUR = {
   "id": "tour-arch-3",
-  "version": 3,
+  "version": 4,
   "title": "אדריכלות עתיקה, אימפריאלית ועכשווית",
   "distance": "כ־1.4 ק״מ (הערכה)",
   "radiusKm": 0.52,

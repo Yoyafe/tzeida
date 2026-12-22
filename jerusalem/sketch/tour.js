@@ -1,6 +1,6 @@
 const TOUR = {
   "id": "sketch",
-  "version": 3,
+  "version": 4,
   "title": "ירושלים: סיור רישום אורבני",
   "distance": "כ־2.3 ק״מ",
   "radiusKm": 0.92,

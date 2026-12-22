@@ -1,6 +1,6 @@
 const TOUR = {
   "id": "tour-meash",
-  "version": 3,
+  "version": 4,
   "title": "מאה שערים ואגפיה: חצרות, הקדשות ומעברים",
   "distance": "כ־1.0 ק״מ (הערכה)",
   "radiusKm": 0.29,

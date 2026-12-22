@@ -1,6 +1,6 @@
 const TOUR = {
   "id": "tour-arch-2",
-  "version": 3,
+  "version": 4,
   "title": "חדש וישן מתמזגים זה בזה",
   "distance": "כ־0.8 ק״מ (הערכה)",
   "radiusKm": 0.2,

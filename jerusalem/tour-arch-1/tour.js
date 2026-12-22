@@ -1,6 +1,6 @@
 const TOUR = {
   "id": "tour-arch-1",
-  "version": 3,
+  "version": 4,
   "title": "אדריכלות חדישה, קיימות וחיבוריות",
   "distance": "כ־2.8 ק״מ (הערכה)",
   "radiusKm": 1.09,

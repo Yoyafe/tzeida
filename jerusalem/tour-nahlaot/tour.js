@@ -1,6 +1,6 @@
 const TOUR = {
   "id": "tour-nahlaot",
-  "version": 3,
+  "version": 4,
   "title": "נחלאות ושוק מחנה יהודה: מה שמסתתר מאחורי הבסטות",
   "distance": "כ־1.6 ק״מ (הערכה)",
   "radiusKm": 0.27,

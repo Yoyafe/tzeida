@@ -1,6 +1,6 @@
 const TOUR = {
   "id": "tour-neviim",
-  "version": 3,
+  "version": 4,
   "title": "רחוב הנביאים, מוסררה ונחלת שבעה: אומץ, גבול ומרד",
   "distance": "כ־1.5 ק״מ (הערכה)",
   "radiusKm": 0.35,
