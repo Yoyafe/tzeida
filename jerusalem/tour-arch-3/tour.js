@@ -1,6 +1,6 @@
 const TOUR = {
   "id": "tour-arch-3",
-  "version": 4,
+  "version": 5,
   "title": "אדריכלות עתיקה, אימפריאלית ועכשווית",
   "distance": "כ־1.4 ק״מ (הערכה)",
   "radiusKm": 0.52,
@@ -44,7 +44,7 @@ const TOUR = {
       "lng": 35.22172,
       "stay": "כ־45 דק׳",
       "img": {
-        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Russian_Compound,_Jerusalem,_Israel_01.jpg?width=1000",
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Russian_Compound,_Jerusalem,_Israel_24.jpg?width=1000",
         "caption": "מגרש הרוסים",
         "credit": "Hoshvilim, CC BY-SA 4.0"
       },

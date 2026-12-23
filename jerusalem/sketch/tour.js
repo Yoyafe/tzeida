@@ -1,6 +1,6 @@
 const TOUR = {
   "id": "sketch",
-  "version": 4,
+  "version": 5,
   "title": "ירושלים: סיור רישום אורבני",
   "distance": "כ־2.3 ק״מ",
   "radiusKm": 0.92,
@@ -35,7 +35,7 @@ const TOUR = {
       "lng": 35.22171,
       "stay": "כ־30 דק׳",
       "img": {
-        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Russian_Compound,_Jerusalem,_Israel_01.jpg?width=1000",
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Russian_Compound,_Jerusalem,_Israel_03.jpg?width=1000",
         "caption": "מגרש הרוסים: מבט חיצוני על המתחם (האובייקט המצויר)",
         "credit": "Hoshvilim, CC BY-SA 4.0"
       },
