@@ -486,6 +486,20 @@
     }
 
     /* Interactive Flashcards */
+
+    .video-embed { margin-top: 16px; background: var(--paper-alt); border: 1px solid var(--gold); border-radius: 12px; padding: 16px 18px; text-align: center; }
+    .video-embed p { margin: 0 0 12px; text-align: right; }
+    .vframe { width: min(100%, 340px); aspect-ratio: 9 / 16; margin: 0 auto; border-radius: 10px; overflow: hidden; background: #000; }
+    .vframe iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+    .fc-scene { perspective: 1200px; }
+    .fc-card { display: grid; position: relative; transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(.3,.7,.2,1); cursor: pointer; min-height: 230px; border-radius: 14px; outline-offset: 3px; }
+    .fc-card.flipped { transform: rotateY(180deg); }
+    .fc-face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 2px solid var(--border); border-radius: 14px; padding: 24px 20px; display: flex; flex-direction: column; justify-content: space-between; background: var(--paper-alt); }
+    .fc-face.back { transform: rotateY(180deg); background: #f4ead0; border-color: var(--gold); }
+    .fc-card:hover .fc-face { border-color: var(--gold); }
+    @media (prefers-reduced-motion: reduce) { .fc-card { transition: none; } }
+
     .fc-controls {
       display: flex;
       gap: 8px;
@@ -779,11 +793,11 @@
         <p style="margin:8px 0 0;font-size:.88rem">נבדק בדצמבר <span dir="ltr">2026</span>. לעדכון לפני הביקור: <a href="https://microsite.mlp.cz/en/idiom" target="_blank" rel="noopener" style="color:var(--rust)">דף "אידיום" באתר הספרייה</a>.</p>
       </div>
 
-      <div class="video-callout">
-        <div>
-          <strong>סרטון קצר לפני הביקור:</strong> "הסוד מאחורי מגדל הספרים האינסופי" (<span dir="ltr">YouTube Shorts</span>).
+      <div class="video-embed">
+        <p><strong>סרטון קצר לפני הביקור:</strong> "הסוד מאחורי מגדל הספרים האינסופי".</p>
+        <div class="vframe">
+          <iframe src="https://www.youtube-nocookie.com/embed/7pk0IADgOHk?rel=0&amp;playsinline=1" title="הסוד מאחורי מגדל הספרים האינסופי" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
         </div>
-        <a class="btn-primary" href="https://youtube.com/shorts/7pk0IADgOHk" target="_blank" rel="noopener">צפייה בסרטון ↗</a>
       </div>
 
       <h3>מפת מושגים אינטראקטיבית: התוכנית האמנותית והחזותית</h3>
@@ -838,12 +852,19 @@
       <h2>6. כרטיסיות תרגול לפני הסיור</h2>
       <p>לחצו על הכרטיסייה כדי להפוך אותה ולחשוף את התשובה, או סננו לפי נושא.</p>
       <div class="fc-controls" id="fcFilters" role="group" aria-label="סינון כרטיסיות לפי קטגוריה"></div>
-      <div class="fc-stage" id="fcStage" tabindex="0" role="button" aria-label="היפוך כרטיסייה">
-        <div>
-          <div class="fc-cat" id="fcCat"></div>
-          <div class="fc-text is-front" id="fcText"></div>
+      <div class="fc-scene">
+        <div class="fc-card" id="fcCard" tabindex="0" role="button" aria-label="היפוך כרטיסייה">
+          <div class="fc-face front">
+            <div class="fc-cat" id="fcCat"></div>
+            <div class="fc-text is-front" id="fcFront"></div>
+            <div class="fc-hint">לחצו להפיכת הכרטיסייה</div>
+          </div>
+          <div class="fc-face back" aria-hidden="true" id="fcBackFace">
+            <div class="fc-cat" id="fcCat2"></div>
+            <div class="fc-text" id="fcBack"></div>
+            <div class="fc-hint">לחצו לחזרה לשאלה</div>
+          </div>
         </div>
-        <div class="fc-hint" id="fcHint">לחצו להצגת התשובה</div>
       </div>
       <div class="fc-nav">
         <button type="button" class="btn-secondary" id="fcPrev">→ הקודמת</button>
@@ -873,10 +894,12 @@
       let flipped = false;
 
       const filtersEl = document.getElementById('fcFilters');
-      const stageEl = document.getElementById('fcStage');
+      const cardEl = document.getElementById('fcCard');
       const catEl = document.getElementById('fcCat');
-      const textEl = document.getElementById('fcText');
-      const hintEl = document.getElementById('fcHint');
+      const cat2El = document.getElementById('fcCat2');
+      const frontEl = document.getElementById('fcFront');
+      const backEl = document.getElementById('fcBack');
+      const backFace = document.getElementById('fcBackFace');
       const counterEl = document.getElementById('fcCounter');
       const prevBtn = document.getElementById('fcPrev');
       const nextBtn = document.getElementById('fcNext');
@@ -901,22 +924,34 @@
         });
       }
 
-      function renderCard() {
+      function fill() {
         const c = filtered[idx];
         catEl.textContent = c.cat;
-        textEl.textContent = flipped ? c.back : c.front;
-        textEl.classList.toggle('is-front', !flipped);
-        hintEl.textContent = flipped ? 'לחצו לחזרה לשאלה' : 'לחצו להצגת התשובה';
+        cat2El.textContent = c.cat;
+        frontEl.textContent = c.front;
+        backEl.textContent = c.back;
         counterEl.textContent = `כרטיסייה ${idx + 1} מתוך ${filtered.length}`;
+      }
+
+      function renderCard(animate) {
+        cardEl.classList.toggle('flipped', flipped);
+        backFace.setAttribute('aria-hidden', flipped ? 'false' : 'true');
+        if (animate) { fill(); return; }
+        if (cardEl.dataset.wasFlipped === '1') {
+          counterEl.textContent = `כרטיסייה ${idx + 1} מתוך ${filtered.length}`;
+          setTimeout(fill, 280);
+        } else { fill(); }
+        cardEl.dataset.wasFlipped = '0';
       }
 
       function toggleFlip() {
         flipped = !flipped;
-        renderCard();
+        cardEl.dataset.wasFlipped = flipped ? '1' : '0';
+        renderCard(true);
       }
 
-      stageEl.addEventListener('click', toggleFlip);
-      stageEl.addEventListener('keydown', (e) => {
+      cardEl.addEventListener('click', toggleFlip);
+      cardEl.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           toggleFlip();
