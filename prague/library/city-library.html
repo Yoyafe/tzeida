@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>הספרייה העירונית של פראג · צידה לדרך</title>
+  <meta name="description" content="מדריך אדריכלי, היסטורי ותרבותי לבניין הספרייה העירונית המרכזית של פראג בכיכר מריאנסקה — משלד הבטון של פרנטישק רואיט ועד מיצב אידיום ותנ״ך פראג.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #efe6d2;
+      --paper: #faf6ea;
+      --paper-alt: #f4edd9;
+      --rust: #8c3b24;
+      --rust-dark: #6f2d1b;
+      --ink: #2b2a24;
+      --ink-muted: #5a5649;
+      --gold: #c98a2b;
+      --gold-soft: #d3a85a;
+      --teal: #4a7a86;
+      --border: #d9ccb0;
+      --shadow: 0 6px 24px rgba(43, 42, 36, 0.08);
+      --radius: 14px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Rubik', sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.72;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--rust);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Top bar */
+    .topbar {
+      background: var(--paper);
+      border-bottom: 2px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--rust);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .nav-back:hover {
+      background: var(--paper-alt);
+      border-color: var(--rust);
+    }
+
+    /* Main container */
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .hero-media {
+      position: relative;
+      background: #2b2a24;
+      aspect-ratio: 16 / 9;
+      max-height: 440px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-credit {
+      background: rgba(43, 42, 36, 0.82);
+      color: #faf6ea;
+      font-size: 0.78rem;
+      padding: 6px 14px;
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      left: 0;
+    }
+
+    .hero-credit a {
+      color: var(--gold-soft);
+      text-decoration: underline;
+    }
+
+    .hero-body {
+      padding: 24px 26px 26px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--teal);
+      letter-spacing: 0.03em;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.65rem, 3.5vw, 2.35rem);
+      font-weight: 900;
+      color: var(--rust);
+      line-height: 1.2;
+    }
+
+    .lead {
+      margin: 0 0 18px;
+      font-size: 1.05rem;
+      color: var(--ink-muted);
+      max-width: 72ch;
+    }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-item {
+      background: var(--paper-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .meta-val {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Section pills */
+    .toc-nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .toc-pill {
+      padding: 8px 14px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+
+    .toc-pill:hover {
+      border-color: var(--rust);
+      color: var(--rust);
+      background: var(--paper-alt);
+    }
+
+    /* Cards / Sections */
+    section.card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: clamp(1.3rem, 2.5vw, 1.65rem);
+      font-weight: 900;
+      color: var(--rust);
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    h3 {
+      margin: 20px 0 8px;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--paper-alt);
+      border: 1px solid var(--gold);
+      color: var(--rust-dark);
+      margin-inline-start: 6px;
+      vertical-align: middle;
+    }
+
+    /* Figures */
+    figure {
+      margin: 18px 0;
+      background: var(--paper-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    figcaption {
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--border);
+    }
+
+    figcaption a {
+      color: var(--teal);
+    }
+
+    /* Grids */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+
+    .info-box {
+      background: var(--paper-alt);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .info-box.teal {
+      border-right-color: var(--teal);
+    }
+
+    .info-box.rust {
+      border-right-color: var(--rust);
+    }
+
+    .info-box h3 {
+      margin-top: 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      background: var(--paper);
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--paper-alt);
+      color: var(--rust);
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Video CTA */
+    .video-callout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: var(--paper-alt);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-top: 16px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--rust);
+      color: #faf6ea;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--rust-dark);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .btn-secondary:hover, .btn-secondary.active {
+      border-color: var(--rust);
+      color: var(--rust);
+      background: var(--paper-alt);
+    }
+
+    /* Interactive Mind Map (RTL Tree) */
+    .mindmap-tree {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    details.mm-branch {
+      background: var(--paper-alt);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--teal);
+      border-radius: 10px;
+      padding: 12px 16px;
+    }
+
+    details.mm-branch summary {
+      font-weight: 700;
+      color: var(--rust);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    details.mm-branch summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.mm-branch summary::after {
+      content: '▾';
+      font-size: 1.1rem;
+      color: var(--teal);
+    }
+
+    details.mm-branch[open] summary::after {
+      content: '▴';
+    }
+
+    .mm-nodes {
+      margin: 12px 0 4px;
+      padding-right: 18px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .mm-nodes li {
+      line-height: 1.55;
+    }
+
+    /* Interactive Flashcards */
+    .fc-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .fc-stage {
+      background: var(--paper-alt);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 20px;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .fc-stage:hover {
+      border-color: var(--gold);
+    }
+
+    .fc-cat {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+
+    .fc-text {
+      font-size: 1.08rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin: 8px 0 16px;
+    }
+
+    .fc-text.is-front {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--rust);
+    }
+
+    .fc-hint {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .fc-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 24, 20, 0.9);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 88vh;
+      border-radius: 8px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: var(--paper);
+      color: var(--ink);
+      border: none;
+      border-radius: 999px;
+      width: 40px;
+      height: 40px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    footer {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 18px 40px;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    footer a {
+      color: var(--rust);
+    }
+
+    @media (max-width: 600px) {
+      section.card { padding: 18px 16px; }
+      .hero-body { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <svg class="compass-rose" width="44" height="44" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+  <circle cx="50" cy="50" r="46" fill="none" stroke="#c98a2b" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <circle cx="50" cy="50" r="10" fill="#faf6ea" stroke="#8c3b24" stroke-width="1.8"/>
+  <line x1="60.0" y1="50.0" x2="94.0" y2="50.0" stroke="#8c3b24" stroke-width="2.2" stroke-linecap="round"/><line x1="67.7" y1="53.5" x2="76.5" y2="55.3" stroke="#2b2a24" stroke-width="0.75" stroke-linecap="round"/><line x1="63.9" y1="55.7" x2="79.6" y2="62.2" stroke="#4a7a86" stroke-width="1.1" stroke-linecap="round"/><line x1="65.0" y1="60.0" x2="72.4" y2="65.0" stroke="#2b2a24" stroke-width="0.75" stroke-linecap="round"/><line x1="58.5" y1="58.5" x2="76.9" y2="76.9" stroke="#c98a2b" stroke-width="1.6" stroke-linecap="round"/><line x1="60.0" y1="65.0" x2="65.0" y2="72.4" stroke="#2b2a24" stroke-width="0.75" stroke-linecap="round"/><line x1="55.7" y1="63.9" x2="62.2" y2="79.6" stroke="#4a7a86" stroke-width="1.1" stroke-linecap="round"/><line x1="53.5" y1="67.7" x2="55.3" y2="76.5" stroke="#2b2a24" stroke-width="0.75" stroke-linecap="round"/><line x1="50.0" y1="60.0" x2="50.0" y2="94.0" stroke="#8c3b24" stroke-width="2.2" stroke-linecap="round"/><line x1="46.5" y1="67.7" x2="44.7" y2="76.5" stroke="#2b2a24" stroke-width="0.75" stroke-linecap="round"/><line x1="44.3" y1="63.9" x2="37.8" y2="79.6" stroke="#4a7a86" stroke-width="1.1" stroke-linecap="round"/><line x1="40.0" y1="65.0" x2="35.0" y2="72.4" stroke="#2b2a24" stroke-width="0.75" stroke-linecap="round"/><line x1="41.5" y1="58.5" x2="23.1" y2="76.9" stroke="#c98a2b" stroke-width="1.6" stroke-linecap="round"/><line x1="35.0" y1="60.0" x2="27.6" y2="65.0" stroke="#2b2a24" stroke-width="0.75" stroke-linecap="round"/><line x1="36.1" y1="55.7" x2="20.4" y2="62.2" stroke="#4a7a86" stroke-width="1.1" stroke-linecap="round"/><line x1="32.3" y1="53.5" x2="23.5" y2="55.3" stroke="#2b2a24" stroke-width="0.75" stroke-linecap="round"/><line x1="40.0" y1="50.0" x2="6.0" y2="50.0" stroke="#8c3b24" stroke-width="2.2" stroke-linecap="round"/><line x1="32.3" y1="46.5" x2="23.5" y2="44.7" stroke="#2b2a24" stroke-width="0.75" stroke-linecap="round"/><line x1="36.1" y1="44.3" x2="20.4" y2="37.8" stroke="#4a7a86" stroke-width="1.1" stroke-linecap="round"/><line x1="35.0" y1="40.0" x2="27.6" y2="35.0" stroke="#2b2a24" stroke-width="0.75" stroke-linecap="round"/><line x1="41.5" y1="41.5" x2="23.1" y2="23.1" stroke="#c98a2b" stroke-width="1.6" stroke-linecap="round"/><line x1="40.0" y1="35.0" x2="35.0" y2="27.6" stroke="#2b2a24" stroke-width="0.75" stroke-linecap="round"/><line x1="44.3" y1="36.1" x2="37.8" y2="20.4" stroke="#4a7a86" stroke-width="1.1" stroke-linecap="round"/><line x1="46.5" y1="32.3" x2="44.7" y2="23.5" stroke="#2b2a24" stroke-width="0.75" stroke-linecap="round"/><line x1="50.0" y1="40.0" x2="50.0" y2="6.0" stroke="#8c3b24" stroke-width="2.2" stroke-linecap="round"/><line x1="53.5" y1="32.3" x2="55.3" y2="23.5" stroke="#2b2a24" stroke-width="0.75" stroke-linecap="round"/><line x1="55.7" y1="36.1" x2="62.2" y2="20.4" stroke="#4a7a86" stroke-width="1.1" stroke-linecap="round"/><line x1="60.0" y1="35.0" x2="65.0" y2="27.6" stroke="#2b2a24" stroke-width="0.75" stroke-linecap="round"/><line x1="58.5" y1="41.5" x2="76.9" y2="23.1" stroke="#c98a2b" stroke-width="1.6" stroke-linecap="round"/><line x1="65.0" y1="40.0" x2="72.4" y2="35.0" stroke="#2b2a24" stroke-width="0.75" stroke-linecap="round"/><line x1="63.9" y1="44.3" x2="79.6" y2="37.8" stroke="#4a7a86" stroke-width="1.1" stroke-linecap="round"/><line x1="67.7" y1="46.5" x2="76.5" y2="44.7" stroke="#2b2a24" stroke-width="0.75" stroke-linecap="round"/>
+  <circle cx="50" cy="50" r="3.5" fill="#8c3b24"/>
+</svg>
+        <span>צידה לדרך · פראג</span>
+      </a>
+      <nav class="nav-links" aria-label="ניווט ראשי">
+        <a class="nav-back" href="../index.html">→ פראג: כל הסיורים</a>
+        <a class="nav-back" href="../../index.html">→ כל היעדים</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="hero">
+      <div class="hero-media">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Building_of_the_M%C4%9Bstsk%C3%A1_knihovna_v_Praze_IMG_2528.JPG?width=1200"
+             alt="חזית בניין הספרייה העירונית המרכזית של פראג בכיכר מריאנסקה"
+             loading="eager">
+        <div class="hero-credit">
+          צילום: <a href="https://commons.wikimedia.org/wiki/File:Building_of_the_M%C4%9Bstsk%C3%A1_knihovna_v_Praze_IMG_2528.JPG" target="_blank" rel="noopener">Deror_avi</a>, <span dir="ltr">CC BY-SA 4.0</span>, Wikimedia Commons
+        </div>
+      </div>
+      <div class="hero-body">
+        <span class="eyebrow">דף עומק אדריכלי ותרבותי · העיר העתיקה (<span dir="ltr">Staré Město</span>)</span>
+        <h1>הספרייה העירונית המרכזית של פראג</h1>
+        <p class="lead">
+          מבנה אזרחי בין־מלחמתי בכיכר מריאנסקה (<span dir="ltr">Městská knihovna v Praze</span>) המשלב חזית טראוורטין ניאו־קלאסית מאופקת עם שלד בטון מזוין חדשני, ומאגד תחת קורת גג אחת ספרייה ציבורית, מעון שרד, תיאטרון בובות היסטורי וגלריה לאמנות.
+        </p>
+        <div class="meta-strip">
+          <div class="meta-item">
+            <span class="meta-label">כתובת</span>
+            <span class="meta-val" dir="ltr">Mariánské náměstí 98/1</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">אדריכל ושנת חנוכה</span>
+            <span class="meta-val">פרנטישק רואיט · <span dir="ltr">25.10.1928</span></span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">מעמד</span>
+            <span class="meta-val">אתר מורשת תרבותית (<span dir="ltr">1964</span>)</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">שעות פתיחה (לבדיקה לפני ביקור)</span>
+            <span class="meta-val">ב׳ <span dir="ltr">13:00–20:00</span> · ג׳–ו׳ <span dir="ltr">09:00–20:00</span> · ש׳–א׳ <span dir="ltr">10:00–18:00</span></span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <nav class="toc-nav" aria-label="תוכן עניינים">
+      <a class="toc-pill" href="#history">מסע הנדודים (<span dir="ltr">1891–1928</span>)</a>
+      <a class="toc-pill" href="#architecture">אבן ובטון: רואיט</a>
+      <a class="toc-pill" href="#complex">ארבעה מוסדות במבנה אחד</a>
+      <a class="toc-pill" href="#art">אמנות ומיצב "אידיום"</a>
+      <a class="toc-pill" href="#bible">תנ״ך פראג (<span dir="ltr">1488</span>)</a>
+      <a class="toc-pill" href="#flashcards">כרטיסיות תרגול (<span dir="ltr">21</span>)</a>
+    </nav>
+
+    <!-- 1. History -->
+    <section id="history" class="card">
+      <h2>1. מנדודים אורבניים למונומנט לאומי (<span dir="ltr">1891–1928</span>)</h2>
+      <p>
+        הספרייה העירונית של פראג החלה את דרכה ב־<span dir="ltr">1</span> ביולי <span dir="ltr">1891</span> תחת השם "הספרייה הציבורית העירונית של עיר המלכות פראג", במשכן צנוע בבית הסוהר לשעבר זדראז (<span dir="ltr">Zderaz</span>) ברובע נובה מייסטו. בין השנים <span dir="ltr">1894–1903</span> שכנה בפינת הרחובות ספאלנה ופורקיניובה, ובשנת <span dir="ltr">1903</span> עברה לבניין בסגנון האימפייר בכיכר מריאנסקה מס׳ <span dir="ltr">98</span>, שקיבל צו פינוי והריסה ארבעה חודשים בלבד לאחר המעבר במסגרת תוכנית האסנאציה של העיר העתיקה.
+        <span class="tag">עובדה מתועדת · Wikipedie / Archiweb</span>
+      </p>
+      <p>
+        המפנה הגיע בשנת <span dir="ltr">1923</span>, כאשר חברת הביטוח העירונית של פראג (<span dir="ltr">Pražská městská pojišťovna</span>) החליטה לממן במלואה הקמת בניין קבע לכבוד יובל השישים להיווסדה ועשור לעצמאות הרפובליקה הצ׳כוסלובקית. בתחרות מוזמנת שבה השתתפו חמישה אדריכלים בכירים נבחרה תוכניתו של <strong>פרנטישק רואיט</strong> (<span dir="ltr">František Roith, 1876–1942</span>). הבנייה החלה במאי <span dir="ltr">1925</span> ונחנכה רשמית ב־<span dir="ltr">25</span> באוקטובר <span dir="ltr">1928</span>.
+      </p>
+      <figure>
+        <img src="assets/timeline.png" alt="ציר זמן מאויר של תחנות הנדודים של הספרייה העירונית של פראג משנת 1891 ועד חנוכת בניין הקבע בשנת 1928" class="zoomable">
+        <figcaption>תחנות הנדודים של הספרייה העירונית מ־<span dir="ltr">1891</span> ועד <span dir="ltr">1928</span> (לחצו להגדלה) · איור להמחשה שנוצר בבינה מלאכותית, אינו תצלום.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 2. Architecture -->
+    <section id="architecture" class="card">
+      <h2>2. בין זיטק לווגנר: אבן רומנטית ושלד בטון פונקציונלי</h2>
+      <p>
+        פרנטישק רואיט מיזג בבניין הספרייה שתי מסורות אדריכליות: מורשתו של מורהו בפראג, <strong>יוזף זיטק</strong> (מונומנטליזם, סימטריה ואיפוק צורני), ומורשתו של מורהו בווינה, <strong>אוטו וגנר</strong> (רציונליזם מבני ותכנון מבפנים החוצה). מכיוון שהבניין ניצב בין הקלמנטינום הבארוקי לבין בניין העירייה החדש בסגנון האר נובו, בחר רואיט במעטפת ניאו־קלאסית שקטה המחופה בלוחות אבן טראוורטין בהירה, בעלת <span dir="ltr">19</span> צירי חלונות (אוסות) בחזית הדרומית.
+      </p>
+      <div class="two-col">
+        <div class="info-box">
+          <h3>מעטפת חיצונית (אסכולת זיטק)</h3>
+          <p>חזית סימטרית עם פורטיקו מרכזי בן <span dir="ltr">5</span> צירים, שני ריזליטים צדדיים עם ארקדות וחיפוי טראוורטין אחיד המכבד את המרקם ההיסטורי של העיר העתיקה.</p>
+        </div>
+        <div class="info-box teal">
+          <h3>קונסטרוקציה פנימית (אסכולת וגנר)</h3>
+          <p>קומות המרתף והקרקע בנויות משלד בטון מזוין עם קשתות רחבות־מפתח המאפשרות אולמות ענק ללא עמודים צפופים; הקומות העליונות נבנו בלבנים לחלוקה מודולרית גמישה.</p>
+        </div>
+      </div>
+      <figure>
+        <img src="assets/cross-section.png" alt="חתך אדריכלי המציג את החזית הניאו-קלאסית מאבן טראוורטין לצד שלד הבטון המזוין והקשתות הקונסטרוקטיביות בפנים הבניין" class="zoomable">
+        <figcaption>דיאלוג הנדסי־אדריכלי: מעטפת אבן טראוורטין ניאו־קלאסית העוטפת שלד בטון מזוין משנת <span dir="ltr">1928</span> (לחצו להגדלה) · איור להמחשה שנוצר בבינה מלאכותית, אינו תצלום.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 3. Multifunctional complex -->
+    <section id="complex" class="card">
+      <h2>3. המארג הרב־תכליתי: ארבעה מוסדות תחת קורת גג אחת</h2>
+      <p>
+        ייחודו של המבנה טמון בהחלטה הפרוגרמטית לרכז בו ארבע זירות פעילות עצמאיות, שלכל אחת מהן כניסה נפרדת ומערך תנועה עצמאי המאפשר פעילות בו־זמנית ללא הפרעה הדדית.
+      </p>
+      <figure>
+        <img src="assets/complex-diagram.png" alt="תרשים איזומטרי של ארבעת האגפים במבנה: אולם ההשאלה הציבורי, מעון השרד של ראש העיר, תיאטרון הבובות רישה לוטק וגלריית העיר פראג" class="zoomable">
+        <figcaption>חלוקת המפלסים והאגפים בקומפלקס התרבותי של הספרייה העירונית (לחצו להגדלה) · איור להמחשה שנוצר בבינה מלאכותית, אינו תצלום.</figcaption>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>מוסד / חלל</th>
+              <th>מיקום וכניסה</th>
+              <th>מאפיינים עיקריים</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>הספרייה המרכזית</strong></td>
+              <td>חצר מרכזית, קרקע וקומה <span dir="ltr">1</span> · <span dir="ltr">Mariánské náměstí 98/1</span></td>
+              <td>אולם השאלה מקורה בתקרת זכוכית, אוסף של למעלה מ־<span dir="ltr">2,000,000</span> פריטים, חדר עיון <span dir="ltr">Pragensia</span> ושירותים פתוחים לציבור.</td>
+            </tr>
+            <tr>
+              <td><strong>מעון השרד של ראש העיר</strong> (<span dir="ltr">Rezidence primátora</span>)</td>
+              <td>האגף הדרומי · כניסה עצמאית מפינת פלאטנרשקה וז׳אטצקה</td>
+              <td>הושלם ב־<span dir="ltr">1930</span> בסגנון אר דקו מפואר (שיש איטלקי, תקרת עלי זהב בסלון המוזיקה וגינת חורף). ראש העיר היחיד שהתגורר בו דרך קבע היה ד״ר קרל באקסה (<span dir="ltr">1919–1937</span>). נפתח לציבור באירועים מיוחדים.</td>
+            </tr>
+            <tr>
+              <td><strong>תיאטרון הבובות "רישה לוטק"</strong> (<span dir="ltr">Říše loutek</span>)</td>
+              <td>מרתף האגף המזרחי · כניסה מרחוב ז׳אטצקה <span dir="ltr">1</span></td>
+              <td>נחנך ב־<span dir="ltr">19</span> בדצמבר <span dir="ltr">1928</span> בעיטור פרנטישק קיסלה. ב־<span dir="ltr">20</span> במאי <span dir="ltr">1929</span> נוסד באולמו הארגון הבינלאומי לבובנאות <span dir="ltr">UNIMA</span>. עד <span dir="ltr">2015</span> הועלו בו <span dir="ltr">9,230</span> הצגות.</td>
+            </tr>
+            <tr>
+              <td><strong>גלריית העיר פראג</strong> (<span dir="ltr">GHMP Knihovna</span>)</td>
+              <td>קומה שנייה · כניסה עצמאית מרחוב ולנטינסקה</td>
+              <td>חללי תערוכות מרכזיים לאמנות מודרנית ועכשווית. בשנת <span dir="ltr">1996</span> עיצב האדריכל ולאדו מילוניץ׳ את הכניסה העצמאית מרחוב ולנטינסקה.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Art & Idiom -->
+    <section id="art" class="card">
+      <h2>4. הפרוגרמה האמנותית ומיצב "אידיום"</h2>
+      <p>
+        הבניין תוכנן ברוח "יצירת האמנות הכוללת" (<span dir="ltr">Gesamtkunstwerk</span>). על מעקה הפורטיקו הדרומי ניצבות שש דמויות אבן אלגוריות של הפסל <strong>לאדיסלאב קופראנק</strong>, ובפנים הבניין משולבים ציורי תקרה בסגנון אר דקו של <strong>פרנטישק קיסלה</strong>, עבודות מתכת וסורגים של <strong>קארל שטיל</strong> וויטראז׳ים של <strong>יוזף סייפקה</strong> ("קריאה", "זריעה" ו"ליקוט").
+      </p>
+      <p>
+        במבואת הכניסה הראשית מוצב מאז שנת <span dir="ltr">1998</span> המיצב הפיסולי <strong>"אידיום"</strong> (<span dir="ltr">Idiom</span>, "עמוד הידע") מאת האמן הסלובקי <strong>מאטיי קרן</strong> (<span dir="ltr">Matej Krén</span>). המגדל בנוי מ־<span dir="ltr">8,000</span> ספרי כריכה קשה הערוכים בגליל חלול עם פתח הצצה בצורת דמעה; שתי מראות מקבילות בתחתית ובתקרה יוצרות אשליה אופטית של באר ספרים אינסופית.
+      </p>
+      <figure>
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Book_Tower_-_Idiom_IMG_2520.JPG?width=1200"
+             alt="המיצב אידיום (מגדל הספרים האינסופי) מאת מאטיי קרן במבואת הספרייה העירונית של פראג"
+             class="zoomable" loading="lazy">
+        <figcaption>
+          המיצב "אידיום" במבואת הספרייה. צילום: <a href="https://commons.wikimedia.org/wiki/File:Book_Tower_-_Idiom_IMG_2520.JPG" target="_blank" rel="noopener">Deror_avi</a>, <span dir="ltr">CC BY-SA 4.0</span>, Wikimedia Commons.
+        </figcaption>
+      </figure>
+
+      <div class="video-callout">
+        <div>
+          <strong>סרטון קצר לפני הביקור:</strong> "הסוד מאחורי מגדל הספרים האינסופי" (<span dir="ltr">YouTube Shorts</span>).
+        </div>
+        <a class="btn-primary" href="https://youtube.com/shorts/7pk0IADgOHk" target="_blank" rel="noopener">צפייה בסרטון ↗</a>
+      </div>
+
+      <h3>מפת מושגים אינטראקטיבית: התוכנית האמנותית והחזותית</h3>
+      <div class="mindmap-tree">
+        <details class="mm-branch" open>
+          <summary>פסלי החזית האלגוריים (לאדיסלאב קופראנק)</summary>
+          <ul class="mm-nodes">
+            <li><strong>סגנון ומבנה:</strong> ניאו־קלאסיציזם מודרניסטי, שש דמויות אבן — נשים וגברים לסירוגין.</li>
+            <li><strong>ספרות:</strong> אישה האוחזת במגילות ספרים.</li>
+            <li><strong>פיסול:</strong> גבר עם מאקט ואיזמל.</li>
+            <li><strong>מוזיקה:</strong> אישה עם לירה/נבל.</li>
+            <li><strong>פילוסופיה וחכמה:</strong> גבר עם ספר פתוח וינשוף.</li>
+            <li><strong>דרמה ופנאי:</strong> אישה עם מסכה תיאטרלית ועטלף.</li>
+            <li><strong>תעשייה ובנייה:</strong> גבר עם פטיש ואבן לבנייה.</li>
+          </ul>
+        </details>
+        <details class="mm-branch">
+          <summary>אמנות שימושית ועיצוב פנים</summary>
+          <ul class="mm-nodes">
+            <li><strong>עבודות ויטראז׳ (יוזף סייפקה):</strong> עיטור חלונות הכניסה והאולמות ("קריאה", "זריעה", "ליקוט" ו־<span dir="ltr">24</span> אלגוריות).</li>
+            <li><strong>עבודות פרזול ועיטורים (קארל שטיל):</strong> סורגי כניסה, סמלי מחוגה, גלובוס ונוצת כתיבה, ומדליוני תבליט במעון ראש העיר.</li>
+            <li><strong>ציורי תקרה (פרנטישק קיסלה):</strong> אורנמנטיקה גיאומטרית בסגנון אר דקו באולם ההשאלה המרכזי ובעיצוב הטקסטיל של המעון.</li>
+          </ul>
+        </details>
+        <details class="mm-branch">
+          <summary>מיצב "אידיום" — עמוד הידע (מאטיי קרן, 1998)</summary>
+          <ul class="mm-nodes">
+            <li><span dir="ltr">8,000</span> ספרי כריכה קשה, פתח הצצה בצורת דמעה ושתי מראות מקבילות היוצרות אשליית אינסוף.</li>
+            <li>הופיע על שער כתב העת <span dir="ltr">Science</span> בשנת <span dir="ltr">2011</span> (לא אומת); בעונות שיא עשויים להיווצר תורי המתנה במבואה.</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- 5. Prague Bible -->
+    <section id="bible" class="card">
+      <h2>5. הישרדות במי הנהר: סיפורו של "תנ״ך פראג" (<span dir="ltr">1488</span>)</h2>
+      <p>
+        במחלקת הספרים הנדירים של הספרייה שמור עותק מקורי (סיגנטורה <span dir="ltr">H 417</span>) של <strong>"תנ״ך פראג"</strong> (<span dir="ltr">Pražská bible</span>) משנת <span dir="ltr">1488</span> — אינקונבולה (דפוס ערש) והתנ״ך המודפס השלם הראשון בצ׳כית ובכל שפה סלאבית שהיא. הספר נדפס בעיר העתיקה של פראג בפורמט פוליו קטן (<span dir="ltr">610</span> דפים, <span dir="ltr">609</span> שרדו בעותק זה) בגופן "בסטרדה צ׳כית" בהדפסה דו־צבעית (שחור ואדום), במימון ארבעה אזרחים אמידים מפראג.
+        <span class="tag">עובדה מתועדת · Puršová 2011 / Ikaros 2004</span>
+      </p>
+      <div class="info-box rust">
+        <h3>מבצע ההצלה לאחר שיטפונות אוגוסט <span dir="ltr">2002</span></h3>
+        <p>
+          כשמי הוולטאבה הציפו את מרתפי האוסף, הספר נותר ספוג מים ובסכנת ריקבון מיידית. הוא הוקפא בהקפאה עמוקה למשך שישה חודשים לבלימת עובש, יובש בשיטת ואקום (<span dir="ltr">Vacuum packing</span>) בשיתוף הספרייה הלאומית של צ׳כיה, האיניציאלים המצוירים קובעו בתמיסת דבק דגים (<span dir="ltr">vyzina</span>), וכריכתו שוקמה בעור המקורי. ב־<span dir="ltr">29</span> באפריל <span dir="ltr">2004</span> הושב הספר בטקס רשמי, עבר דיגיטציה מלאה ונשמר מאז במחסן מבוקר אקלים.
+        </p>
+      </div>
+    </section>
+
+    <!-- 6. Flashcards -->
+    <section id="flashcards" class="card">
+      <h2>6. כרטיסיות תרגול לפני הסיור</h2>
+      <p>לחצו על הכרטיסייה כדי להפוך אותה ולחשוף את התשובה, או סננו לפי נושא.</p>
+      <div class="fc-controls" id="fcFilters" role="group" aria-label="סינון כרטיסיות לפי קטגוריה"></div>
+      <div class="fc-stage" id="fcStage" tabindex="0" role="button" aria-label="היפוך כרטיסייה">
+        <div>
+          <div class="fc-cat" id="fcCat"></div>
+          <div class="fc-text is-front" id="fcText"></div>
+        </div>
+        <div class="fc-hint" id="fcHint">לחצו להצגת התשובה</div>
+      </div>
+      <div class="fc-nav">
+        <button type="button" class="btn-secondary" id="fcPrev">→ הקודמת</button>
+        <span id="fcCounter" aria-live="polite"></span>
+        <button type="button" class="btn-secondary" id="fcNext">הבאה ←</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="תצוגה מוגדלת">
+    <button type="button" class="lightbox-close" id="lbClose" aria-label="סגירה">×</button>
+    <img id="lbImg" src="" alt="">
+  </div>
+
+  <footer>
+    <p>
+      <a href="../index.html">פראג: צידה לדרך</a> · <a href="../../index.html">כל היעדים</a><br>
+      מקורות עיקריים: <span dir="ltr">Městská knihovna v Praze (MLP)</span>, <span dir="ltr">Archiweb</span>, <span dir="ltr">GHMP</span>, <span dir="ltr">UNIMA</span>, <span dir="ltr">Ikaros</span> ו־<span dir="ltr">Wikimedia Commons</span>.
+    </p>
+  </footer>
+
+  <script>
+    (function () {
+      const cards = [{"front": "מיקום וחנוכת בניין הקבע של הספרייה העירונית של פראג", "back": "שוכנת בכיכר מריאנסקה 98/1 (Mariánské náměstí) ברובע העיר העתיקה. תוכננה ונבנתה בשנים 1925–1928 על ידי פרנטישק רואיט, ונחנכה רשמית ב-25 באוקטובר 1928 כחלק מחגיגות העשור להקמת הרפובליקה הצ'כוסלובקית הראשונה.", "cat": "היסטוריה והקשר עירוני"}, {"front": "תחנות הנדודים של הספרייה לפני הקמת בניין הקבע (1891–1928)", "back": "הספרייה החלה לפעול ב-1 ביולי 1891 בבית הסוהר לשעבר 'זדראז' (Zderaz) בנובה מייסטו; ב-1894 עברה לפינת הרחובות ספאלנה ופורקיניובה; וב-1903 עברה למבנה בסגנון אימפיר בפינת רחוב פלאטנרשקה וכיכר מריאנסקה, עד לפינויו במסגרת תוכניות האסנאציה העירונית.", "cat": "היסטוריה והקשר עירוני"}, {"front": "מימון הבניין ותחרות האדריכלים (1923)", "back": "בשנת 1923 החליטה חברת הביטוח העירונית של פראג לממן את בניין הספרייה המרכזי לציון יובל ה-60 להיווסדה ועשור הרפובליקה. בתחרות המוזמנת השתתפו 5 אדריכלים בכירים (אוסובסקי, הובשמן, ינאק, סקאר ורואיט), והצעתו של פרנטישק רואיט זכתה. הבנייה בוצעה בידי ואצלאב נקבאסיל והאחים קוואליר.", "cat": "היסטוריה והקשר עירוני"}, {"front": "האסכולות האדריכליות שמיזג פרנטישק רואיט בבניין", "back": "רואיט (1876–1942) גישר בין מורשת יוזף זיטק בפראג (מונומנטליזם, סימטריה, איפוק צורני והשתלבות במרקם ההיסטורי) לבין מורשת אוטו וגנר בווינה (רציונליזם מבני, תכנון מבפנים החוצה, טכנולוגיות חדישות והדגשת טקסטורת החומר).", "cat": "אדריכלות והנדסה"}, {"front": "החזית הדרומית והסגנון החיצוני של הבניין", "back": "המעטפת מעוצבת בסגנון ניאו-קלאסיציזם מודרניזטיבי מאופק ונקי, כדי להימנע מתחרות עיטורית עם הקלמנטינום הבארוקי ובית העירייה החדש (אר נובו) הסמוכים. החזית הדרומית כוללת 19 אוסות (חלונות), פורטיקו מרכזי בן 5 אוסות ושני ריזליטים צדדיים עם ארקדות, ומחופה בלוחות אבן טראוורטין בהירה.", "cat": "אדריכלות והנדסה"}, {"front": "המבנה ההנדסי ההיברידי של הספרייה", "back": "בניין ארבע-כנפי עם חצר מרכזית מקורה. הקומות התחתונות (מרתף וקרקע) נבנו משלד בטון מזוין עם קשתות רחבות-מפתח ליצירת חללים ציבוריים נרחבים ללא עמודים צפופים; הקומות העליונות נבנו בבנייה מסורתית בלבנים ואבן לחלוקה מודולרית של משרדים, חדרי עיון ומגורים.", "cat": "אדריכלות והנדסה"}, {"front": "הספרייה כקומפלקס תרבותי רב-תכליתי", "back": "תוכננה לאגד מוסדות תרבות, אמנות, אזרחות ומנהל תחת קורת גג אחת, עם אגפים ייעודיים וכניסות נפרדות המאפשרות הפעלה עצמאית ובו-זמנית של הספרייה, דירת ראש העיר, גלריית האמנות, תיאטרון הבובות ואולמות הכנסים. הוכרזה מונומנט מורשת תרבותית ב-1964.", "cat": "אדריכלות והנדסה"}, {"front": "אולם ההשאלה המרכזי", "back": "שוכן בקומת הקרקע בחצר הפנימית המקורה. מתאפיין בתקרה מזוגגת המזרימה אור טבעי מרוכך, שילוב חומרים של עץ, נחושת ואבן מלאכותית, וציורי תקרה גיאומטריים של פרנטישק קיסלה. תכנון המדפים והגישה החופשית לחומרי העיון היו פורצי דרך בזמנם.", "cat": "החללים הייחודיים"}, {"front": "דירת השרד של ראש העיר – מיקום, ייעוד ודייר היסטורי", "back": "תופסת את הקומות הראשונה והשנייה באגף הדרום-מזרחי, עם כניסה נפרדת וטימפנון דקורטיבי בפינת רחוב פלאטנרשקה. נחשבת לאחד מאוספי האר דקו השלמים בצ'כיה. ראש העיר היחיד שהתגורר בה בקביעות היה קרל באקסה (Karel Baxa); לאחר מכן שימשה לאירועים רשמיים ולאירוח אח\"מים.", "cat": "החללים הייחודיים"}, {"front": "החללים הייצוגיים בתוך דירת ראש העיר", "back": "כוללת את אולם הקבלות הגדול (שיש, נחושת וזכוכית), סלון המוזיקה (תקרה מצופה עלי זהב טהור, עץ כהה וקטיפה כחולה), סלון המשחקים (גווני ירוק כהה ושולחנות קלפים מובנים), חדר החורף/הגינה המוצלת (אריחים לבנים ומזרקה עם מוזאיקת זהב וכחול) ומעלית שרד משנות ה-20 עם ספות מרופדות.", "cat": "החללים הייחודיים"}, {"front": "תיאטרון הבובות 'רישה לוטק' (Říše loutek)", "back": "שוכן במרתף האגף המזרחי עם כניסה עצמאית מרחוב ז'אטצקה (Žatecká). הוקם ב-1920 בידי הפסל וייטך סוחארדה והציירת אנה סוחארדובה-בריכובה, ועבר לבניין הספרייה ב-1928. כולל אולם בסגנון אר דקו, במה מתקדמת לתקופתה ומושבים בעלי מנגנון כוונון גובה לילדים.", "cat": "החללים הייחודיים"}, {"front": "ייסוד ארגון UNIMA בתיאטרון הבובות", "back": "ב-20 במאי 1929 נוסד באולם תיאטרון הבובות 'רישה לוטק' הארגון הבינלאומי UNIMA (Union Internationale de la Marionnette) – ארגון תיאטרון הבובות הבינלאומי הוותיק בעולם, הפועל כיום תחת חסות אונסק\"ו.", "cat": "החללים הייחודיים"}, {"front": "גלריית העיר פראג (GHMP) בקומה השנייה", "back": "הקומה השנייה הוקצתה מראשיתה לתערוכות אמנות (בעבר אכסנה את ידידי האמנות הלאומית ומוזיאון אנטונין סובה). מאז 1992 מנוהלים החללים בידי גלריית העיר פראג (GHMP), וב-1996 תכנן האדריכל ולאדו מילוניץ' כניסה ייעודית מודרנית מרחוב ולנטינסקה.", "cat": "החללים הייחודיים"}, {"front": "אולמות הכנסים והמופעים", "back": "ממוקמים במפלסי המרתף והקומות התחתונות, ונשענים על שלד הבטון המזוין רחב-המפתח. משמשים כאולמות אקוסטיים רב-תכליתיים להופעות, הקרנות קולנוע וכינוסים מדעיים.", "cat": "החללים הייחודיים"}, {"front": "פסלי החזית האלגוריים של לאדיסלאב קופראנק", "back": "שש דמויות אבן בגודל מלא בסגנון ניאו-קלאסי מודרניזטיבי, הניצבות מעל הפורטיקו המרכזי של החזית הדרומית במבנה סימטרי של גברים ונשים לסירוגין. בהתאם לתפיסת ה-Gesamtkunstwerk, הם מצהירים על הבניין כ'מקדש של ידע ומלאכה'.", "cat": "אמנות ופיסול"}, {"front": "זיהוי ששת פסלי האלגוריה של קופראנק (משמאל/גברים ונשים לסירוגין)", "back": "1. אישה עם מגילות ספרים – הספרות; 2. גבר עם מאקט פיסולי ואזמל – הפיסול; 3. אישה עם נבל (לירה) – המוזיקה; 4. גבר עם ספר פתוח וינשוף – הפילוסופיה והחכמה; 5. אישה עם מסכה תיאטרלית ועטלף – הדרמה והפנאי; 6. גבר עם פטיש ואבן בנייה – התעשייה והבנייה.", "cat": "אמנות ופיסול"}, {"front": "אמני האמנות השימושית בפנים הבניין", "back": "פרנטישק קיסלה (ציורי התקרה הגיאומטריים באולם המרכזי בסגנון אר דקו מוקדם); יוזף סייפקה (עבודות הוויטראז' בחלונות הכניסה והאולמות); וקארל שטיל (עבודות הפרזול, השערים ועיצוב חללי דירת ראש העיר).", "cat": "אמנות ופיסול"}, {"front": "מיצב 'אידיום' (Idiom / עמוד הידע) – מבנה ומיקום", "back": "מיצב פיסולי של האמן הסלובקי מאטיי קרן (Matej Krén), שהותקן במבואה המרכזית ב-1998. מורכב מ-8,000 ספרי כריכה קשה הערוכים בספירלה גלילית חלולה עם פתח הצצה בצורת דמעה.", "cat": "אמנות ופיסול"}, {"front": "האשליה האופטית והמשמעות של מיצב 'אידיום'", "back": "שתי מראות אופקיות מקבילות בתחתית המגדל ובתקרתו הפנימית יוצרות השתקפות אינסופית של 'באר ספרים' למעלה ולמטה. המיצב מסמל את אינסופיות הידע והזיכרון האנושי והופיע על שער המגזין Science בשנת 2011 (לא אומת).", "cat": "אמנות ופיסול"}, {"front": "'תנ\"ך פראג' (Pražská bible) משנת 1488", "back": "האינקונבולה (דפוס ערש) החשובה בתולדות צ'כיה: התנ\"ך המודפס הראשון בצ'כית ובכל שפה סלאבית כולל 610 דפי פוליו קטן (609 שרדו בעותק זה) בדפוס שתי-וערב דו-צבעי (שחור/אדום), והופק בידי 'מדפיס תנ\"ך פראג' במימון ארבעה אזרחים אמידים מפראג.", "cat": "אוצרות ושימור"}, {"front": "הצלת 'תנ\"ך פראג' לאחר שיטפונות 2002", "back": "באוגוסט 2002 הוצף העותק בשיטפונות הוולטאבה והאלבה. כדי למנוע התפוררות וריקבון, הוקפא בהקפאה עמוקה למשך שישה חודשים, יובש בוואקום בשיתוף הספרייה הלאומית של צ'כיה, האיניציאלים המצוירים קובעו בדבק דגים וכריכתו שוקמה בעור המקורי. ב-29 באפריל 2004 הוחזר בטקס רשמי וכיום שמור במחסן מבוקר אקלים.", "cat": "אוצרות ושימור"}];
+      let filtered = cards.slice();
+      let idx = 0;
+      let flipped = false;
+
+      const filtersEl = document.getElementById('fcFilters');
+      const stageEl = document.getElementById('fcStage');
+      const catEl = document.getElementById('fcCat');
+      const textEl = document.getElementById('fcText');
+      const hintEl = document.getElementById('fcHint');
+      const counterEl = document.getElementById('fcCounter');
+      const prevBtn = document.getElementById('fcPrev');
+      const nextBtn = document.getElementById('fcNext');
+
+      const categories = ['הכול', ...Array.from(new Set(cards.map(c => c.cat)))];
+
+      function renderFilters(activeCat) {
+        filtersEl.innerHTML = '';
+        categories.forEach(cat => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn-secondary' + (cat === activeCat ? ' active' : '');
+          btn.textContent = cat;
+          btn.addEventListener('click', () => {
+            filtered = cat === 'הכול' ? cards.slice() : cards.filter(c => c.cat === cat);
+            idx = 0;
+            flipped = false;
+            renderFilters(cat);
+            renderCard();
+          });
+          filtersEl.appendChild(btn);
+        });
+      }
+
+      function renderCard() {
+        const c = filtered[idx];
+        catEl.textContent = c.cat;
+        textEl.textContent = flipped ? c.back : c.front;
+        textEl.classList.toggle('is-front', !flipped);
+        hintEl.textContent = flipped ? 'לחצו לחזרה לשאלה' : 'לחצו להצגת התשובה';
+        counterEl.textContent = `כרטיסייה ${idx + 1} מתוך ${filtered.length}`;
+      }
+
+      function toggleFlip() {
+        flipped = !flipped;
+        renderCard();
+      }
+
+      stageEl.addEventListener('click', toggleFlip);
+      stageEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleFlip();
+        }
+      });
+
+      prevBtn.addEventListener('click', () => {
+        idx = (idx - 1 + filtered.length) % filtered.length;
+        flipped = false;
+        renderCard();
+      });
+
+      nextBtn.addEventListener('click', () => {
+        idx = (idx + 1) % filtered.length;
+        flipped = false;
+        renderCard();
+      });
+
+      renderFilters('הכול');
+      renderCard();
+
+      // Lightbox
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lbImg');
+      const lbClose = document.getElementById('lbClose');
+
+      document.querySelectorAll('.zoomable').forEach(img => {
+        img.addEventListener('click', () => {
+          lbImg.src = img.src;
+          lbImg.alt = img.alt;
+          lb.classList.add('open');
+        });
+      });
+
+      function closeLb() { lb.classList.remove('open'); }
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
+    })();
+  </script>
+</body>
+</html>
