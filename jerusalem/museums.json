@@ -37,7 +37,15 @@
         "אגף האמנויות ע\"ש אדמונד ולילי ספרא (אמנות ישראלית, מודרנית וקלאסית)",
         "גן האמנות ע\"ש בילי רוז ואגף הנוער"
       ],
-      "note": "יש לוודא שעות ותעריפים עדכניים באתר המוזיאון לפני הביקור. השעות והמחיר אומתו חלקית (Google Maps), לא מול האתר הרשמי."
+      "note": "יש לוודא שעות ותעריפים עדכניים באתר המוזיאון לפני הביקור. השעות והמחיר אומתו חלקית (Google Maps), לא מול האתר הרשמי.",
+      "photo": {
+        "file": "Musée de Jérusalem - Israël (7556059626).jpg",
+        "author": "Xavier Gillet",
+        "license": "CC BY-SA 2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_de_J%C3%A9rusalem_-_Isra%C3%ABl_(7556059626).jpg"
+      },
+      "prices_url": "https://www.imj.org.il/he/content/%D7%9E%D7%99%D7%93%D7%A2-%D7%9C%D7%9E%D7%91%D7%A7%D7%A8%D7%99%D7%9D",
+      "hours_url": "https://www.imj.org.il/he/content/%D7%9E%D7%99%D7%93%D7%A2-%D7%9C%D7%9E%D7%91%D7%A7%D7%A8%D7%99%D7%9D"
     },
     {
       "id": "bible-lands-museum",
@@ -69,7 +77,15 @@
         "אוסף חותמות גליל, כתובות עתיקות ופריטי פולחן ואמנות מתקופת המקרא",
         "הפסיפס הביזנטי ודגמי מקדשים ומבנים עתיקים"
       ],
-      "note": "שעות הפתיחה בשבת משתנות לעיתים; מומלץ לבדוק באתר המוזיאון. שעות הפתיחה אומתו מול האתר הרשמי (דצמבר 2026); המחיר לא אומת."
+      "note": "שעות הפתיחה בשבת משתנות לעיתים; מומלץ לבדוק באתר המוזיאון. שעות הפתיחה אומתו מול האתר הרשמי (דצמבר 2026); המחיר לא אומת.",
+      "photo": {
+        "file": "Bible Lands Museum Jerusalem.JPG",
+        "author": "Adiel lo",
+        "license": "נחלת הכלל",
+        "page": "https://commons.wikimedia.org/wiki/File:Bible_Lands_Museum_Jerusalem.JPG"
+      },
+      "prices_url": "https://www.blmj.org/visit/",
+      "hours_url": "https://www.blmj.org/visit/"
     },
     {
       "id": "bloomfield-science-museum",
@@ -100,7 +116,15 @@
         "\"אשליות\" – תפיסה חושית ואופטיקה",
         "\"מעשה ידיים\" ומתחם מים וטכנולוגיה בגן המדע"
       ],
-      "note": "הכניסה בשריון כרטיסים מראש בלבד. כניסת ילדים מתחת לגיל 16 בליווי מבוגר. אומת מול האתר הרשמי (22.12.2026)."
+      "note": "הכניסה בשריון כרטיסים מראש בלבד. כניסת ילדים מתחת לגיל 16 בליווי מבוגר. אומת מול האתר הרשמי (22.12.2026).",
+      "photo": {
+        "file": "BloomfieldScienceMuseumJerusalemJan052023 01.jpg",
+        "author": "Hagai Agmon-Snir",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:BloomfieldScienceMuseumJerusalemJan052023_01.jpg"
+      },
+      "prices_url": "https://mada.smarticket.co.il/",
+      "hours_url": "https://mada.org.il/%D7%9E%D7%99%D7%93%D7%A2-%D7%A9%D7%99%D7%9E%D7%95%D7%A9%D7%99/"
     },
     {
       "id": "tower-of-david",
@@ -131,7 +155,15 @@
         "החצר הארכיאולוגית ומגדל פצאל (תצפית פנורמית על העיר העתיקה והחדשה)",
         "הקישלה (חפירות ארכיאולוגיות מתקופת בית ראשון, הורדוס ובית המעצר ההיסטורי)"
       ],
-      "note": "שעות הפתיחה והתעריפים עשויים להשתנות בחגים ואירועים; מומלץ לאמת באתר המוזיאון. שעות ומחיר מבוגר אומתו מול האתר הרשמי (דצמבר 2026)."
+      "note": "שעות הפתיחה והתעריפים עשויים להשתנות בחגים ואירועים; מומלץ לאמת באתר המוזיאון. שעות ומחיר מבוגר אומתו מול האתר הרשמי (דצמבר 2026).",
+      "photo": {
+        "file": "Jerusalem-Tower-of-David-0570.jpg",
+        "author": "Bukvoed",
+        "license": "CC BY 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Jerusalem-Tower-of-David-0570.jpg"
+      },
+      "prices_url": "https://www.tod.org.il/event/entrance-to-the-tower-of-david/",
+      "hours_url": "https://www.tod.org.il/event/entrance-to-the-tower-of-david/"
     },
     {
       "id": "old-yishuv-court",
@@ -163,7 +195,15 @@
         "מגורים, מטבחים, מלאכות בית ופריטי יודאיקה מקוריים מחצרות הרובע היהודי",
         "בתי הכנסת ההיסטוריים במתחם החצר (האר\"י ואור החיים)"
       ],
-      "note": "שעות ומחירים: אומת מול האתר הרשמי (22.12.2026). קיימות סגירות בחגי תשרי."
+      "note": "שעות ומחירים: אומת מול האתר הרשמי (22.12.2026). קיימות סגירות בחגי תשרי.",
+      "photo": {
+        "file": "Old Yishuv Court Museum P1140801.JPG",
+        "author": "Deror_avi",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Old_Yishuv_Court_Museum_P1140801.JPG"
+      },
+      "prices_url": "https://www.oyc.co.il/%D7%9E%D7%95%D7%96%D7%99%D7%90%D7%95%D7%9F-%D7%97%D7%A6%D7%A8-%D7%94%D7%99%D7%A9%D7%95%D7%91-%D7%94%D7%99%D7%A9%D7%9F/%D7%9E%D7%97%D7%99%D7%A8%D7%95%D7%9F/",
+      "hours_url": "https://www.oyc.co.il/%D7%9E%D7%95%D7%96%D7%99%D7%90%D7%95%D7%9F-%D7%97%D7%A6%D7%A8-%D7%94%D7%99%D7%A9%D7%95%D7%91-%D7%94%D7%99%D7%A9%D7%9F/%D7%9E%D7%97%D7%99%D7%A8%D7%95%D7%9F/"
     },
     {
       "id": "herodian-quarter",
@@ -173,7 +213,7 @@
         "ארכיאולוגיה והיסטוריה",
         "יהדות ומורשת"
       ],
-      "website": "https://travelrova.co.il/the-herodian-quarter/",
+      "website": "https://travelrova.co.il/%D7%94%D7%A8%D7%95%D7%91%D7%A2-%D7%94%D7%94%D7%A8%D7%95%D7%93%D7%99%D7%90%D7%A0%D7%99-%D7%91%D7%AA%D7%99-%D7%94%D7%9B%D7%94%D7%A0%D7%99%D7%9D/",
       "address": "רחוב הקראים 1, הרובע היהודי, העיר העתיקה, ירושלים",
       "lat": 31.7756,
       "lng": 35.2323,
@@ -193,7 +233,15 @@
         "\"הבית המידות\" ו\"הבית השרוף\" – רצפות פסיפס, ציורי קיר (פרסקאות) וכלי אבן לטהרה",
         "מקוואות טהרה פרטיים, חפצי יוקרה וממצאי חורבן הבית השני"
       ],
-      "note": "האתר הרשמי של החברה לשיקום ופיתוח הרובע היהודי הוא travelrova.co.il. שעות ומחירים: אומת מול האתר הרשמי (22.12.2026). מספר הבית ברחוב לא אומת."
+      "note": "האתר הרשמי של החברה לשיקום ופיתוח הרובע היהודי הוא travelrova.co.il. שעות ומחירים: אומת מול האתר הרשמי (22.12.2026). מספר הבית ברחוב לא אומת.",
+      "photo": {
+        "file": "הרובע ההרודיאני.JPG",
+        "author": "Omrirub",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:%D7%94%D7%A8%D7%95%D7%91%D7%A2_%D7%94%D7%94%D7%A8%D7%95%D7%93%D7%99%D7%90%D7%A0%D7%99.JPG"
+      },
+      "hours_url": "https://travelrova.co.il/information/",
+      "prices_url": "https://travelrova.co.il/information/"
     },
     {
       "id": "yad-vashem",
@@ -224,7 +272,15 @@
         "המוזיאון לאמנות השואה",
         "בית הכנסת, יד לילד, אוהל יזכור ושדרת חסידי אומות העולם"
       ],
-      "note": "הכניסה חינם; הזמנה מראש כרוכה בדמי טיפול שאינם ניתנים להחזר (הסכום לא אומת). אי-התאמה באתר הרשמי: דף שעות הפתיחה קובע שבקעת הקהילות סגורה למבקרים עד הודעה חדשה, ואילו דף הביקור מתאר אותה כפתוחה אחרי שיפוץ. יש לברר טלפונית (02-6443400) לפני תכנון. כניסה למוזיאון לתולדות השואה מגיל 10 ומעלה. שעות: אומת מול האתר הרשמי (22.12.2026)."
+      "note": "הכניסה חינם; הזמנה מראש כרוכה בדמי טיפול שאינם ניתנים להחזר (הסכום לא אומת). אי-התאמה באתר הרשמי: דף שעות הפתיחה קובע שבקעת הקהילות סגורה למבקרים עד הודעה חדשה, ואילו דף הביקור מתאר אותה כפתוחה אחרי שיפוץ. יש לברר טלפונית (02-6443400) לפני תכנון. כניסה למוזיאון לתולדות השואה מגיל 10 ומעלה. שעות: אומת מול האתר הרשמי (22.12.2026).",
+      "photo": {
+        "file": "Yad Vashem View.jpg",
+        "author": "Godot13",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Yad_Vashem_View.jpg"
+      },
+      "prices_url": "https://www.yadvashem.org/he/visiting",
+      "hours_url": "https://www.yadvashem.org/he/visiting/opening-hours.html"
     },
     {
       "id": "herzl-museum",
@@ -251,7 +307,15 @@
         "מיצג אור-קולי רב-חושי (4 אולמות) על חייו, חזונו ופועלו של בנימין זאב הרצל",
         "פריטים אישיים, כתבים ומסמכים מקוריים מתקופת הקונגרסים הציוניים"
       ],
-      "note": "הביקור בתיאום והזמנה מראש בלבד; מומלץ מגיל 8 ומעלה. שעות: אומת מול האתר הרשמי (22.12.2026)."
+      "note": "הביקור בתיאום והזמנה מראש בלבד; מומלץ מגיל 8 ומעלה. שעות: אומת מול האתר הרשמי (22.12.2026).",
+      "photo": {
+        "file": "The Herzl Museum IMG 1153.JPG",
+        "author": "Deror avi",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:The_Herzl_Museum_IMG_1153.JPG"
+      },
+      "prices_url": "https://www.herzl.org.il/index.php?dir=site&page=content&cs=3006",
+      "hours_url": "https://www.herzl.org.il/index.php?dir=site&page=content&cs=3006"
     },
     {
       "id": "islamic-art-museum",
@@ -283,7 +347,15 @@
         "תצוגת הקבע של אמנות האסלאם מהמאה ה-7 ועד המאה ה-19 (קרמיקה, זכוכית, מתכת, טקסטיל וקליגרפיה)",
         "אוסף השעונים הנדיר ע\"ש סר דייוויד סלומונס (כולל שעוני ברגה)"
       ],
-      "note": "שעות ומחירים: אומת מול האתר הרשמי (22.12.2026). חלק מהתערוכות עשויות להיות סגורות בתקופות מסוימות; יש לבדוק הודעות באתר."
+      "note": "שעות ומחירים: אומת מול האתר הרשמי (22.12.2026). חלק מהתערוכות עשויות להיות סגורות בתקופות מסוימות; יש לבדוק הודעות באתר.",
+      "photo": {
+        "file": "136548 jerusalem - museum of islamic art PikiWiki Israel.jpg",
+        "author": "שלמה רודד",
+        "license": "CC BY 2.5",
+        "page": "https://commons.wikimedia.org/wiki/File:136548_jerusalem_-_museum_of_islamic_art_PikiWiki_Israel.jpg"
+      },
+      "prices_url": "https://www.islamicart.co.il/template/default.aspx?PageId=26",
+      "hours_url": "https://www.islamicart.co.il/template/default.aspx?PageId=26"
     },
     {
       "id": "italian-jewish-art",
@@ -312,7 +384,15 @@
         "בית הכנסת העתיק מקונליאנו ונטו (המאה ה-18) – הועבר בשלמותו מאיטליה לירושלים",
         "אוסף יודאיקה, תשמישי קדושה, פרוכות, כתובות וכתבי יד של קהילות יהדות איטליה"
       ],
-      "note": "פתוח ליחידים בימים א', ג', ה' בלבד. שעות ומחירים: אומת מול האתר הרשמי (22.12.2026)."
+      "note": "פתוח ליחידים בימים א', ג', ה' בלבד. שעות ומחירים: אומת מול האתר הרשמי (22.12.2026).",
+      "photo": {
+        "file": "Museum of Italian Jewish Art (Jerusalem) (2).jpg",
+        "author": "McKaby",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Museum_of_Italian_Jewish_Art_(Jerusalem)_(2).jpg"
+      },
+      "prices_url": "https://www.moija.org/tickets",
+      "hours_url": "https://www.moija.org/tickets"
     },
     {
       "id": "underground-prisoners",
@@ -341,7 +421,15 @@
         "סיפורי ההעפלה, הבריחות (כולל מנהרת הבריחה) ולוחמי ההגנה, האצ\"ל והלח\"י",
         "חדר הנצחה למשה ברזאני ומאיר פיינשטיין"
       ],
-      "note": "בניהול יחידת המוזיאונים של משרד הביטחון (museums.mod.gov.il). שעות ומחירים: אומת מול האתר הרשמי (22.12.2026). שם הרחוב המדויק לא אומת."
+      "note": "בניהול יחידת המוזיאונים של משרד הביטחון (museums.mod.gov.il). שעות ומחירים: אומת מול האתר הרשמי (22.12.2026). שם הרחוב המדויק לא אומת.",
+      "photo": {
+        "file": "Museum of Underground Prisoners Jerusalem - view from above.jpg",
+        "author": "Ar2332",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Museum_of_Underground_Prisoners_Jerusalem_-_view_from_above.jpg"
+      },
+      "prices_url": "https://mod.gov.il/%D7%94%D7%A0%D7%A6%D7%97%D7%94-%D7%95%D7%9E%D7%95%D7%A8%D7%A9%D7%AA/%D7%9C%D7%9E%D7%95%D7%96%D7%99%D7%90%D7%95%D7%A0%D7%99%D7%9D-%D7%A9%D7%9C-%D7%9E%D7%A9%D7%A8%D7%93-%D7%94%D7%91%D7%99%D7%98%D7%97%D7%95%D7%9F/%D7%9E%D7%95%D7%96%D7%99%D7%90%D7%95%D7%9F-%D7%90%D7%A1%D7%99%D7%A8%D7%99-%D7%94%D7%9E%D7%97%D7%AA%D7%A8%D7%95%D7%AA-%D7%91%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+      "hours_url": "https://mod.gov.il/%D7%94%D7%A0%D7%A6%D7%97%D7%94-%D7%95%D7%9E%D7%95%D7%A8%D7%A9%D7%AA/%D7%9C%D7%9E%D7%95%D7%96%D7%99%D7%90%D7%95%D7%A0%D7%99%D7%9D-%D7%A9%D7%9C-%D7%9E%D7%A9%D7%A8%D7%93-%D7%94%D7%91%D7%99%D7%98%D7%97%D7%95%D7%9F/%D7%9E%D7%95%D7%96%D7%99%D7%90%D7%95%D7%9F-%D7%90%D7%A1%D7%99%D7%A8%D7%99-%D7%94%D7%9E%D7%97%D7%AA%D7%A8%D7%95%D7%AA-%D7%91%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D"
     },
     {
       "id": "hebrew-music-museum",
@@ -369,7 +457,15 @@
         "חדר מוזיקת הלוויים הקדומה ובית המקדש (כולל דגמים וכלי נגינה משוחזרים)",
         "אוסף כלי נגינה עתיקים ואינטראקטיביים"
       ],
-      "note": "הביקור מלווה בהדרכה או טאבלט אינטראקטיבי. שעות (א'–ו'): אומת מול האתר הרשמי (22.12.2026)."
+      "note": "הביקור מלווה בהדרכה או טאבלט אינטראקטיבי. שעות (א'–ו'): אומת מול האתר הרשמי (22.12.2026).",
+      "photo": {
+        "file": "123477 jerusalem hebrew music museum PikiWiki Israel.jpg",
+        "author": "ישראל פרקר",
+        "license": "CC BY 2.5",
+        "page": "https://commons.wikimedia.org/wiki/File:123477_jerusalem_hebrew_music_museum_PikiWiki_Israel.jpg"
+      },
+      "prices_url": "https://hebrewmusicmuseum.com/he/%D7%9C%D7%A8%D7%9B%D7%99%D7%A9%D7%AA-%D7%9B%D7%A8%D7%98%D7%99%D7%A1%D7%99%D7%9D/",
+      "hours_url": "https://hebrewmusicmuseum.com/he/%D7%9C%D7%A8%D7%9B%D7%99%D7%A9%D7%AA-%D7%9B%D7%A8%D7%98%D7%99%D7%A1%D7%99%D7%9D/"
     },
     {
       "id": "begin-heritage-center",
@@ -398,7 +494,15 @@
         "המוזיאון האור-קולי לתולדות חייו ומנהיגותו של מנחם בגין (מהנעורים בפולין, פיקוד האצ\"ל, שנות האופוזיציה וראשות הממשלה)",
         "אתר העתיקות כתף הינום הסמוך (מערות קבורה מתקופת בית ראשון – מקום מציאת לוחיות ברכת הכוהנים)"
       ],
-      "note": "הביקור כולל הדרכה ומתקיים בתיאום מראש. שעות ומחירים: אומת מול האתר הרשמי (22.12.2026)."
+      "note": "הביקור כולל הדרכה ומתקיים בתיאום מראש. שעות ומחירים: אומת מול האתר הרשמי (22.12.2026).",
+      "photo": {
+        "file": "108860 jerusalem - begin heritage center PikiWiki Israel.jpg",
+        "author": "שלמה רודד",
+        "license": "CC BY 2.5",
+        "page": "https://commons.wikimedia.org/wiki/File:108860_jerusalem_-_begin_heritage_center_PikiWiki_Israel.jpg"
+      },
+      "prices_url": "https://www.begincenter.org.il/%D7%9E%D7%95%D7%A8%D7%A9%D7%AA-%D7%91%D7%92%D7%99%D7%9F/%D7%9E%D7%95%D7%96%D7%99%D7%90%D7%95%D7%9F-%D7%9E%D7%A0%D7%97%D7%9D-%D7%91%D7%92%D7%99%D7%9F/",
+      "hours_url": "https://www.begincenter.org.il/%D7%9E%D7%95%D7%A8%D7%A9%D7%AA-%D7%91%D7%92%D7%99%D7%9F/%D7%9E%D7%95%D7%96%D7%99%D7%90%D7%95%D7%9F-%D7%9E%D7%A0%D7%97%D7%9D-%D7%91%D7%92%D7%99%D7%9F/"
     }
   ]
 }
