@@ -88,7 +88,7 @@ const TOURS = [
     "title": "אדריכלות עתיקה, אימפריאלית ועכשווית",
     "place": "ירושלים",
     "summary": "סיור אדריכלי במגדל דוד, במגרש הרוסים ובקמפוס בצלאל (רדיוס כ־0.52 ק״מ).",
-    "cover": "https://commons.wikimedia.org/wiki/Special:FilePath/Russian_Compound,_Jerusalem,_Israel_01.jpg?width=400"
+    "cover": "https://commons.wikimedia.org/wiki/Special:FilePath/Russian_Compound,_Jerusalem,_Israel_24.jpg?width=400"
   },
   {
     "folder": "museums",
@@ -98,6 +98,6 @@ const TOURS = [
     "title": "מוזיאונים פעילים בירושלים",
     "place": "ירושלים",
     "summary": "13 מוזיאונים מרכזיים עם מפה, כתובות, שעות ומחירים, תערוכות קבע וסינון לפי אזור ותחום.",
-    "cover": "museums-cover.svg"
+    "cover": "https://commons.wikimedia.org/wiki/Special:FilePath/Mus%C3%A9e%20de%20J%C3%A9rusalem%20-%20Isra%C3%ABl%20(7556059626).jpg?width=400"
   }
 ];
