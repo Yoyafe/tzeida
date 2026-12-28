@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /warsaw/template/
+
+Sitemap: https://yoyafe.github.io/tzeida/sitemap.xml
