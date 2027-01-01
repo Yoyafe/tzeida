@@ -96,17 +96,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
 // להוספת יעד: להוסיף אובייקט ל־DESTS. url ריק לקטגוריה = "בקרוב".
 const DESTS=[
  {name:"פראג",place:"צ'כיה",when:"ינואר 2027",
-  text:"שלושה סיורים קוליים מהעיר העתיקה ועד הרובע היהודי, עם ספרייה, אוכל כשר ומפה.",
+  text:"תשעה סיורים: סיור חשיפה, חמישה סיורים אזוריים ושלושה מסלולים נושאיים, עם ספרייה, אוכל כשר ומפה.",
   url:"prague/",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Prag,_Blick_von_der_Prager_Burg_--_2019_--_6672-5.jpg?width=1400",credit:"Dietmar Rabich, CC BY-SA 4.0",
-  cats:[["סיורים קוליים","3 מסלולים","prague/"],["מפה","37 נקודות","prague/map/"],["ספרייה","","prague/library/"],["כלכלה","","prague/library/economy.html"],["ספרים","5 חנויות","prague/library/books.html"],["איור ורישום","","prague/library/sketch.html"]]},
+  cats:[["סיורים","9 סיורים","prague/"],["מפה","37 נקודות","prague/map/"],["ספרייה","","prague/library/"],["כלכלה","","prague/library/economy.html"],["ספרים","5 חנויות","prague/library/books.html"],["איור ורישום","","prague/library/sketch.html"]]},
  {name:"ורשה",place:"פולין",when:"מרץ 2027",
-  text:"ארבעה סיורים קוליים: שואת יהודי ורשה, שכבות העיר, המודרניזם ושני עברי הוויסלה.",
+  text:"שמונה סיורים: סיור חשיפה, שלושה סיורים אזוריים וארבעה מסלולים נושאיים: שואת יהודי ורשה, שכבות העיר, המודרניזם ושני עברי הוויסלה.",
   url:"warsaw/",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Castle_Square_(22346p).jpg?width=1400",credit:"Rhododendrites, CC BY-SA 4.0",
-  cats:[["סיורים קוליים","4 מסלולים","warsaw/"],["מפה","","warsaw/map/"],["ספרייה","","warsaw/warsaw-library/"],["כלכלה","10 שקפים","warsaw/warsaw-library/economy.html"],["ספרים","5 חנויות","warsaw/warsaw-library/books.html"],["איור ורישום","","warsaw/warsaw-sketch/"]]}
+  cats:[["סיורים","8 סיורים","warsaw/"],["מפה","","warsaw/map/"],["ספרייה","","warsaw/warsaw-library/"],["כלכלה","10 שקפים","warsaw/warsaw-library/economy.html"],["ספרים","5 חנויות","warsaw/warsaw-library/books.html"],["איור ורישום","","warsaw/warsaw-sketch/"]]}
  ,{name:"ירושלים",place:"ישראל",when:"",
   text:"סיור חשיפה ממשכנות שאננים אל לב העיר העתיקה, עם מפה, מצפן וסיפורים מתועדים.",
   url:"jerusalem/",img:"https://commons.wikimedia.org/wiki/Special:FilePath/ISR-2013-Aerial-Jerusalem-Temple_Mount_%26_Mount_of_Olives.jpg?width=1400",credit:"Godot13, CC BY-SA 4.0",
-  cats:[["סיור חשיפה","7 תחנות","jerusalem/intro/"],["סיורים אזוריים","5 סיורים","jerusalem/"],["איור ורישום","","jerusalem/sketch/"],["סיורים אדריכליים","3 סיורים","jerusalem/#arch"],["מוזיאונים","בקרוב",""],["ספרייה","בקרוב",""]]}
+  cats:[["סיור חשיפה","7 תחנות","jerusalem/intro/"],["סיורים אזוריים","5 סיורים","jerusalem/"],["איור ורישום","","jerusalem/sketch/"],["סיורים אדריכליים","3 סיורים","jerusalem/#arch"],["מוזיאונים","13 מוזיאונים","jerusalem/museums.html"]]}
 ];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 document.getElementById('list').innerHTML=DESTS.map(d=>`<article class="dest"><div class="ph"><a href="${esc(d.url)}" aria-label="${esc(d.name)}"><img src="${esc(d.img)}" alt="${esc(d.name)}" loading="lazy"></a><i class="cr">${esc(d.credit)}</i></div><div><div class="when">${esc(d.when).replace(/^(\d+–\d+)/,'<bdi dir="ltr">$1</bdi>')}</div><h2><a class="hl" href="${esc(d.url)}">${esc(d.name)}</a></h2><p class="where">${esc(d.place)}</p><p class="blurb">${esc(d.text)}</p><ul class="cats">${d.cats.map(c=>c[2]?`<li><a href="${esc(c[2])}"><span>${esc(c[0])}</span><small>${esc(c[1])}</small></a></li>`:`<li><span class="off"><span>${esc(c[0])}</span><small>${esc(c[1])}</small></span></li>`).join('')}</ul><a class="enter" href="${esc(d.url)}">להיכנס ל${esc(d.name)}</a></div></article>`).join('')
